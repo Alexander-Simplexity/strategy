@@ -178,6 +178,11 @@ summary{cursor:pointer}
 .cta .btn{background:var(--c-key-face);border-color:var(--c-rule-2);color:var(--c-ink);box-shadow:0 3px 0 0 var(--c-accent-edge)}
 .cta .xsign{position:absolute;right:-6%;bottom:-34%;width:44%;fill:var(--c-accent-ink);opacity:.1;pointer-events:none}
 .cta > *:not(.xsign){position:relative}
+.mylink{margin-top:var(--space-md);padding-top:var(--space-sm);border-top:1px solid var(--c-rule);display:grid;gap:var(--space-2xs)}
+.mylink b{color:var(--c-ink);font-weight:600}
+.mylink span{word-break:break-all;color:var(--c-accent)}
+.mylink i{font-style:normal}
+.mylink .btn{justify-self:start;margin:var(--space-2xs) 0}
 /* отдельная страница записи на разбор */
 .cta.call{margin-top:0;padding:var(--space-2xl) var(--space-xl)}
 .cta .acts{display:flex;flex-wrap:wrap;gap:var(--space-md)}
@@ -923,7 +928,7 @@ function render(){
   const body=[stepIntro,stepM,stepCheck,stepSW,stepStr,stepWhy,stepOut,stepCall][S.step]();
   const last=STEPS.length-1;
   app.innerHTML=head(`<span class="who"><span class="co">${esc(ME.company)}</span><span class="nm">${esc(ME.name)}</span><span id="sv">${saveState}</span><a href="#" data-act="logout">выйти</a></span>`)+
-   `<div class="shell"><nav class="steps" aria-label="Разделы тетради">${st}<div class="hint">Ответы сохраняются сами. Вернуться можно по своей ссылке.</div></nav>
+   `<div class="shell"><nav class="steps" aria-label="Разделы тетради">${st}<div class="hint">Ответы сохраняются сами.${ME&&ME.code?`<div class="mylink"><b>Ваша личная ссылка</b><span id="mylink">simplexity.pro/strategy2027?k=${esc(ME.code)}</span><button class="btn ghost sm" data-copylink="https://simplexity.pro/strategy2027?k=${esc(ME.code)}">Скопировать</button><i>Сохраните её: по ней тетрадь откроется на любом устройстве.</i></div>`:''}</div></nav>
     <main class="wrap"><span class="kick">Раздел ${S.step+1} из ${STEPS.length}</span>${body}
     <div class="nav">${S.step>0?`<button class="btn ghost" data-go="${S.step-1}">Назад</button>`:'<span></span>'}${S.step<last?`<button class="btn" data-go="${S.step+1}">${S.step===0?'Начать':'Дальше'}</button>`:''}</div></main></div>${S.step===last-1?ECO:''}`;
 }
@@ -1299,7 +1304,7 @@ document.addEventListener('click',async e=>{
   else if(ds.act==='enter'){
     const company=val('f_company').trim(),name=val('f_name').trim();
     if(!company)return renderAuth('reg','Напишите название компании');
-    await enter('p'+Date.now().toString(36),company,name);
+    await enter(Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-3),company,name);
   }
   else if(ds.act==='tologin')renderAuth('login');
   else if(ds.act==='toreg')renderAuth('reg');
@@ -1328,9 +1333,9 @@ async function enter(code,company,name){
   let r=await api({action:'register',login:code,pass:'link',name:name||'',company});
   if(!r.ok)r=await api({action:'login',login:code,pass:'link'});
   if(!r.ok)return renderAuth('reg',r.error||'Ссылка не найдена');
-  ME={token:r.token,name:r.name,company:r.company};ls.set('sxp_session',ME);merge(r.data);render();
+  ME={token:r.token,name:r.name,company:r.company,code:String(code).toLowerCase()};ls.set('sxp_session',ME);try{history.replaceState(null,'','?k='+encodeURIComponent(ME.code))}catch(e){}merge(r.data);render();
 }
-document.addEventListener('click',e=>{const a=e.target.closest('[data-callgo]');if(a&&ME){S.call=true;save()}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-callgo]');if(a&&ME){S.call=true;save()}const c=e.target.closest('[data-copylink]');if(c){const u=c.dataset.copylink;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{c.textContent='Скопировано'}).catch(()=>{const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy');c.textContent='Скопировано'}catch(x){}t.remove()})}});
 // ====== СТАРТ ======
 (async()=>{
   if(('deck' in Q)&&!('host' in Q)){
