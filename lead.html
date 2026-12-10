@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Страница ведущего: стратегия проектной компании</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Рабочая тетрадь воркшопа: стиль сайта simplexity.pro (токены главной, 22.11.2026). Прототип. */
+:root{
+  --c-paper: oklch(98.6% 0.005 250); --c-paper-2: oklch(96.2% 0.008 252); --c-paper-3: oklch(93% 0.011 252);
+  --c-ink: oklch(21% 0.028 262); --c-ink-2: oklch(36% 0.022 260); --c-muted: oklch(47% 0.018 258);
+  --c-rule: oklch(90% 0.009 252); --c-rule-2: oklch(83% 0.012 252);
+  --c-accent: #000bce; --c-accent-edge: #00078a; --c-accent-ink: oklch(98.6% 0.005 250); --c-accent-wash: oklch(95% 0.03 268);
+  --c-glyph-2: #c4cbe6; --c-glyph-3: #8f9bd6; --c-glyph-4: #4f5fd0;
+  --c-key-face: oklch(99.4% 0.003 250); --c-key-edge: oklch(80% 0.016 254);
+  --c-teal: #38BFB1; --c-teal-ink: #0c6f66; --c-teal-wash: #e3f6f4;
+  --c-signal: #F36C21; --c-signal-ink: #a8430b; --c-signal-wash: #fdeee4;
+  --c-star: var(--c-accent);
+  --f-display: "Onest", system-ui, sans-serif; --f-body: "Onest", system-ui, sans-serif;
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+  --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.125rem;
+  --text-h1: clamp(1.75rem, 1.5vw + 1.2rem, 2.75rem); --text-h2: clamp(1.25rem, 0.5vw + 1.05rem, 1.5rem);
+  --radius-card: 8px; --radius-input: 6px; --cut-l: 16px; --cut: 4px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-micro: 120ms; --dur-short: 220ms;
+  --shadow-key: 0 3px 0 0 var(--c-key-edge), 0 6px 8px -4px oklch(21% 0.028 262 / 0.28), inset 0 1px 0 oklch(100% 0 0 / 0.9);
+  --shadow-key-accent: 0 3px 0 0 var(--c-accent-edge), 0 6px 8px -4px oklch(30% 0.2 268 / 0.45), inset 0 1px 0 oklch(100% 0 0 / 0.22);
+  --shadow-key-press: inset 0 1px 2px oklch(21% 0.028 262 / 0.14);
+  --hdr-h: 64px;
+
+  --e-paper: #EEF1F6; --e-ink: #0F1638; --e-ink-2: #3A3F4B; --e-on: #FFFFFF; --e-on-2: rgba(255, 255, 255, 0.78); --e-focus: #0F1638;
+  --e-x: #000BCE; --e-x-big: rgba(255, 255, 255, 0.14); --e-a: #0F1638; --e-a-sign: #38BFB1; --e-a-big: rgba(56, 191, 177, 0.3);
+  --e-o: #3A3F4B; --e-o-sign: #FF9C5E; --e-o-big: rgba(107, 124, 255, 0.32); --e-here: rgba(255, 255, 255, 0.16); --e-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* роли тетради */
+  --acc: var(--c-accent); --acc2: var(--c-glyph-4); --line: var(--c-rule); --mute: var(--c-muted);
+  --d: var(--c-signal); --u: var(--c-glyph-3); --r: var(--c-accent); --t: var(--c-signal); --o: var(--c-teal);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--c-paper);color:var(--c-ink);font-family:var(--f-body);font-size:var(--text-md);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--c-accent);text-decoration-color:var(--c-rule-2);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--c-accent)}
+:focus-visible{outline:2px solid var(--c-accent);outline-offset:3px}
+button{font-family:inherit}
+
+/* шапка */
+header{position:sticky;top:0;z-index:20;height:var(--hdr-h);display:flex;align-items:center;gap:var(--space-lg);padding:0 var(--space-lg);background:var(--c-paper);border-bottom:1px solid var(--c-rule)}
+.logo-a{display:flex;flex:none;border-radius:var(--cut)}
+.logo{height:26px;width:auto;flex:none}
+.logo .lx{fill:var(--c-accent)} .logo .lt{fill:var(--c-ink)}
+header .ttl{padding-left:var(--space-lg);border-left:1px solid var(--c-rule);color:var(--c-ink-2);font-size:var(--text-sm);line-height:1.3;min-width:0}
+header .ttl b{display:block;color:var(--c-ink);font-weight:600}
+header .who{margin-left:auto;display:flex;gap:var(--space-md);align-items:center;font-size:var(--text-sm);color:var(--c-muted);min-width:0}
+header .who .co{color:var(--c-ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:26ch}
+#sv{min-width:9ch;text-align:right}
+
+/* каркас: разделы слева, лист справа */
+.shell{max-width:1240px;margin:0 auto;padding:0 var(--space-lg);display:grid;grid-template-columns:232px minmax(0,1fr);gap:var(--space-2xl);align-items:start}
+.steps{position:sticky;top:calc(var(--hdr-h) + var(--space-xl));display:grid;margin-top:var(--space-xl);border-top:1px solid var(--c-rule-2)}
+.steps button{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:var(--space-xs);align-items:baseline;padding:var(--space-sm) 0;border:0;border-bottom:1px solid var(--c-rule);background:none;text-align:left;font-size:var(--text-md);color:var(--c-muted);cursor:pointer;transition:color var(--dur-short) var(--ease-out)}
+.steps button:hover{color:var(--c-ink)}
+.steps .n{font-size:var(--text-sm);font-variant-numeric:tabular-nums}
+.steps .ok{font-size:var(--text-sm);color:var(--c-accent);opacity:0}
+.steps button.done{color:var(--c-ink-2)} .steps button.done .ok{opacity:1}
+.steps button.on{color:var(--c-ink);font-weight:600} .steps button.on .n{color:var(--c-accent)}
+.steps .hint{padding-top:var(--space-md);font-size:var(--text-sm);color:var(--c-muted)}
+.wrap{max-width:880px;padding:var(--space-xl) 0 var(--space-2xl);min-width:0}
+.wrap.solo{margin:0 auto;padding-inline:var(--space-lg)}
+.wrap.wide{max-width:1280px}
+
+h1,h2,h3{font-family:var(--f-display);font-weight:600;letter-spacing:-0.022em;color:var(--c-ink);overflow-wrap:break-word;min-width:0;text-wrap:balance}
+h1{font-size:var(--text-h1);line-height:1.08;letter-spacing:-0.028em;margin:0 0 var(--space-md)}
+h2{font-size:var(--text-h2);line-height:1.2;margin:var(--space-2xl) 0 var(--space-md)}
+h3{font-size:var(--text-lg);line-height:1.3;margin:0 0 var(--space-2xs)}
+.kick{display:block;margin-bottom:var(--space-sm);font-size:var(--text-sm);color:var(--c-accent);font-variant-numeric:tabular-nums}
+p.lead{margin:0 0 var(--space-xl);max-width:62ch;font-size:var(--text-lg);line-height:1.5;color:var(--c-ink-2)}
+.mini{font-size:var(--text-sm);color:var(--c-muted);font-weight:400}
+.fact{margin-top:var(--space-2xs);color:var(--c-ink-2)}
+
+/* лист: группа под линейкой, без коробок */
+.card{padding:var(--space-lg) 0;border-top:1px solid var(--c-rule-2)}
+.card.box{padding:var(--space-lg);border:1px solid var(--c-rule);border-radius:var(--cut-l) var(--cut);background:var(--c-key-face)}
+.block-title{margin:0 0 var(--space-md);font-family:var(--f-display);font-size:var(--text-h2);font-weight:600;letter-spacing:-0.022em;line-height:1.2;color:var(--c-ink)}
+.pname{margin:var(--space-lg) 0 var(--space-xs);font-weight:600}
+.block-title + .pname{margin-top:0}
+
+/* выбор одного и галочки */
+.chk{display:flex;gap:var(--space-sm);align-items:flex-start;width:100%;padding:var(--space-sm) var(--space-md);margin-bottom:6px;border:1px solid var(--c-rule);border-radius:var(--radius-input);background:var(--c-key-face);color:var(--c-ink);font-size:var(--text-md);line-height:1.45;text-align:left;cursor:pointer;transition:border-color var(--dur-short) var(--ease-out),background-color var(--dur-short) var(--ease-out)}
+.chk:hover{border-color:var(--c-rule-2)}
+.chk i{flex:none;width:20px;height:20px;margin-top:2px;border:1.5px solid var(--c-rule-2);border-radius:var(--cut);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:700;color:var(--c-accent-ink);background:var(--c-paper)}
+.chk.rad i{border-radius:50%;font-size:9px}
+.chk.on{border-color:var(--c-accent);background:var(--c-accent-wash)}
+.chk.on i{background:var(--c-accent);border-color:var(--c-accent)}
+
+/* клавиши */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--space-lg);border:1px solid var(--c-accent-edge);border-radius:var(--radius-input);background:var(--c-accent);color:var(--c-accent-ink);font-family:var(--f-display);font-size:var(--text-md);font-weight:500;line-height:1;white-space:nowrap;text-decoration:none;box-shadow:var(--shadow-key-accent);cursor:pointer;transition:transform var(--dur-micro) var(--ease-out),box-shadow var(--dur-micro) var(--ease-out),background-color var(--dur-short) var(--ease-out)}
+.btn:hover{background:var(--c-accent-edge)}
+.btn:active{transform:translateY(3px);box-shadow:var(--shadow-key-press)}
+.btn.ghost{background:var(--c-key-face);border-color:var(--c-rule-2);color:var(--c-ink);box-shadow:var(--shadow-key)}
+.btn.ghost:hover{background:var(--c-paper-2)}
+.btn.sm{min-height:36px;padding:0 var(--space-md);font-size:var(--text-sm)}
+.btn:disabled{background:var(--c-paper-3);border-color:var(--c-rule-2);color:var(--c-muted);box-shadow:none;cursor:default;transform:none}
+.nav{display:flex;gap:var(--space-sm);justify-content:space-between;margin-top:var(--space-xl);padding-top:var(--space-lg);border-top:1px solid var(--c-rule-2)}
+
+/* варианты ответа в строку */
+.pick{display:flex;gap:var(--space-xs);flex-wrap:wrap;margin-top:var(--space-sm)}
+.pick button{min-height:36px;padding:0 var(--space-md);border:1px solid var(--c-rule-2);border-radius:var(--radius-input);background:var(--c-key-face);color:var(--c-ink-2);font-size:var(--text-sm);cursor:pointer;transition:background-color var(--dur-short) var(--ease-out),border-color var(--dur-short) var(--ease-out)}
+.pick button:hover{border-color:var(--c-ink-2)}
+.pick button.on.t{background:var(--c-signal);border-color:var(--c-signal);color:var(--c-ink)}
+.pick button.on.o{background:var(--c-teal);border-color:var(--c-teal);color:var(--c-ink)}
+.pick button.on.n{background:var(--c-ink);border-color:var(--c-ink);color:var(--c-paper)}
+
+.tag{display:inline-block;padding:1px var(--space-xs);border-radius:var(--cut);font-size:var(--text-sm);font-weight:500;vertical-align:baseline}
+.tag.t{background:var(--c-signal-wash);color:var(--c-signal-ink)} .tag.o{background:var(--c-teal-wash);color:var(--c-teal-ink)} .tag.n{background:var(--c-paper-3);color:var(--c-muted)} .tag.u{background:var(--c-accent-wash);color:var(--c-accent)} .tag.d{background:var(--c-signal-wash);color:var(--c-signal-ink)}
+
+label{display:block;margin:var(--space-md) 0 var(--space-2xs);font-size:var(--text-sm);color:var(--c-ink-2)}
+input[type=text],input[type=password],textarea{width:100%;padding:var(--space-sm) var(--space-md);border:1px solid var(--c-rule-2);border-radius:var(--radius-input);background:var(--c-key-face);color:var(--c-ink);font-family:inherit;font-size:var(--text-md);line-height:1.45}
+input::placeholder,textarea::placeholder{color:var(--c-muted)}
+textarea{min-height:64px;resize:vertical}
+
+/* матрица SWOT */
+.swot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-md)}
+.swot .q{padding:var(--space-md) var(--space-md) var(--space-lg);border:1px solid var(--c-rule);border-top-width:3px;border-radius:var(--cut) var(--cut) var(--cut-l) var(--cut);background:var(--c-key-face)}
+.swot .q h3{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-xs);margin-bottom:var(--space-xs)}
+.q.S{border-top-color:var(--c-accent)} .q.W{border-top-color:var(--c-ink-2)} .q.O{border-top-color:var(--c-teal)} .q.T{border-top-color:var(--c-signal)}
+.q.off{background:var(--c-paper-2)} .q.off h3{color:var(--c-muted)}
+/* SWOT в цвете: поля залиты своим цветом, во вводном своде крупные буквы */
+.swot .q{border-color:transparent}
+.swot .q.S{background:var(--c-accent-wash);border-top-color:var(--c-accent)}
+.swot .q.O{background:var(--c-teal-wash);border-top-color:var(--c-teal)}
+.swot .q.W{background:var(--c-paper-3);border-top-color:var(--c-ink-2)}
+.swot .q.T{background:var(--c-signal-wash);border-top-color:var(--c-signal)}
+.swot .q.off{background:var(--c-paper-2);border-top-color:var(--c-rule-2)}
+.swot .it.on{background:var(--c-key-face)}
+.swot.axis .q{min-height:150px;display:flex;flex-direction:column;justify-content:center;padding:var(--space-md) var(--space-lg)}
+.swot.axis .q::before{font-family:var(--f-display);font-size:clamp(2.25rem,2vw + 1rem,3.25rem);font-weight:600;line-height:1;letter-spacing:-0.03em;margin-bottom:var(--space-2xs)}
+.swot.axis .q.S::before{content:"S";color:var(--c-accent)} .swot.axis .q.W::before{content:"W";color:var(--c-ink-2)}
+.swot.axis .q.O::before{content:"O";color:var(--c-teal-ink)} .swot.axis .q.T::before{content:"T";color:var(--c-signal-ink)}
+.swot.axis .q h3{font-size:var(--text-h2,1.25rem);margin-bottom:var(--space-2xs)} .swot.axis .q p{margin:0;color:var(--c-ink)}
+.it{display:flex;gap:var(--space-xs);align-items:flex-start;width:100%;padding:6px var(--space-xs);border:0;border-radius:var(--cut);background:none;color:var(--c-ink);font-size:var(--text-sm);line-height:1.45;text-align:left;cursor:pointer}
+.it:hover{background:var(--c-paper-2)}
+.it b{flex:none;width:16px;color:var(--c-rule-2);font-size:15px;line-height:1.3}
+.it.on{background:var(--c-accent-wash)} .it.on b{color:var(--c-star)}
+.it.ro{cursor:default} .it.ro:hover{background:none} .it.ro.on:hover{background:var(--c-accent-wash)}
+
+.concl{margin-bottom:var(--space-sm);padding:var(--space-sm) var(--space-md);border-left:3px solid var(--c-accent);background:var(--c-paper-2)}
+.concl.bad,.concl.warn{border-color:var(--c-signal);background:var(--c-signal-wash)} .concl.good{border-color:var(--c-accent);background:var(--c-accent-wash)}
+.demo{margin-bottom:var(--space-lg);padding:var(--space-xs) var(--space-md);border:1px dashed var(--c-rule-2);border-radius:var(--radius-input);font-size:var(--text-sm);color:var(--c-muted)}
+.err{min-height:20px;margin-top:var(--space-xs);font-size:var(--text-sm);color:var(--c-signal-ink)}
+
+/* стратегии */
+.strat{padding:var(--space-lg);margin-bottom:var(--space-md);border:1px solid var(--c-rule);border-radius:var(--cut-l) var(--cut);background:var(--c-key-face)}
+.strat.on{border-color:var(--c-accent);box-shadow:inset 3px 0 0 var(--c-accent)}
+.strat ol{margin:var(--space-2xs) 0 var(--space-sm);padding-left:22px}
+.strat li{margin-bottom:var(--space-2xs)}
+.stext{font-size:17px;line-height:1.55;margin:var(--space-sm) 0}
+.parts{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-xs);font-size:13px}
+.part{padding:var(--space-xs) var(--space-sm);border-radius:var(--radius-input);background:var(--c-paper);border-top:3px solid var(--c-rule-2)}
+.part span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--c-ink-2);margin-bottom:2px}
+.part i{color:var(--c-ink-2)}
+.part.S,.part.O{border-top-color:var(--c-teal)}.part.T{border-top-color:var(--c-signal)}.part.W{border-top-color:var(--c-accent)}
+@media(max-width:760px){.parts{grid-template-columns:1fr}}
+.strat .concl{background:var(--c-signal-wash)}
+.row{display:flex;gap:var(--space-md);align-items:flex-start}
+.row .grow,.sug .grow{flex:1;min-width:0}
+.why{padding:var(--space-sm) var(--space-md);border-radius:var(--radius-input);background:var(--c-accent-wash);font-size:var(--text-sm)}
+.why ul{margin:var(--space-2xs) 0 0;padding-left:20px}
+.no{padding-top:var(--space-sm);border-top:1px solid var(--c-rule);font-size:var(--text-sm);color:var(--c-ink-2)}
+.no b{color:var(--c-ink)}
+details.card{padding:var(--space-md) 0} details.card .strat{background:var(--c-paper)}
+summary{cursor:pointer}
+
+/* синий финал со знаком */
+.cta{position:relative;overflow:hidden;margin-top:var(--space-xl);padding:var(--space-xl);border-radius:var(--cut-l) var(--cut);background:var(--c-accent);color:var(--c-accent-ink);font-size:var(--text-lg);line-height:1.5}
+.cta h3{color:var(--c-accent-ink);font-size:var(--text-h1);line-height:1.08;margin-bottom:var(--space-md)}
+.cta p{max-width:52ch;margin:0 0 var(--space-lg)}
+.cta .btn{background:var(--c-key-face);border-color:var(--c-rule-2);color:var(--c-ink);box-shadow:0 3px 0 0 var(--c-accent-edge)}
+.cta .xsign{position:absolute;right:-6%;bottom:-34%;width:44%;fill:var(--c-accent-ink);opacity:.1;pointer-events:none}
+.cta > *:not(.xsign){position:relative}
+/* отдельная страница записи на разбор */
+.cta.call{margin-top:0;padding:var(--space-2xl) var(--space-xl)}
+.cta .acts{display:flex;flex-wrap:wrap;gap:var(--space-md)}
+.cta .acts .btn{display:inline-flex;align-items:center;min-height:56px;padding:0 var(--space-xl);font-size:var(--text-lg);text-decoration:none}
+.cta .adr{display:flex;flex-wrap:wrap;gap:var(--space-xs) var(--space-xl);margin-top:var(--space-lg)}
+.cta .adr a{color:var(--c-accent-ink)}
+.rule3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-lg);margin-top:var(--space-lg)}
+.rule3 div{padding-top:var(--space-xs);border-top:1px solid var(--c-rule-2)}
+.rule3 b{display:flex;align-items:center;gap:6px;color:var(--c-accent);font-weight:600;margin-bottom:var(--space-2xs)}
+.rule3 .lk{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;font-size:13px;font-weight:600}
+.rule3 .lk.S{background:var(--c-accent-wash);color:var(--c-accent)} .rule3 .lk.O{background:var(--c-teal-wash);color:var(--c-teal-ink)} .rule3 .lk.T{background:var(--c-signal-wash);color:var(--c-signal-ink)} .rule3 .lk.W{background:var(--c-paper-3);color:var(--c-ink-2)}
+@media(max-width:760px){.rule3{grid-template-columns:minmax(0,1fr)}}
+
+/* свод: схема и маршрут */
+.axis{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:var(--space-xs) var(--space-md);align-items:stretch;margin-bottom:var(--space-xl)}
+.axis .ax{font-size:var(--text-sm);color:var(--c-muted);align-self:center}
+.axis .ax.top{text-align:left;padding-bottom:var(--space-2xs)}
+.axis .q{min-height:132px}
+.axis .q p{margin:0;color:var(--c-ink-2);font-size:var(--text-sm)}
+.rows{border-top:1px solid var(--c-rule-2)}
+.rw{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:var(--space-md);align-items:baseline;padding:var(--space-md) 0;border-bottom:1px solid var(--c-rule)}
+.rw .n{font-size:var(--text-sm);color:var(--c-accent);font-variant-numeric:tabular-nums}
+.rw b{font-weight:600} .rw span.t{display:block;color:var(--c-ink-2)}
+.rw .m{font-size:var(--text-sm);color:var(--c-muted);white-space:nowrap}
+
+/* пять почему */
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-md);margin-bottom:var(--space-xl)}
+.pair div{padding:var(--space-md);border:1px solid var(--c-rule);border-top-width:3px;border-radius:var(--cut) var(--cut) var(--cut-l) var(--cut);background:var(--c-key-face)}
+.pair .soft{border-top-color:var(--c-rule-2)} .pair .hard{border-top-color:var(--c-accent)}
+.pair p{margin:var(--space-xs) 0 0;font-size:var(--text-lg);line-height:1.4}
+.chain{display:grid;gap:var(--space-sm)}
+.chain .lk{display:grid;grid-template-columns:44px minmax(0,1fr);gap:var(--space-md);align-items:start}
+.chain .lk .n{padding-top:var(--space-sm);font-size:var(--text-sm);color:var(--c-accent);font-variant-numeric:tabular-nums}
+
+/* экран ведущего */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--c-rule-2)}
+.grid3 .card{border-top:0;border-left:1px solid var(--c-rule);padding:var(--space-lg)}
+.grid3 .card:first-child{border-left:0;padding-left:0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-md)}
+.big{font-family:var(--f-display);font-size:clamp(2.5rem,3vw + 1rem,3.75rem);font-weight:600;letter-spacing:-0.03em;line-height:1;font-variant-numeric:tabular-nums;margin:var(--space-xs) 0}
+.bar{display:flex;height:22px;border-radius:var(--cut);overflow:hidden;background:var(--c-paper-3);font-size:11px;font-weight:600;color:var(--c-accent-ink)}
+.bar span{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.bar .b1{background:var(--d);color:var(--c-ink)} .bar .b2{background:var(--u);color:var(--c-ink)} .bar .b3{background:var(--r)} .bar .bt{background:var(--t);color:var(--c-ink)} .bar .bo{background:var(--o);color:var(--c-ink)} .bar .bn{background:var(--c-rule-2);color:var(--c-ink)}
+table{width:100%;border-collapse:collapse;font-size:var(--text-sm)}
+td,th{padding:var(--space-xs) var(--space-xs) var(--space-xs) 0;border-bottom:1px solid var(--c-rule);text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--c-muted)}
+.legend{display:flex;gap:var(--space-md);flex-wrap:wrap;margin:0 0 var(--space-sm);font-size:var(--text-sm);color:var(--c-muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.rv{display:flex;gap:var(--space-sm);padding:5px 0;align-items:baseline}
+.rv>span{flex:none;width:42px;font-size:var(--text-sm);font-weight:600;color:var(--c-accent);font-variant-numeric:tabular-nums}
+
+/* вход */
+.gate{min-height:calc(100svh - var(--hdr-h));display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);gap:var(--space-2xl);align-items:center;max-width:1240px;margin:0 auto;padding:var(--space-xl) var(--space-lg)}
+.gate h1{font-size:clamp(2.25rem,3vw + 1rem,3.75rem)}
+.gate .form{padding:var(--space-lg);border:1px solid var(--c-rule);border-radius:var(--cut-l) var(--cut);background:var(--c-key-face)}
+.gate .form label:first-child{margin-top:0}
+.gate .form .btn{margin-top:var(--space-md)}
+
+@media(max-width:980px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:0;padding:0 var(--space-md)}
+  .steps{position:sticky;top:var(--hdr-h);z-index:10;margin:0 calc(-1 * var(--space-md));padding:0 var(--space-md);display:flex;gap:var(--space-lg);overflow-x:auto;border-top:0;border-bottom:1px solid var(--c-rule);background:var(--c-paper)}
+  .steps button{display:flex;flex:none;gap:6px;border-bottom:2px solid transparent;padding:var(--space-sm) 0;white-space:nowrap;font-size:var(--text-sm)}
+  .steps button.on{border-bottom-color:var(--c-accent)} .steps .ok,.steps .hint{display:none}
+  .wrap{padding-top:var(--space-lg)}
+  header .ttl span,header .who .nm{display:none}
+  .gate{grid-template-columns:minmax(0,1fr);align-content:center;gap:var(--space-lg)}
+}
+@media(max-width:760px){
+  .grid3,.grid2,.swot,.pair{grid-template-columns:minmax(0,1fr)}
+  .grid3 .card{border-left:0;padding-left:0;border-top:1px solid var(--c-rule)}
+  .axis{grid-template-columns:minmax(0,1fr)} .axis .ax{display:none}
+  .row{flex-direction:column} .rw{grid-template-columns:32px minmax(0,1fr)} .rw .m{grid-column:2}
+  header{gap:var(--space-sm);padding:0 var(--space-md)} header .ttl{padding-left:var(--space-sm)} .logo{height:20px}
+  .cta{padding:var(--space-lg)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.vb-wke, .vb-wke * { box-sizing: border-box; }
+.vb-wke { position: relative; z-index: 1; padding-block: var(--section-gap-s, 120px); background: var(--e-paper); color: var(--e-ink); font-family: var(--f-body, "Onest"), system-ui, sans-serif; font-size: 1rem; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+.vb-wke .vb-wke__wrap { width: 100%; max-width: var(--container, 1440px); margin-inline: auto; padding-inline: var(--gutter, 64px); }
+.vb-wke .vb-wke__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-xl, 32px); align-items: end; }
+.vb-wke h2 { margin: 0; font-family: var(--f-display, "Onest"), system-ui, sans-serif; font-size: clamp(1.75rem, 1.6vw + 1rem, 2.5rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; color: var(--e-ink); max-width: 24ch; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+.vb-wke .vb-wke__head p { margin: 0; font-size: clamp(1.0625rem, 0.3vw + 1rem, 1.25rem); color: var(--e-ink-2); max-width: 40ch; text-wrap: pretty; }
+.vb-wke .vb-wke__list { margin: var(--space-xl, 40px) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md, 16px); }
+.vb-wke .vb-wke__in { position: relative; display: flex; align-items: center; gap: var(--space-lg, 24px); min-height: 168px; height: 100%; padding: 28px 30% 28px 28px; border-radius: 20px; overflow: hidden; color: var(--e-on); text-decoration: none; isolation: isolate; transition: transform 220ms var(--e-ease); }
+.vb-wke a.vb-wke__in:hover { transform: translateY(-3px); }
+.vb-wke a.vb-wke__in:active { transform: translateY(1px); }
+.vb-wke a.vb-wke__in:focus-visible { outline: 3px solid var(--e-focus); outline-offset: 3px; transition: none; }
+.vb-wke .vb-wke__d--x .vb-wke__in { background: var(--e-x); }
+.vb-wke .vb-wke__d--a .vb-wke__in { background: var(--e-a); }
+.vb-wke .vb-wke__d--o .vb-wke__in { background: var(--e-o); }
+.vb-wke .vb-wke__s { flex: none; display: grid; place-items: center; width: 56px; height: 56px; }
+.vb-wke .vb-wke__s svg { width: 52px; height: 52px; }
+.vb-wke .vb-wke__d--x .vb-wke__s { color: var(--e-on); }
+.vb-wke .vb-wke__d--a .vb-wke__s { color: var(--e-a-sign); }
+.vb-wke .vb-wke__d--o .vb-wke__s { color: var(--e-o-sign); }
+.vb-wke .vb-wke__tx { position: relative; z-index: 1; display: grid; gap: var(--space-2xs, 4px); min-width: 0; }
+.vb-wke .vb-wke__tx b { font-family: var(--f-display, "Onest"), system-ui, sans-serif; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+.vb-wke .vb-wke__tx span { font-size: 0.875rem; line-height: 1.4; color: var(--e-on-2); }
+.vb-wke .vb-wke__tx em { justify-self: start; margin-top: var(--space-xs, 8px); padding: var(--space-2xs, 4px) var(--space-sm, 12px); border-radius: 999px; background: var(--e-here); font-style: normal; font-size: 0.8125rem; color: var(--e-on); }
+.vb-wke .vb-wke__big { position: absolute; z-index: -1; right: -14%; top: 50%; width: 54%; aspect-ratio: 1; transform: translateY(-50%); transition: transform 1200ms var(--e-ease); pointer-events: none; }
+.vb-wke .vb-wke__big svg { width: 100%; height: 100%; }
+.vb-wke .vb-wke__d--x .vb-wke__big { color: var(--e-x-big); }
+.vb-wke .vb-wke__d--a .vb-wke__big { color: var(--e-a-big); }
+.vb-wke .vb-wke__d--o .vb-wke__big { color: var(--e-o-big); }
+.vb-wke a.vb-wke__in:hover .vb-wke__big { transform: translateY(-50%) translateX(-8px); }
+.vb-wke .vb-wke__d--a .vb-wke__big { top: auto; bottom: -6%; right: -2%; transform: none; }
+.vb-wke .vb-wke__d--a a.vb-wke__in:hover .vb-wke__big { transform: translateX(-8px); }
+.vb-wke.is-live .vb-wke__big { transform: translateY(-50%) translateX(40%); }
+.vb-wke.is-live.is-in .vb-wke__big { transform: translateY(-50%); }
+.vb-wke.is-live .vb-wke__d--a .vb-wke__big { transform: translateX(40%); }
+.vb-wke.is-live.is-in .vb-wke__d--a .vb-wke__big { transform: none; }
+.vb-wke.is-live .vb-wke__d:nth-child(2) .vb-wke__big { transition-delay: 120ms; }
+.vb-wke.is-live .vb-wke__d:nth-child(3) .vb-wke__big { transition-delay: 240ms; }
+@media (max-width: 1100px) { .vb-wke .vb-wke__list { grid-template-columns: minmax(0, 1fr); max-width: 640px; } .vb-wke .vb-wke__head { grid-template-columns: minmax(0, 1fr); gap: var(--space-md, 16px); } }
+@media (max-width: 960px) { .vb-wke { padding-block: 80px; } .vb-wke .vb-wke__wrap { padding-inline: var(--space-lg, 24px); } }
+@media (max-width: 640px) { .vb-wke { padding-block: 56px; } .vb-wke .vb-wke__wrap { padding-inline: var(--space-md, 16px); } .vb-wke .vb-wke__in { min-height: 132px; padding: var(--space-lg, 24px) 26% var(--space-lg, 24px) var(--space-lg, 24px); gap: var(--space-md, 16px); } .vb-wke .vb-wke__s, .vb-wke .vb-wke__s svg { width: 40px; height: 40px; } }
+@media (prefers-reduced-motion: reduce) { .vb-wke .vb-wke__in, .vb-wke .vb-wke__big { transition: none !important; } .vb-wke.is-live .vb-wke__big { transform: translateY(-50%); } .vb-wke.is-live .vb-wke__d--a .vb-wke__big { transform: none; } }
+
+.vb-wke{padding-block:var(--space-2xl);margin-top:var(--space-xl)} .vb-wke .vb-wke__wrap{max-width:1240px;padding-inline:var(--space-lg)}
+@media print{header,.steps,.nav,.noprint,.demo,.vb-wke{display:none!important}.shell{display:block}body{background:var(--c-key-face)}.card,.concl,.q,.strat{break-inside:avoid}}
+
+/* ===== страница ведущего ===== */
+:root{--c-os:#6B7CFF}
+.dk{display:grid;grid-template-columns:228px minmax(0,1fr);align-items:start}
+.dk.norail{grid-template-columns:minmax(0,1fr)} .dk.norail .rail{display:none}
+.rail{position:sticky;top:var(--hdr-h);height:calc(100svh - var(--hdr-h));overflow-y:auto;padding:var(--space-md) var(--space-md) var(--space-xl) var(--space-lg);border-right:1px solid var(--c-rule)}
+.rail .g{margin:var(--space-md) 0 var(--space-2xs);font-size:var(--text-sm);color:var(--c-muted)}
+.rail button{display:grid;grid-template-columns:24px minmax(0,1fr);gap:var(--space-2xs);width:100%;padding:5px 0;border:0;background:none;text-align:left;font-size:var(--text-sm);line-height:1.35;color:var(--c-ink-2);cursor:pointer}
+.rail button:hover{color:var(--c-ink)}
+.rail button .n{color:var(--c-muted);font-variant-numeric:tabular-nums}
+.rail button.on{color:var(--c-accent);font-weight:600} .rail button.on .n{color:var(--c-accent)}
+.rail button.act span:last-child{text-decoration:underline;text-decoration-color:var(--c-rule-2);text-underline-offset:3px}
+.stage{min-height:calc(100svh - var(--hdr-h) - 3px);display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0}
+.sl{width:100%;max-width:1240px;margin:0 auto;padding:var(--space-lg) var(--space-2xl) var(--space-md);align-self:center;min-width:0}
+.sl.top{align-self:start}
+.sl.act{max-width:960px}
+.sl h1{font-size:clamp(1.75rem,1.9vw + 1rem,3rem);max-width:30ch;margin-bottom:var(--space-sm)}
+.sl h2{margin:var(--space-lg) 0 0}
+.sl .kick{margin-bottom:var(--space-xs)}
+.sl.act h1{max-width:none;font-size:var(--text-h1)}
+.sl .lead{font-size:clamp(1.125rem,0.4vw + 1rem,1.3125rem);max-width:64ch;margin-bottom:0}
+.sl .src{margin-top:var(--space-lg);font-size:var(--text-sm);color:var(--c-muted);max-width:90ch}
+.pager{display:flex;align-items:center;gap:var(--space-sm);padding:var(--space-sm) var(--space-2xl) var(--space-md);border-top:1px solid var(--c-rule);font-size:var(--text-sm);color:var(--c-muted)}
+.pager .sp{flex:1}
+.pager kbd{font-family:inherit;padding:1px 6px;border:1px solid var(--c-rule-2);border-radius:var(--cut)}
+.hbtn{border:0;background:none;padding:0;font-size:var(--text-sm);color:var(--c-accent);text-decoration:underline;text-decoration-color:var(--c-rule-2);text-underline-offset:3px;cursor:pointer}
+/* цифры */
+.figs{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));border-top:1px solid var(--c-rule-2);margin-top:var(--space-lg)}
+.figs .fg{padding:var(--space-lg) var(--space-lg) 0 var(--space-lg);border-left:1px solid var(--c-rule)}
+.figs .fg:first-child{border-left:0;padding-left:0}
+.figs .fg{container-type:inline-size;min-width:0}
+.figs .num{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .18em;font-family:var(--f-display);font-weight:600;font-size:clamp(2.25rem,25cqw,4.75rem);letter-spacing:-0.035em;line-height:1}
+.figs .num .v{white-space:nowrap}
+.figs .num .u{font-size:.4em;letter-spacing:-0.01em;white-space:nowrap}
+.figs .num.acc{color:var(--c-accent)} .figs .num.sig{color:var(--c-signal-ink)}
+.figs .lab{margin-top:var(--space-sm);color:var(--c-ink-2);max-width:26ch}
+/* столбики */
+.cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--space-md);align-items:end;height:250px;margin-top:var(--space-lg);padding-bottom:var(--space-xs);border-bottom:1px solid var(--c-rule-2)}
+.cols .c{display:flex;gap:6px;align-items:flex-end;justify-content:center;height:100%}
+.cols .b{flex:1;max-width:72px;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.cols .b i{display:block;border-radius:var(--cut) var(--cut) 0 0;background:var(--c-accent);min-height:2px}
+.cols .b.p i{background:var(--c-glyph-2)} .cols .b.s i{background:var(--c-signal)} .cols .b.g i{background:var(--c-glyph-3)}
+.cols .b span{margin-bottom:6px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.colsx{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--space-md);margin-top:var(--space-xs);font-size:var(--text-sm);color:var(--c-ink-2);text-align:center}
+.key{display:flex;gap:var(--space-lg);margin-top:var(--space-md);font-size:var(--text-sm);color:var(--c-muted)}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:2px;vertical-align:-1px;background:var(--c-accent)}
+.key i.p{background:var(--c-glyph-2)}
+.split{display:grid;gap:var(--space-xs);margin-top:var(--space-xl)}
+.split .ln{display:grid;grid-template-columns:150px minmax(0,1fr);gap:var(--space-md);align-items:center}
+.split .bar{height:44px;font-size:var(--text-md)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-2xl);margin-top:var(--space-lg)}
+.two h3{padding-bottom:var(--space-xs);border-bottom:3px solid var(--c-rule-2)}
+.two .up h3{border-color:var(--c-teal)} .two .dn h3{border-color:var(--c-signal)}
+.two .r{padding:var(--space-xs) 0;border-bottom:1px solid var(--c-rule)}
+.two .r b{display:block;font-weight:600} .two .r span{color:var(--c-ink-2);font-size:var(--text-sm)}
+.sl table{font-size:var(--text-lg);margin-top:var(--space-lg)} .sl table td,.sl table th{padding:var(--space-sm) var(--space-md) var(--space-sm) 0;font-variant-numeric:tabular-nums}
+.neg{color:var(--c-signal-ink);font-weight:600} .pos{color:var(--c-accent);font-weight:600}
+.big-rows{margin-top:var(--space-lg)}
+.big-rows .rw{grid-template-columns:56px minmax(0,1fr);padding:var(--space-md) 0}
+.big-rows .rw b{font-family:var(--f-display);font-size:var(--text-h2);letter-spacing:-0.02em}
+.big-rows .rw .n{font-size:var(--text-lg)}
+/* обложка и финал */
+.cover{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);gap:var(--space-2xl);align-items:stretch}
+.plate{position:relative;overflow:hidden;min-height:400px;border-radius:var(--cut-l) var(--cut);background:var(--c-accent);color:var(--c-accent-ink);padding:var(--space-xl);display:flex;flex-direction:column;justify-content:flex-end}
+.plate .xsign{position:absolute;right:-14%;top:-10%;width:92%;fill:var(--c-accent-ink);opacity:.12}
+.plate p{position:relative;margin:0;font-size:var(--text-lg);max-width:26ch}
+.fin{position:relative;overflow:hidden;border-radius:var(--cut-l) var(--cut);background:var(--c-accent);color:var(--c-accent-ink);padding:var(--space-2xl)}
+.fin h1{color:var(--c-accent-ink)} .fin .lead{color:var(--c-accent-ink);opacity:.92}
+.fin .xsign{position:absolute;right:-8%;bottom:-40%;width:52%;fill:var(--c-accent-ink);opacity:.1;pointer-events:none}
+.fin .acts{position:relative;display:flex;flex-wrap:wrap;gap:var(--space-md);margin-top:var(--space-xl)}
+.fin .btn{min-height:60px;padding:0 var(--space-xl);font-size:var(--text-lg);background:var(--c-key-face);border-color:var(--c-rule-2);color:var(--c-ink);box-shadow:0 3px 0 0 var(--c-accent-edge)}
+.fin .adr{position:relative;display:flex;flex-wrap:wrap;gap:var(--space-xl);margin-top:var(--space-lg);font-size:var(--text-lg)}
+.fin .adr a{color:var(--c-accent-ink);text-decoration-color:oklch(100% 0 0 / .4)}
+.fin2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,0.8fr);gap:var(--space-xl);align-items:center;padding:var(--space-xl)}
+.fin2 .vid{position:relative;aspect-ratio:16/9;border-radius:var(--cut-l) var(--cut);overflow:hidden;background:var(--c-accent-edge)}
+.fin2 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.fin2 .txt{position:relative;min-width:0} .fin2 h1{font-size:clamp(1.5rem,1.2vw + 1rem,2.25rem)} .fin2 .lead{font-size:var(--text-lg)}
+.fin2 .acts{margin-top:var(--space-lg)} .fin2 .btn{min-height:52px;padding:0 var(--space-lg);font-size:var(--text-md)} .fin2 .adr{gap:var(--space-xs) var(--space-lg);font-size:var(--text-md);flex-direction:column}
+@media(max-width:1100px){.fin2{grid-template-columns:minmax(0,1fr)}}
+/* большая матрица */
+.mx{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) minmax(0,1fr);gap:var(--space-sm);margin-top:var(--space-lg);position:relative}
+.mx .ax{align-self:center;font-size:var(--text-md);color:var(--c-muted)}
+.mx .ax.t{align-self:end;padding-left:var(--space-md)}
+.mx .q{min-height:132px;padding:var(--space-md) var(--space-lg);border:1px solid var(--c-rule);border-top-width:4px;border-radius:var(--cut) var(--cut) var(--cut-l) var(--cut);background:var(--c-key-face)}
+.mx .q.W,.mx .q.T{padding-left:84px}
+.mx .q .lt{font-family:var(--f-display);font-size:clamp(2rem,2vw + 1rem,3rem);font-weight:600;line-height:1;letter-spacing:-0.03em;color:var(--c-rule-2)}
+.mx .q.S .lt{color:var(--c-accent)} .mx .q.W .lt{color:var(--c-ink-2)} .mx .q.O .lt{color:var(--c-teal-ink)} .mx .q.T .lt{color:var(--c-signal-ink)}
+.mx .q h3{margin:var(--space-2xs) 0 0;font-size:var(--text-h2)}
+.mx .q p{margin:0;color:var(--c-ink-2)}
+.mx .hub{position:absolute;left:calc(120px + var(--space-sm) + (100% - 120px - var(--space-sm)) / 2);top:calc(50% + 14px);translate:-50% -50%;display:grid;place-items:center;width:112px;height:112px;border-radius:50%;background:var(--c-accent);color:var(--c-accent-ink);font-family:var(--f-display);font-weight:600;font-size:var(--text-lg);box-shadow:0 0 0 8px var(--c-paper)}
+.rule3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-lg);margin-top:var(--space-lg)}
+.rule3 div{padding-top:var(--space-xs);border-top:1px solid var(--c-rule-2);font-size:var(--text-md)}
+.rule3 b{display:block;color:var(--c-accent);font-size:var(--text-sm);font-weight:500;margin-bottom:var(--space-2xs)}
+/* SWOT: поля в цвете, симметричные отступы вокруг круга, буквы-метки у правил */
+.mx .q{min-height:150px;display:flex;flex-direction:column;justify-content:center;border-color:transparent}
+.mx .q.S{background:var(--c-accent-wash);border-top-color:var(--c-accent)}
+.mx .q.O{background:var(--c-teal-wash);border-top-color:var(--c-teal)}
+.mx .q.W{background:var(--c-paper-3);border-top-color:var(--c-ink-2)}
+.mx .q.T{background:var(--c-signal-wash);border-top-color:var(--c-signal)}
+.mx .q.S,.mx .q.O{padding-right:84px}
+.mx .q .lt{font-size:clamp(2.5rem,2.6vw + 1rem,4rem)}
+.mx .q p{color:var(--c-ink)}
+.mx .hub{box-shadow:0 0 0 8px var(--c-paper)}
+.rule3 b{display:flex;align-items:center;gap:6px;font-size:var(--text-md);font-weight:600}
+.rule3 .lk{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;font-family:var(--f-display);font-size:13px;font-weight:600;color:var(--c-ink)}
+.rule3 .lk.S{background:var(--c-accent-wash);color:var(--c-accent)} .rule3 .lk.O{background:var(--c-teal-wash);color:var(--c-teal-ink)} .rule3 .lk.T{background:var(--c-signal-wash);color:var(--c-signal-ink)} .rule3 .lk.W{background:var(--c-paper-3);color:var(--c-ink-2)}
+/* схема организации */
+.org{display:block;width:100%;max-width:1000px;height:auto;margin:var(--space-sm) auto 0}
+.org .env{fill:none;stroke:var(--c-rule-2);stroke-dasharray:4 7;stroke-width:1.5}
+.org .bx{fill:var(--c-key-face);stroke:var(--c-rule-2);stroke-width:1.5}
+.org .bx.m{fill:var(--c-accent);stroke:var(--c-accent-edge)}
+.org .bx.f{stroke:var(--c-accent);stroke-width:2}
+.org text{font-family:var(--f-body);font-size:17px;fill:var(--c-ink);text-anchor:middle}
+.org text.w{fill:var(--c-accent-ink);font-weight:600} .org text.sm{font-size:15px;fill:var(--c-muted)} .org text.wm{font-size:15px;fill:var(--c-accent-ink);opacity:.85}
+.org text.l{text-anchor:start} .org text.e{font-size:15px;fill:var(--c-muted)}
+.org .ar{fill:none;stroke:var(--c-accent);stroke-width:2.5;marker-end:url(#ah)}
+.org .ln{fill:none;stroke:var(--c-glyph-3);stroke-width:1.5}
+.org .io{fill:none;stroke:var(--c-signal);stroke-width:2.5;marker-end:url(#ao)}
+.org #ah path{fill:var(--c-accent)} .org #ao path{fill:var(--c-signal)}
+
+/* организация как система: схема по шагам */
+.osys{position:relative;margin-top:var(--space-sm);border:1px solid var(--c-rule);border-radius:var(--cut-l) var(--cut);background-color:var(--c-key-face);background-image:radial-gradient(circle at 4px 8px,var(--c-glyph-2) 1px,transparent 1.5px);background-size:16px 16px;overflow:hidden}
+.osys svg{display:block;width:100%;height:auto;max-height:calc(100svh - 385px);margin:0 auto}
+.sl:has(.osys) .lead{font-size:var(--text-md);max-width:none}
+.sl:has(.ex) h1{max-width:none} .sl:has(.ex) .ex{margin-top:var(--space-md)} .sl:has(.ex) .ex dl{font-size:.8125rem} .sl:has(.ex) .ex p{font-size:.8125rem}
+.osys text{font-family:var(--f-body);font-size:17px;fill:var(--c-ink);text-anchor:middle}
+.osys text.hd{font-weight:600;fill:var(--c-accent-ink)} .osys text.hd.dk{fill:var(--c-ink)}
+.osys text.cp{font-size:14px;fill:var(--c-muted)}
+.osys text.ex{font-size:15px;font-weight:600;fill:var(--c-ink-2)}
+.osys text.fl{font-size:14px;fill:var(--c-ink-2)}
+.osys .ob{opacity:0;animation:obIn .6s var(--ease-out) forwards;animation-delay:calc(var(--d) * 90ms)}
+@keyframes obIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.osys .body{fill:var(--c-key-face);stroke:var(--c-rule-2);stroke-width:1.5;transition:stroke var(--dur-short) var(--ease-out)}
+.osys .cap{fill:var(--c-accent)}
+.osys .k-mk .cap{fill:var(--c-glyph-4)} .osys .k-org .cap{fill:var(--c-ink)} .osys .k-hr .cap{fill:var(--c-teal)} .osys .k-it .cap{fill:var(--c-os)} .osys .k-fin .cap{fill:var(--c-signal)}
+.osys .ob.hot .body{stroke:var(--c-accent);stroke-width:2.5}
+.osys .ob.dim{opacity:.38;animation:none}
+.osys .man{fill:var(--c-ink-2)}
+.osys .fg{opacity:0;transition:opacity .35s var(--ease-out)}
+.osys .fg.on{opacity:1}
+.osys .fg path.w{fill:none;stroke:var(--c-accent);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s var(--ease-out);marker-end:url(#oa)}
+.osys .fg.on path.w{stroke-dashoffset:0}
+.osys .fg.old path.w{stroke:var(--c-glyph-3)} .osys .fg.old .pl{display:none} .osys .fg.old path.w{marker-end:url(#ob)}
+.osys #oa path{fill:var(--c-accent)} .osys #ob path{fill:var(--c-glyph-3)}
+.osys .pl{fill:var(--c-signal);opacity:0} .osys .fg.on .pl{opacity:1}
+.osteps{display:flex;align-items:center;gap:var(--space-md);margin-top:var(--space-sm);min-height:52px}
+.osteps .say{flex:1;font-size:var(--text-lg);line-height:1.35}
+.osteps .cnt{font-size:var(--text-sm);color:var(--c-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.osys .ob{animation:none;opacity:1}.osys .pl{display:none}.osys .fg path.w{transition:none}}
+
+/* движение на входе слайда */
+.split .bar .g1{background:var(--c-glyph-2);color:var(--c-ink)} .split .bar .g2{background:var(--c-glyph-3);color:var(--c-ink)} .split .bar .g3{background:var(--c-accent)}
+.split .bar{border-radius:var(--radius-input)}
+.fx .split .bar span{transform-origin:left;animation:fxX .8s var(--ease-out) both}
+.fx .split .ln:nth-child(2) .bar span{animation-delay:.18s}
+.fx .cols .b i{transform-origin:bottom;animation:fxY .8s var(--ease-out) both;animation-delay:calc(var(--j) * 70ms)}
+.fx .cols .b span{animation:fxIn .5s var(--ease-out) both;animation-delay:calc(var(--j) * 70ms + .35s)}
+.fx .figs .fg,.fx .rows .rw,.fx .two .r,.fx .ex .e,.fx .why5 .st,.fx .rule3 div,.fx .mx .q,.fx table tr{animation:fxIn .55s var(--ease-out) both;animation-delay:calc(var(--k,0) * 70ms)}
+.fx .mx .hub{animation:fxPop .6s var(--ease-out) .45s both}
+.fx h1,.fx .lead{animation:fxIn .5s var(--ease-out) both}
+@keyframes fxIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fxY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes fxX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fxPop{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+.xsign path{transform-box:fill-box}
+.fx .xsign path:first-child{animation:xL 1.1s var(--ease-out) both}
+.fx .xsign path:last-child{animation:xR 1.1s var(--ease-out) both}
+@keyframes xL{from{transform:translateX(-26%)}to{transform:none}}
+@keyframes xR{from{transform:translateX(26%)}to{transform:none}}
+.prog{position:sticky;top:var(--hdr-h);z-index:15;height:3px;background:var(--c-rule)}
+.prog i{display:block;height:100%;background:var(--c-accent);transform-origin:left;transition:transform .5s var(--ease-out)}
+@media(prefers-reduced-motion:reduce){.fx *{animation:none!important}}
+
+/* 5 почему: дерево */
+.wtabs{display:flex;flex-wrap:wrap;gap:var(--space-xs);margin-top:var(--space-sm)}
+.wtabs button{min-height:36px;padding:0 var(--space-md);border:1px solid var(--c-rule-2);border-radius:var(--radius-input);background:var(--c-key-face);color:var(--c-ink-2);font-size:var(--text-sm);cursor:pointer;transition:background-color var(--dur-short) var(--ease-out),border-color var(--dur-short) var(--ease-out)}
+.wtabs button:hover{border-color:var(--c-ink-2)}
+.wtabs button.on{background:var(--c-ink);border-color:var(--c-ink);color:var(--c-paper)}
+.sl.wy h1{max-width:none;font-size:clamp(1.5rem,1.4vw + 1rem,2.25rem);margin-bottom:var(--space-2xs)} .sl.wy .lead{font-size:var(--text-md);max-width:none} .sl.wy .osteps{min-height:40px;margin-top:var(--space-xs)} .sl.wy .osteps .say{font-size:var(--text-md)}
+.tree{margin-top:var(--space-xs)}
+.tree .root{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1.2fr);gap:var(--space-xs) var(--space-md);align-items:baseline;padding:var(--space-sm) var(--space-lg);border-radius:var(--cut-l) var(--cut);background:var(--c-accent);color:var(--c-accent-ink)}
+.tree .root span{font-size:var(--text-sm);opacity:.8}
+.tree .root b{font-family:var(--f-display);font-size:var(--text-lg);font-weight:600;letter-spacing:-0.02em;line-height:1.2}
+.tree .brs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 var(--space-lg);margin:0 auto;max-width:calc(var(--n) * 420px)}
+.tree .br{display:grid;align-content:start}
+.tree .nd{position:relative;margin-top:20px;padding:6px var(--space-md);border:1px solid var(--c-rule-2);border-radius:var(--radius-input);background:var(--c-key-face);font-size:.9375rem;line-height:1.3;transition:opacity .45s var(--ease-out),transform .45s var(--ease-out)}
+.tree .nd::before{content:"";position:absolute;left:28px;top:-21px;height:20px;border-left:2px solid var(--c-glyph-3)}
+.tree .nd::after{content:"почему?";position:absolute;left:40px;top:-20px;font-size:.8125rem;font-weight:400;line-height:1.4;color:var(--c-muted)}
+.tree .nd.l1::after{content:""}
+.tree .nd.leaf{border-color:var(--c-accent);border-width:2px;background:var(--c-accent-wash);font-weight:600}
+.tree .nd.leaf small{display:block;font-size:.8125rem;font-weight:500;color:var(--c-accent)}
+.tree .nd.hid{opacity:0;transform:translateY(-10px)}
+@media(prefers-reduced-motion:reduce){.tree .nd{transition:none}}
+@media(max-width:1100px){.tree .brs{grid-template-columns:minmax(0,1fr)}}
+/* примеры стратегий */
+.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-md);margin-top:var(--space-lg)}
+.ex .e{display:flex;flex-direction:column;padding:var(--space-md);border:1px solid var(--c-rule);border-radius:var(--cut-l) var(--cut);background:var(--c-key-face)}
+.ex h3{font-size:var(--text-lg);margin-bottom:var(--space-sm)}
+.ex dl{margin:0 0 var(--space-sm);display:grid;gap:2px;font-size:var(--text-sm)}
+.ex dt{font-weight:600} .ex dd{margin:0;color:var(--c-ink-2);padding-left:var(--space-sm);border-left:3px solid var(--c-rule-2)}
+.ex dd.S{border-color:var(--c-accent)} .ex dd.O{border-color:var(--c-teal)} .ex dd.T{border-color:var(--c-signal)} .ex dd.W{border-color:var(--c-ink-2)}
+.ex dt{margin-top:var(--space-2xs)}
+.ex p{margin:auto 0 0;padding-top:var(--space-sm);font-size:var(--text-sm);line-height:1.5;border-top:1px solid var(--c-rule-2)}
+/* пять почему */
+.why5{display:grid;gap:var(--space-2xs);margin-top:var(--space-md)}
+.why5 .st{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:var(--space-lg);padding:var(--space-xs) var(--space-md);border-left:3px solid var(--c-rule-2);background:var(--c-key-face);margin-left:calc(var(--i) * 28px)}
+.why5 .st .qq{color:var(--c-muted)} .why5 .st.last{border-color:var(--c-accent);background:var(--c-accent-wash)}
+.why5 .st.first{border-color:var(--c-signal)}
+.todo{columns:2;column-gap:var(--space-2xl);margin:var(--space-xs) 0 0;padding-left:20px}
+@media(max-width:1100px){.dk{grid-template-columns:minmax(0,1fr)}.rail{display:none}.sl{padding-inline:var(--space-lg)}.cover,.two,.ex{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.mx{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mx .ax,.mx .hub{display:none}.why5 .st{margin-left:0;grid-template-columns:minmax(0,1fr)}}
+@media print{.rail,.pager{display:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>window.__Q=Object.assign(Object.fromEntries(new URLSearchParams(location.search)),{deck:''});</script>
+<script>
+// ====== ДАННЫЕ ======
+const BLOCKS=['Управление организацией','Управленческий учёт','PR и маркетинг','Продажи и управление проектами','Производство','Персонал','Запас прочности'];
+// Чек-лист собран из диагностики по 17 параметрам (утверждения уровней «юность» и «расцвет») плюс блок «Запас прочности».
+// У темы есть состояния (st, участник выбирает одно; сильная сторона только верхнее, l:3) и опоры (plus, галочки: каждая отдельная сильная сторона).
+const PARAMS=[
+ {id:1,b:0,n:'Цели компании',st:[
+   {l:1,t:'Цели компании не сформулированы и размыты'},
+   {l:2,t:'Цели компании ясны и записаны'},
+   {l:3,t:'Цели компании разложены на задачи, понятные команде, и доведены до неё'}]},
+ {id:2,b:0,n:'Роль собственника и оргструктура',st:[
+   {l:1,t:'Оргструктура «солнышко»: я бутылочное горлышко для большого количества решений. Даю поручения, принимаю результаты, взаимодействую со всеми сотрудниками компании'},
+   {l:2,t:'Управляю проектами: ищу сотрудников и новые проекты, решаю вопросы качества, сроков и себестоимости. Наверняка знаю только затраты. Какой финансовый результат компания создала за неделю или месяц, не вижу'},
+   {l:3,t:'Управляю бизнесом по прибыли. Проектами занимается команда, функции распределены. Вижу, какой результат компания создала за неделю и за месяц'}],
+  plus:[{k:'mgmt',n:'Управленческая команда',t:'Есть управленческая команда: руководитель производства и руководители проектов, которым можно передавать функции'}]},
+ {id:4,b:0,n:'Регулярный менеджмент',st:[
+   {l:1,t:'Регулярных встреч по показателям нет, собираемся, когда горит'},
+   {l:1,t:'Обсуждаем сроки, графики, показатели проектов'},
+   {l:2,t:'Обсуждаем показатели бизнеса, но показателей не хватает, чтобы управлять достижением целей'},
+   {l:3,t:'Регулярно обсуждаем все показатели, которые нужны для управления финансовым результатом'}]},
+ {id:5,b:1,n:'Финансовый учёт и прогноз',st:[
+   {l:1,t:'Есть таблица учёта движения денежных средств. Управляем фактически по кассовому методу, не по прибыли'},
+   {l:2,t:'Есть отчёт о прибылях и убытках (БДР) за прошлый год по месяцам'},
+   {l:3,t:'Каждый месяц сравниваем план и факт по прибыли и обновляем план на следующий квартал и полугодие'}]},
+ {id:6,b:2,n:'Ниша и портфель проектов',st:[
+   {l:1,t:'Выполняем различные виды проектирования без чёткой специализации. Сталкиваемся с высокой конкуренцией и ценовым давлением'},
+   {l:2,t:'Знаем свою нишу и сегменты заказчиков, на которых зарабатываем'},
+   {l:3,t:'Есть план продаж по типам проектов и сегментам, и он выполняется'}],
+  plus:[{k:'expert',n:'Техническая экспертиза в своём типе объектов',t:'У нас сильная техническая экспертиза в своём типе объектов'},
+        {k:'bim',n:'BIM, допуски, редкие компетенции',t:'Есть BIM, допуски или редкие компетенции, которых нет у большинства конкурентов'}]},
+ {id:7,b:2,n:'Бренд и позиционирование',st:[
+   {l:1,t:'Есть минимальная упаковка, обычный сайт без чёткого позиционирования. Бренд не помогает продавать, чёткой специализации нет'},
+   {l:3,t:'Имеем чёткое позиционирование и специализацию. Могли бы брать больше заказов, если бы успевали их качественно выполнять'}],
+  plus:[{k:'rep',n:'Репутация: зовут без тендера',t:'Нас знают по репутации: заказчики зовут без тендера'},
+        {k:'diff',n:'Понятное отличие от конкурентов',t:'Можем в двух фразах сказать, чем отличаемся от конкурентов, и команда говорит то же самое'},
+        {k:'pr',n:'Работа над узнаваемостью',t:'Регулярно работаем над узнаваемостью: кейсы, публикации, выступления, единый стиль'}]},
+ {id:8,b:2,n:'Маркетинг',st:[
+   {l:1,t:'Работает только сарафанное радио'},
+   {l:2,t:'Сами находим новых заказчиков и выставляем им предложения'},
+   {l:3,t:'Есть системный маркетинг. Точно понимаем, сколько КП выставляем и на какую сумму в месяц. План по выставлению КП выполняем с точностью 80%'}],
+  plus:[{k:'lead',n:'Есть ответственный за заявки',t:'За привлечение заявок отвечает конкретный сотрудник'}]},
+ {id:9,b:3,n:'Продажи',st:[
+   {l:1,t:'Я как собственник лично решаю, берём ли мы проект и по какой цене, и сам веду переговоры до подписания договора'},
+   {l:2,t:'Переговоры и КП ведут сотрудники, клиенты и история общения занесены в CRM'},
+   {l:3,t:'Есть новые договоры, заключённые без моего участия'}],
+  plus:[{k:'loyal',n:'Постоянные заказчики и повторные заказы',t:'Есть постоянные заказчики, которые возвращаются с повторными заказами'}]},
+ {id:10,b:3,n:'Управление проектами',st:[
+   {l:1,t:'Проекты - это сплошная проблема. Управлять отношениями с нашими заказчиками практически невозможно'},
+   {l:2,t:'Лично я как собственник умею управлять проектами, но на команду в этом вопросе в полной мере положиться не могу'},
+   {l:3,t:'Моя команда чётко ведёт отношения с клиентами. Я уверен, что клиент будет доволен и обратится к нам повторно, и финансовый результат проектов под контролем'}],
+  plus:[{k:'addwork',n:'Допработы оформляются и оплачиваются',t:'Дополнительные работы оформляем отдельным соглашением и получаем за них оплату'},
+        {k:'advance',n:'Аванс и поэтапная оплата',t:'В договорах есть аванс и поэтапная оплата'}]},
+ {id:19,b:4,n:'Качество и сроки',st:[
+   {l:1,t:'Сроки выдачи документации часто срываются. Замечания заказчика и экспертизы исправляем в авральном режиме'},
+   {l:2,t:'Сроки в основном держим, но за счёт переработок и личного контроля руководителей'},
+   {l:3,t:'Сдаём в срок, замечаний экспертизы мало. Переделки считаем и разбираем их причины'}]},
+ {id:11,b:4,n:'Себестоимость и цена',st:[
+   {l:1,t:'Трудоёмкость и себестоимость большинства проектов мы не знаем в цифрах'},
+   {l:2,t:'Процесс проектирования описан по операциям: состав работ, результаты, требования (техкарта)'},
+   {l:3,t:'Себестоимость проекта считаем до подписания договора по нормам трудозатрат'}]},
+ {id:12,b:4,n:'Расписание и загрузка',st:[
+   {l:1,t:'Работаем в режиме «аврал, простой». Ресурсы идут туда, где сильнее горит'},
+   {l:2,t:'Есть пофамильное расписание работ минимум на две недели вперёд'},
+   {l:3,t:'Все задачи ставятся через таск-менеджер, сроки увязаны с расписанием. Производство загружено ровно'}]},
+ {id:13,b:4,n:'Учёт трудозатрат и выработки',st:[
+   {l:1,t:'На выручку смотрим постфактум, в конце месяца. Фактические трудозатраты и выработку по проектам не считаем'},
+   {l:2,t:'Собираем фактические трудозатраты по проектам'},
+   {l:3,t:'Каждый месяц видим выработку на человека и точность сроков'}],
+  plus:[{k:'lead_m',n:'Опережающие метрики',t:'Есть инструмент принятия решений и прогнозирования: опережающие метрики показывают, как неделя приближает к квартальным целям'}]},
+ {id:22,b:4,n:'Субподряд',st:[
+   {l:1,t:'Субподряд берём, когда не успеваем сами. Его долю в выручке и влияние на прибыль не считаем'},
+   {l:2,t:'Долю субподряда знаем, но решаем по каждому проекту отдельно, по ситуации'},
+   {l:3,t:'Субподряд планируем заранее: знаем его долю в выручке и прибыль по каждому проекту с субподрядом'}]},
+ {id:20,b:4,n:'Технологии: BIM и ИИ',st:[
+   {l:1,t:'Работаем так, как привыкли. BIM не используем или используем по требованию заказчика, ИИ сотрудники пробуют сами, кто как умеет'},
+   {l:2,t:'Часть проектов делаем в BIM, ИИ используют отдельные сотрудники. Эффект в деньгах не считали'},
+   {l:3,t:'BIM и ИИ встроены в операции техкарты, эффект в трудозатратах измеряем'}]},
+ {id:14,b:5,n:'Регламенты',st:[
+   {l:1,t:'Как делать работу, знают опытные сотрудники. Регламентов нет, или их написал руководитель сверху и по ним никто не работает'},
+   {l:2,t:'Регламенты по ключевым процессам написаны'},
+   {l:3,t:'Люди действительно работают по регламентам, регламенты обновляются'}]},
+ {id:15,b:5,n:'Найм и развитие людей',st:[
+   {l:1,t:'Найм - это проблема, качественных специалистов на рынке не найти'},
+   {l:2,t:'Нанимаем по знакомым и через сайты вакансий, когда появляется срочная потребность'},
+   {l:3,t:'Найм работает как воронка: поток кандидатов, тестовые задания, понятные этапы'}],
+  plus:[{k:'adapt',n:'Адаптация и развитие людей',t:'Есть адаптация новичков и планы развития сотрудников'}]},
+ {id:21,b:5,n:'Удержание людей',st:[
+   {l:1,t:'Сильные сотрудники уходят. Каждый уход ключевого человека бьёт по проектам'},
+   {l:2,t:'Ключевые люди держатся на личных отношениях с собственником'},
+   {l:3,t:'Ключевые люди остаются надолго: есть карьерные ступени и понятный рост дохода, специалистов выращиваем внутри'}],
+  plus:[{k:'core',n:'Ядро команды работает вместе много лет',t:'Есть ядро команды, которое работает вместе много лет'}]},
+ {id:16,b:5,n:'Должности и функционал',st:[
+   {l:1,t:'В компании есть многофункциональные, сложно заменимые сотрудники, на которых держатся многие процессы'},
+   {l:3,t:'Сотрудники специализированы по направлениям проектирования и по уровню квалификации'}]},
+ {id:17,b:5,n:'Оплата и цели бизнеса',st:[
+   {l:1,t:'Платим оклады и премии, которые не влияют на цели компании. Размер премии решает собственник'},
+   {l:2,t:'Оплата руководителей и ГИПов зависит от результатов проектов или продаж'},
+   {l:3,t:'Вознаграждение привязано к целям компании во всех подразделениях'}]},
+ {id:18,b:6,n:'Запас прочности',st:[
+   {l:1,t:'Живём от поступления до поступления. Задержка оплаты у одного крупного заказчика ставит под вопрос зарплату'},
+   {l:2,t:'Есть либо резерв, либо портфель договоров, но потеря крупного заказчика заставила бы сокращать команду'},
+   {l:3,t:'Есть денежный резерв минимум на два месяца расходов, подписанных договоров хватает на полгода загрузки, нет критической зависимости от 2–3 основных клиентов'}]}
+];
+const PLUS=PARAMS.flatMap(p=>(p.plus||[]).map(x=>({...x,pid:p.id})));
+const PL=k=>PLUS.find(x=>x.k===k);
+const P=id=>PARAMS.find(p=>p.id===id);
+const BANDS=['до 10 млн ₽','10–50 млн ₽','50–100 млн ₽','100–300 млн ₽','от 300 млн ₽'];
+const GROUPS=['Рынок в целом','Размер компании','Сегменты: где спрос','Экономика компании','Заказчик','Люди и технологии'];
+const TREND={up:['растёт','o'],down:['снижается','t'],peak:['пик пройден','d'],mix:['разная динамика','n']};
+// Выводы по рынку. Цифры: презентация форума «Лидеры проектирования» (13.11.2026) и исследование Simplexity (отчётность ФНС по 1 188 компаниям за 2021–2025,
+// реестр НОПРИЗ, Росстат, ДОМ.РФ), экспресс-опрос Simplexity 20 компаний 12.11.2026, опрос проектировщиков РУСЭКО 2026 (228 ответов).
+// g = группа, sec = вывод про сегмент (участник отмечает «мы здесь работаем»), band = вывод показывается только выбранной группе по выручке.
+const THESES=[
+ {id:'m1',g:0,t:'Рынок проектирования в 2025 году впервые сократился',f:'В 2025 году выручка рынка снизилась на 2%. С учётом роста цен снижение составило 10%. За четыре года рынок вырос в рублях на 43%, и почти весь этот рост дала инфляция. В 2026 году новых договоров стало меньше у 11 из 19 опрошенных компаний.',p:[6,8,9,18]},
+ {id:'m13',g:0,t:'Рост числа ликвидаций малых компаний',f:'С января по середину ноября 2026 года закрылось 1 066 проектных компаний. За весь 2025 год закрылось 845. Девять из десяти закрывшихся компаний имели выручку до 10 млн ₽. Новых компаний открывается меньше, чем закрывается.',p:[5,9,15,18]},
+ {id:'k2',g:0,t:'Рынку нужны устойчивые компании',f:'На 2,8% компаний приходится 56% выручки рынка. На 80% компаний приходится 13% выручки. Компании с выручкой от 300 млн ₽ реже работают в убыток: убыточный год за пять лет был у 18–29% таких компаний. У остальных от 31 до 61%. У компаний от 1 млрд ₽ прибыль с рубля выручки меняется от года к году на 3 процентных пункта, у компаний до 50 млн ₽ на 15–19.',p:[1,5,18]},
+ {id:'b1',g:0,t:'На рынке есть место для брендов',f:'В 2018 году мы в ENGEX исследовали узнаваемость проектных компаний: заказчикам показывали большой список брендов и спрашивали, кого они знают. Компаний, которые знают больше 30 заказчиков, почти не нашлось. Каждый заказчик знает одну-две. Узнаваемых брендов единицы, и это в основном крупные компании. Небольшая компания, которая работает с брендом, получает сильное конкурентное преимущество.',p:[7,8,6]},
+ {id:'sz0',g:1,band:0,t:'До 10 млн ₽: зона повышенного риска',f:'Заказов мало, прибыли почти не остаётся. Почти 90% закрывшихся компаний были этого размера. За год закрывается 8 компаний из 100. Хотя бы один убыточный год за пять лет был у 61% компаний.',p:[6,8,18]},
+ {id:'sz1',g:1,band:1,t:'От 10 до 50 млн ₽: на этом масштабе бизнеса есть потенциал роста прибыли',f:'За четыре года штат таких компаний вырос на 6%. Выработка на человека с учётом роста цен выросла на 22%. Это самый быстрый рост выработки на рынке. В 2025 году типичная компания оставила себе 7,3 копейки прибыли с рубля выручки.',p:[12,13]},
+ {id:'sz2',g:1,band:2,t:'От 50 до 100 млн ₽: компании растут, но прибыль снижается',f:'За четыре года и штат, и выработка на человека выросли на 12%. В 2025 году прибыль типичной компании с рубля выручки снизилась с 7 до 4,5 копейки. Причина: условия рынка.',p:[5,11]},
+ {id:'sz3',g:1,band:3,t:'От 100 до 300 млн ₽: труднее всего удержать прибыль',f:'За четыре года штат вырос на 31%. Выработка на человека с учётом роста цен снизилась на 2%. В 2025 году прибыль с рубля выручки снизилась с 5,9 до 3,6 копейки. Доля убыточных компаний выросла вдвое, с 7 до 15%. Причины: условия рынка и внутренняя организация работы.',p:[2,4,13]},
+ {id:'sz4',g:1,band:4,t:'От 300 млн ₽: прибыль стабильнее, но её доля в выручке снижается',f:'Убыточные годы у таких компаний редки. В 2025 году типичная компания оставила себе 2 копейки прибыли с рубля выручки. Задача на этом масштабе бизнеса: удержать выработку и прибыль за счёт эффективности.',p:[5,13]},
+ {id:'up0',g:1,band:0,t:'Рост до 10–50 млн ₽: компании этого размера реже работают в убыток',f:'Хотя бы один убыточный год за пять лет был у 47% компаний с выручкой 10–50 млн ₽. В вашей группе у 61%. За год закрывается меньше 2 таких компаний из 100. В вашей группе 8 из 100.',p:[1]},
+ {id:'up1',g:1,band:1,t:'Рост до 50–100 млн ₽: компании этого размера реже работают в убыток',f:'Хотя бы один убыточный год за пять лет был у 38% компаний с выручкой 50–100 млн ₽. В вашей группе у 47%.',p:[1]},
+ {id:'up2',g:1,band:2,t:'Рост до 100–300 млн ₽: компании этого размера реже работают в убыток',f:'Хотя бы один убыточный год за пять лет был у 31% компаний с выручкой 100–300 млн ₽. В вашей группе у 38%. Два убыточных года и больше были у 9% таких компаний. В вашей группе у 17%.',p:[1]},
+ {id:'up3',g:1,band:3,t:'Рост до 300 млн ₽ и выше: компании этого размера реже работают в убыток',f:'Хотя бы один убыточный год за пять лет был у 18–29% компаний с выручкой от 300 млн ₽. В вашей группе у 31%. Компании, которые выросли до 300 млн ₽, умеют стабильно удерживать прибыль.',p:[1]},
+ {id:'up4',g:1,band:4,t:'Рост до 1 млрд ₽: компании этого размера работают в убыток реже всех',f:'Хотя бы один убыточный год за пять лет был у 18% компаний с выручкой от 1 млрд ₽. Два убыточных года и больше были у 6%.',p:[1]},
+ {id:'m2',g:2,sec:1,tr:'down',n:'Жильё',t:'Жильё: снижение объёмов проектирования',f:'Девелоперы запускают меньше домов: 46,2 млн м² в 2024 году, 40,6 в 2025. За девять месяцев 2026 года запущено 29 млн м², это примерно темп 2025 года. Проект делают до стройки, поэтому заказов от девелоперов уже меньше, чем в 2023–2024 годах. На жильё приходится примерно шестая часть рынка проектирования.',p:[6,8,9,18]},
+ {id:'g_ind',g:2,sec:1,tr:'up',n:'Промышленность',t:'Промышленность: сегмент растёт',f:'Промышленных зданий вводят больше: 5,5 млн м² в 2023 году, 6,8 в 2025. Предприятия обрабатывающей промышленности за два года почти вдвое увеличили вложения в здания и сооружения, с 1,8 до 3,4 трлн ₽. На промышленность и энергетику приходится 38–45% рынка проектирования.',p:[6,7,9]},
+ {id:'g_en',g:2,sec:1,tr:'up',n:'Энергетика и сети',t:'Энергетика и сети: сегмент растёт',f:'Энергетические компании за два года увеличили вложения в здания и сооружения с 0,9 до 1,4 трлн ₽. Россети планируют на 2026 год на 37% больше инвестиций. Инвестпрограмма РусГидро растёт с 310 до 390 млрд ₽.',p:[6,7,9]},
+ {id:'g_eng',g:2,sec:1,n:'Инженерное проектирование',t:'Есть спрос на инженерное проектирование',f:'Инженерные и специализированные проектные компании получают 39% выручки рынка, 382 млрд ₽. Это сети, конструкции, промышленные и транспортные объекты.',p:[6,7,9]},
+ {id:'g_gas',g:2,sec:1,tr:'down',n:'Нефтегаз и атом',t:'Нефтегаз и атом: инвестпрограммы сокращаются',f:'Группа Газпром планирует на 2026 год на 18% меньше вложений, чем в 2025. Росатом на 46% меньше. Около 130 млрд ₽ рынка приходится на проектные центры корпораций, которые работают в основном на свои группы.',p:[6,9,18]},
+ {id:'g_tr',g:2,sec:1,tr:'mix',n:'Транспорт и дороги',t:'Транспорт и дороги: РЖД и федеральные трассы сокращают объёмы, Москва увеличивает программу',f:'РЖД сокращает инвестпрограмму на 2026 год на 9%. Федеральных дорог построили и реконструировали 506 км в 2024 году, 221 км в 2025, на 2026 год в плане 183 км. Адресная инвестиционная программа Москвы растёт на 9%, до 1,2 трлн ₽.',p:[6,9]},
+ {id:'g_soc',g:2,sec:1,tr:'down',n:'Социальные объекты',t:'Социальные объекты: школ и больниц строят меньше',f:'Учебных и медицинских зданий ввели 8,1 млн м² в 2023 году и 6,2 млн м² в 2025.',p:[6,9]},
+ {id:'g_com',g:2,sec:1,tr:'mix',n:'Склады и офисы',t:'Склады и офисы: ввод складов снижается, офисов в Москве растёт, но сроки переносят',f:'В 2025 году складов ввели рекордно много. На 2026 год NF Group прогнозирует снижение на 15%, в 2027 году снижение продолжится. Офисов в Москве за девять месяцев 2026 года ввели больше, чем за весь 2025 год. При этом сроки по 30–45% заявленных офисов переносят.',p:[6,9,18]},
+ {id:'m7',g:3,t:'Прибыль с рубля выручки снижается',f:'В 2021 году на рубль выручки рынок получал 11,4 копейки чистой прибыли, в 2025 году 8,1 копейки. У типичной компании осталось 5 копеек, четыре года назад было 7. В 2026 году рентабельность снизилась у 13 из 17 опрошенных компаний.',p:[5,11,13,22]},
+ {id:'m8',g:3,t:'Зарплаты растут быстрее выработки и цен на проектирование',f:'За четыре года зарплата в отрасли выросла на 72%. Выработка на человека выросла на 57%, сметная цена проектных работ на 48%. С учётом роста цен выработка в 2025 году снизилась.',p:[12,13,17,19]},
+ {id:'m9',g:3,t:'Налоги и взносы выросли',f:'С 2026 года страховые взносы для малого и среднего бизнеса выросли с 15 до 30% на часть зарплаты выше полутора МРОТ. Это добавляет к затратам 4–5% от выручки. НДС вырос до 22%. Компании на упрощённой системе платят НДС уже при выручке от 20 млн ₽. Налог на прибыль с 2025 года 25%.',p:[5,11]},
+ {id:'m4',g:4,t:'Заказчик торгуется жёстче',f:'В 2026 году заказчики стали сильнее давить на цену у 12 из 19 опрошенных компаний. У 6 компаний давление выросло существенно.',p:[6,7,11]},
+ {id:'m5',g:4,t:'Заказчик платит позже',f:'В 2026 году заказчики стали платить позже у 13 из 19 опрошенных компаний. У 11 компаний срок оплаты вырос больше чем на 30 дней.',p:[5,10,18]},
+ {id:'m6',g:4,t:'Бесплатные доработки съедают прибыль',f:'12 из 19 компаний тратят от 10% рабочего времени на доработки, которые заказчик не оплачивает. 64% проектировщиков говорят, что объём работ растёт по ходу проекта.',p:[10,11,13,19]},
+ {id:'m12',g:4,t:'Заказы держатся на рекомендациях',f:'85% проектировщиков, которые берут заказы сами, находят их по рекомендациям. Через сайты заказы находят 6%. Это опрос 228 инженеров. Когда рынок сокращается, рекомендаций тоже становится меньше.',p:[7,8]},
+ {id:'m11',g:5,t:'Квалифицированных специалистов не хватает',f:'44% проектировщиков совмещают основную работу с подработкой. Главная причина: не хватает зарплаты на основном месте. Так отвечают 59%, два года назад отвечал 41%. 38% говорят, что в проекте нет сильного ГИПа. В половине вакансий ГИПу предлагают от 200 тыс. ₽ до вычета налога, в Москве от 275 тыс. ₽.',p:[15,16,17,21]},
+ {id:'m15',g:5,t:'ИИ пришёл в проектирование, эффекта в деньгах пока нет',f:'85% проектировщиков пользуются ИИ. 57% говорят, что он экономит время. При этом ни одна из 20 опрошенных компаний не видит измеримого эффекта в деньгах.',p:[11,13,14,20]}
+];
+const shown=(d,t)=>t.band===undefined||t.band===d.band;
+const TH=id=>THESES.find(t=>t.id===id);
+const STEPS=['SWOT','Рынок','Что у вас есть','Сильные и слабые','Стратегия','5 почему','Итог','Разбор'];
+const LOGO='<svg class="logo" role="img" aria-label="Simplexity" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 351.00 65.22"><path class="lx" d="M222.09 33.54C222.09 35.69 222.94 37.76 224.47 39.29C226.00 40.81 228.07 41.67 230.23 41.67L230.23 49.94C226.15 49.94 222.21 48.42 219.19 45.69C216.17 42.95 214.27 39.18 213.87 35.13L213.87 35.01C213.49 39.09 211.60 42.88 208.57 45.64C205.54 48.40 201.59 49.92 197.50 49.92L197.50 41.65C198.93 41.65 200.34 41.28 201.58 40.57C202.83 39.85 203.86 38.82 204.58 37.58C204.61 37.52 204.64 37.46 204.67 37.41C204.77 37.24 204.86 37.06 204.94 36.88C205.42 35.81 205.66 34.66 205.66 33.50C205.65 31.34 204.80 29.27 203.27 27.75C201.75 26.22 199.68 25.36 197.52 25.34L197.52 17.07C201.62 17.08 205.57 18.62 208.59 21.38C211.62 24.14 213.51 27.93 213.89 32.01L213.89 31.89C214.30 27.84 216.20 24.08 219.22 21.34C222.24 18.60 226.17 17.08 230.25 17.07L230.25 25.37C228.08 25.38 226.01 26.24 224.48 27.77C222.95 29.30 222.09 31.37 222.09 33.54"/><path class="lt" d="M9.80 25.75C9.98 21.68 19.85 21.31 26.30 26.30L29.77 20.45C17.71 12.48 1.70 14.49 0.91 25.26C0.30 37.62 21.67 35.66 21.67 40.30C21.67 45.59 10.59 43.82 2.98 39.50L0.00 46.56C18.50 55.69 30.50 50.15 30.50 39.93C30.50 29.22 9.62 30.26 9.80 25.75"/><path class="lt" d="M36.91 17.07L45.08 17.07L45.08 49.93L36.91 49.93Z"/><path class="lt" d="M41.02 4.90C39.82 4.92 38.68 5.41 37.83 6.25C36.98 7.10 36.50 8.25 36.48 9.45C36.50 10.65 36.99 11.80 37.84 12.65C38.68 13.51 39.82 14.01 41.02 14.05C42.23 14.02 43.38 13.53 44.23 12.67C45.08 11.81 45.56 10.65 45.57 9.45C45.57 8.24 45.08 7.09 44.23 6.24C43.38 5.39 42.23 4.91 41.02 4.90"/><path class="lt" d="M84.56 16.19C80.62 16.19 77.36 17.73 75.32 20.07C73.35 17.73 70.09 16.19 66.14 16.19C57.40 16.19 52.58 22.52 52.58 31.11L52.58 49.94L61.20 49.94L61.20 31.11C61.20 27.72 62.81 24.82 66.13 24.82C69.45 24.82 71.00 27.72 71.00 31.11L71.00 49.94L79.62 49.94L79.62 31.11C79.62 27.72 81.22 24.82 84.55 24.82C87.88 24.82 89.41 27.72 89.41 31.11L89.41 49.94L98.04 49.94L98.04 31.11C98.04 22.55 93.30 16.19 84.55 16.19"/><path class="lt" d="M150.94 35.00L150.94 5.08L142.35 5.08L142.35 35.19C142.35 43.66 147.87 49.92 156.05 49.92L156.05 41.14C152.79 41.14 150.95 38.56 150.95 35.00"/><path class="lt" d="M241.22 4.90C240.02 4.92 238.87 5.40 238.02 6.25C237.17 7.10 236.69 8.25 236.67 9.45C236.69 10.65 237.18 11.81 238.02 12.67C238.87 13.53 240.01 14.03 241.22 14.08C242.43 14.04 243.57 13.55 244.42 12.69C245.27 11.83 245.75 10.68 245.77 9.47C245.76 8.27 245.28 7.12 244.43 6.27C243.58 5.41 242.42 4.93 241.22 4.93"/><path class="lt" d="M237.10 17.07L245.28 17.07L245.28 49.93L237.10 49.93Z"/><path class="lt" d="M263.31 34.45L263.31 25.67L271.29 25.67L271.29 17.08L263.31 17.08L263.31 10.26L254.72 10.26L254.72 17.08L251.70 17.08L251.70 25.67L254.72 25.67L254.72 36.35C254.72 48.27 265.53 50.11 272.48 50.11L272.48 41.53C268.12 41.53 263.32 40.91 263.32 34.46"/><path class="lt" d="M302.33 17.06L293.48 38.44L284.63 17.06L275.53 17.06L287.45 46.18C289.67 50.60 285.61 56.81 278.36 55.33L278.36 63.57C289.24 65.22 293.97 58.60 297.96 49.92L311.42 17.06L302.33 17.06"/><path class="lt" d="M120.48 41.34C119.38 41.34 118.30 41.12 117.28 40.71C116.27 40.29 115.35 39.67 114.57 38.90C113.79 38.12 113.18 37.20 112.76 36.19C112.34 35.17 112.13 34.09 112.13 32.99C112.14 30.78 113.02 28.66 114.58 27.10C116.15 25.53 118.27 24.65 120.48 24.65C122.69 24.65 124.81 25.54 126.38 27.10C127.94 28.66 128.82 30.78 128.83 32.99C128.83 34.09 128.62 35.17 128.20 36.19C127.78 37.20 127.17 38.12 126.39 38.90C125.61 39.67 124.69 40.29 123.68 40.70C122.67 41.12 121.58 41.34 120.48 41.34M120.49 16.20C116.03 16.21 111.76 17.99 108.61 21.14C105.46 24.29 103.68 28.55 103.67 33.01L103.67 33.54L103.67 60.16L112.34 60.16L112.34 47.54C114.82 48.97 117.62 49.75 120.48 49.80C124.94 49.80 129.22 48.03 132.37 44.87C135.52 41.72 137.30 37.45 137.30 32.99C137.28 28.54 135.51 24.27 132.36 21.12C129.21 17.97 124.94 16.20 120.48 16.19"/><path class="lt" d="M183.22 29.72L169.61 29.72C169.61 27.07 171.87 23.74 176.45 23.74C181.75 23.74 183.54 27.50 183.23 29.72M176.18 16.19L175.66 16.19C167.78 16.37 162.58 21.81 160.88 28.51C160.48 30.10 160.28 31.73 160.28 33.37C160.28 39.20 163.65 45.18 169.00 48.36C171.57 49.80 174.47 50.56 177.42 50.55C179.71 50.55 181.96 50.10 184.07 49.22C185.96 48.36 187.71 47.22 189.26 45.85C189.76 45.40 190.22 44.98 190.62 44.56L190.53 44.49L185.14 40.43C185.11 40.43 182.75 42.95 177.81 42.95C173.62 42.95 170.12 40.12 169.67 37.16L191.67 37.16C194.75 24.85 187.11 16.22 176.14 16.16"/><path class="lt" d="M351.00 16.55L347.73 16.55L347.73 5.99L343.15 16.55L340.47 16.55L336.03 6.12L336.03 16.55L332.58 16.55L332.58 0.00L337.07 0.00L341.93 11.52L346.78 0.00L351.00 0.00L351.00 16.55M329.71 3.08L324.63 3.08L324.63 16.55L321.18 16.55L321.18 3.08L316.10 3.08L316.10 0.00L329.71 0.00L329.71 3.08"/></svg>';
+const XSIGN='<svg class="xsign" viewBox="0 0 99.55 100" aria-hidden="true"><path d="M0 0V25.18C13.63 25.24 24.72 36.36 24.72 50.18C24.72 63.82 13.63 74.76 0 74.82V100C27.47 99.95 49.91 77.67 49.91 50.18C49.91 22.51 27.47.05 0 0"/><path d="M99.55 100V74.82C85.92 74.76 74.82 63.64 74.82 49.82C74.82 36.18 85.92 25.24 99.55 25.18V0C72.07.05 49.64 22.33 49.64 49.82C49.64 77.49 72.07 99.95 99.55 100"/></svg>';
+const ECO="<section id=\"vb-wke-eco\" class=\"vb-wke\" data-section-name=\"Экосистема Simplexity\" data-vibeblock-unique-section=\"yes\" aria-labelledby=\"vb-wke-title\">\n  <div class=\"vb-wke__wrap\">\n    <div class=\"vb-wke__head\">\n      <h2 id=\"vb-wke-title\">Simplexity: экосистема для развития проектного бизнеса</h2>\n      <p>Мы помогаем собственникам строить прибыльные, управляемые проектные компании.</p>\n    </div>\n    <ul class=\"vb-wke__list\">\n      <li class=\"vb-wke__d vb-wke__d--x\"><a class=\"vb-wke__in\" target=\"_blank\" rel=\"noopener\" href=\"https://simplexity.pro/\" data-goal=\"workbook_eco_method\"><i class=\"vb-wke__s\"><svg viewBox=\"0 0 99.55 100.0\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M0.00 0.00L0.00 25.18C13.63 25.24 24.72 36.36 24.72 50.18C24.72 63.82 13.63 74.76 0.00 74.82L0.00 100.00C27.47 99.95 49.91 77.67 49.91 50.18C49.91 22.51 27.47 0.05 0.00 0.00\"/><path fill=\"currentColor\" d=\"M99.55 100.00L99.55 74.82C85.92 74.76 74.82 63.64 74.82 49.82C74.82 36.18 85.92 25.24 99.55 25.18L99.55 0.00C72.07 0.05 49.64 22.33 49.64 49.82C49.64 77.49 72.07 99.95 99.55 100.00\"/></svg></i><span class=\"vb-wke__tx\"><b>Методология</b><span>Программы трансформации бизнеса: интенсив, мастер-группа, трекинг-сопровождение</span></span><i class=\"vb-wke__big\"><svg viewBox=\"0 0 99.55 100.0\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M0.00 0.00L0.00 25.18C13.63 25.24 24.72 36.36 24.72 50.18C24.72 63.82 13.63 74.76 0.00 74.82L0.00 100.00C27.47 99.95 49.91 77.67 49.91 50.18C49.91 22.51 27.47 0.05 0.00 0.00\"/><path fill=\"currentColor\" d=\"M99.55 100.00L99.55 74.82C85.92 74.76 74.82 63.64 74.82 49.82C74.82 36.18 85.92 25.24 99.55 25.18L99.55 0.00C72.07 0.05 49.64 22.33 49.64 49.82C49.64 77.49 72.07 99.95 99.55 100.00\"/></svg></i></a></li>\n      <li class=\"vb-wke__d vb-wke__d--a\"><a class=\"vb-wke__in\" target=\"_blank\" rel=\"noopener\" href=\"https://simplexity.pro/alumni\" data-goal=\"workbook_eco_alumni\"><i class=\"vb-wke__s\"><svg viewBox=\"0 0 95.38 100.0\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M47.69 71.36C44.58 71.37 41.50 70.76 38.62 69.57C35.74 68.39 33.13 66.64 30.93 64.44C28.73 62.24 26.99 59.63 25.80 56.76C24.62 53.88 24.01 50.80 24.02 47.69C24.02 34.65 34.65 24.02 47.69 24.02C60.73 24.02 71.36 34.65 71.36 47.69C71.37 50.80 70.76 53.88 69.58 56.76C68.39 59.63 66.65 62.24 64.45 64.44C62.25 66.64 59.63 68.39 56.76 69.57C53.88 70.76 50.80 71.37 47.69 71.36L47.69 71.36M95.38 47.69C95.38 21.44 73.93 0.00 47.69 0.00C21.44 0.00 0.00 21.44 0.00 47.69C0.00 74.10 21.44 95.38 47.69 95.38C55.58 95.38 63.03 92.98 69.60 89.53C69.72 89.47 69.85 89.44 69.99 89.44C70.13 89.44 70.26 89.48 70.38 89.55C70.50 89.62 70.60 89.72 70.66 89.84C70.73 89.96 70.77 90.10 70.77 90.24L70.77 100.00L95.37 100.00L95.37 49.19L95.35 49.19C95.37 48.68 95.38 48.19 95.38 47.69\"/></svg></i><span class=\"vb-wke__tx\"><b>Сообщество Alumni</b><span>Закрытое сообщество собственников и&nbsp;руководителей проектных бизнесов</span></span><i class=\"vb-wke__big\"><svg viewBox=\"0 0 95.38 100.0\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M47.69 71.36C44.58 71.37 41.50 70.76 38.62 69.57C35.74 68.39 33.13 66.64 30.93 64.44C28.73 62.24 26.99 59.63 25.80 56.76C24.62 53.88 24.01 50.80 24.02 47.69C24.02 34.65 34.65 24.02 47.69 24.02C60.73 24.02 71.36 34.65 71.36 47.69C71.37 50.80 70.76 53.88 69.58 56.76C68.39 59.63 66.65 62.24 64.45 64.44C62.25 66.64 59.63 68.39 56.76 69.57C53.88 70.76 50.80 71.37 47.69 71.36L47.69 71.36M95.38 47.69C95.38 21.44 73.93 0.00 47.69 0.00C21.44 0.00 0.00 21.44 0.00 47.69C0.00 74.10 21.44 95.38 47.69 95.38C55.58 95.38 63.03 92.98 69.60 89.53C69.72 89.47 69.85 89.44 69.99 89.44C70.13 89.44 70.26 89.48 70.38 89.55C70.50 89.62 70.60 89.72 70.66 89.84C70.73 89.96 70.77 90.10 70.77 90.24L70.77 100.00L95.37 100.00L95.37 49.19L95.35 49.19C95.37 48.68 95.38 48.19 95.38 47.69\"/></svg></i></a></li>\n      <li class=\"vb-wke__d vb-wke__d--o\"><a class=\"vb-wke__in\" target=\"_blank\" rel=\"noopener\" href=\"https://simplexity.pro/os\" data-goal=\"workbook_eco_os\"><i class=\"vb-wke__s\"><svg viewBox=\"0 0 100.17 100.0\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M99.93 45.03C98.25 27.59 87.62 12.77 72.69 5.21C72.56 5.14 72.43 5.08 72.31 5.02C72.15 4.94 71.98 4.85 71.81 4.77C66.27 2.11 60.30 0.49 54.18 0.00L54.18 25.27C65.93 27.26 74.93 37.53 74.93 49.82C74.94 53.37 74.18 56.88 72.72 60.12C72.71 60.13 72.72 60.13 72.72 60.13C72.48 60.68 72.20 61.22 71.90 61.74C71.81 61.91 71.71 62.09 71.62 62.27C69.44 66.06 66.30 69.20 62.52 71.39C58.74 73.57 54.45 74.72 50.08 74.72C45.72 74.72 41.43 73.57 37.65 71.39C33.87 69.20 30.74 66.06 28.56 62.27C28.46 62.09 28.37 61.91 28.27 61.74C27.97 61.22 27.70 60.68 27.45 60.13C27.45 60.13 27.47 60.13 27.45 60.12C25.99 56.88 25.23 53.37 25.24 49.82C25.24 37.53 34.24 27.26 45.99 25.27L45.99 0.00C39.87 0.49 33.90 2.11 28.37 4.77L27.90 5.00L27.49 5.21C12.55 12.77 1.92 27.59 0.23 45.03C0.08 46.64 0.00 48.27 0.00 49.92C0.00 51.54 0.07 53.15 0.23 54.73C2.66 80.13 24.05 100.00 50.08 100.00C76.12 100.00 97.52 80.13 99.94 54.73C100.09 53.15 100.16 51.54 100.16 49.92C100.17 48.27 100.09 46.64 99.93 45.03\"/></svg></i><span class=\"vb-wke__tx\"><b>Операционная система Simplexity</b><span>Программное обеспечение для&nbsp;проектной компании</span></span><i class=\"vb-wke__big\"><svg viewBox=\"0 0 100.17 100.0\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M99.93 45.03C98.25 27.59 87.62 12.77 72.69 5.21C72.56 5.14 72.43 5.08 72.31 5.02C72.15 4.94 71.98 4.85 71.81 4.77C66.27 2.11 60.30 0.49 54.18 0.00L54.18 25.27C65.93 27.26 74.93 37.53 74.93 49.82C74.94 53.37 74.18 56.88 72.72 60.12C72.71 60.13 72.72 60.13 72.72 60.13C72.48 60.68 72.20 61.22 71.90 61.74C71.81 61.91 71.71 62.09 71.62 62.27C69.44 66.06 66.30 69.20 62.52 71.39C58.74 73.57 54.45 74.72 50.08 74.72C45.72 74.72 41.43 73.57 37.65 71.39C33.87 69.20 30.74 66.06 28.56 62.27C28.46 62.09 28.37 61.91 28.27 61.74C27.97 61.22 27.70 60.68 27.45 60.13C27.45 60.13 27.47 60.13 27.45 60.12C25.99 56.88 25.23 53.37 25.24 49.82C25.24 37.53 34.24 27.26 45.99 25.27L45.99 0.00C39.87 0.49 33.90 2.11 28.37 4.77L27.90 5.00L27.49 5.21C12.55 12.77 1.92 27.59 0.23 45.03C0.08 46.64 0.00 48.27 0.00 49.92C0.00 51.54 0.07 53.15 0.23 54.73C2.66 80.13 24.05 100.00 50.08 100.00C76.12 100.00 97.52 80.13 99.94 54.73C100.09 53.15 100.16 51.54 100.16 49.92C100.17 48.27 100.09 46.64 99.93 45.03\"/></svg></i></a></li>\n    </ul>\n  </div>\n</section>";
+
+// ====== БИБЛИОТЕКА СТРАТЕГИЙ ======
+// Метод Александра (10.12): стратегия рождается на стыке четырёх полей. Сильной стороной берём возможность рынка,
+// уходим от угрозы, а слабую сторону усиливаем по ходу. Каждый ход собирает связный текст из ответов участника.
+// S, T, W у хода: пары [ключ, фраза]. Ключ сильной стороны: '+опора' или номер темы (тема в верхнем состоянии).
+// Ключ слабой стороны: номер темы (нижнее или среднее состояние). Ключ угрозы: id вывода рынка.
+// Первыми берутся стороны, которые участник отметил звёздочкой.
+const lv=(d,i)=>lev(d,i),mk=(d,id)=>(d.m||{})[id];
+const has=(d,k)=>typeof k==='string'?!!(d.c||{})[k]:lv(d,k)===3;
+const weak=(d,i)=>{const l=lv(d,i);return l===1||l===2};
+const SEC={m2:['проектирование жилья','жилье'],g_ind:['проектирование для промышленности','промышленности'],g_en:['проектирование для энергетики и сетей','энергетике и сетях'],g_eng:['инженерное проектирование','инженерном проектировании'],g_gas:['проектирование для нефтегаза и атомной отрасли','нефтегазе и атомной отрасли'],g_tr:['проектирование транспортных объектов и дорог','транспорте и дорогах'],g_soc:['проектирование социальных объектов','социальных объектах'],g_com:['проектирование складов и офисов','складах и офисах']};
+const mySec=d=>THESES.filter(t=>t.sec&&(d.seg||[]).includes(t.id));
+const hitSec=d=>mySec(d).filter(t=>mk(d,t.id)==='t');
+const growSec=d=>THESES.filter(t=>t.sec&&mk(d,t.id)==='o');
+const newSec=d=>growSec(d).filter(t=>!(d.seg||[]).includes(t.id)).sort((a,b)=>(b.tr==='up')-(a.tr==='up'));
+const lst=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' и '+a[a.length-1];
+const first=(pairs,ok,star,n)=>{const a=pairs.filter(([k])=>ok(k));a.sort((x,y)=>star.includes(y[0])-star.includes(x[0]));return a.slice(0,n)};
+const pS=(d,m)=>first(m.S,k=>has(d,k),d.ks||[],1)[0];
+const pW=(d,m)=>first(m.W,k=>weak(d,k),d.kw||[],2);
+const pT=(d,m)=>(m.T||[]).filter(([k])=>mk(d,k)==='t').slice(0,2);
+const sName=k=>typeof k==='string'?PL(k.slice(1)).n:P(k).n;
+const tName=k=>TH(k).n||TH(k).t;
+const cnt=(d,ids,v)=>ids.filter(i=>mk(d,i)===v).length;
+const join=a=>a.filter(Boolean).join(' ');
+// Собрать результат хода: текст и четыре поля, из которых он сложился
+function made(d,m,o){
+  const s=pS(d,m),w=pW(d,m),t=pT(d,m);
+  return{text:join(o.say(s?s[1]:'',t.map(x=>x[1]),w.map(x=>x[1]))),
+    parts:{S:s?sName(s[0]):'',O:o.O||'',T:o.T||t.map(x=>tName(x[0])).join(' · '),W:w.map(x=>P(x[0]).n).join(' · ')},hasS:!!s};
+}
+// Довод про рост: типичная компания группы, чистая прибыль с рубля выручки за 2021–2025 (исследование Simplexity, 1 188 компаний):
+// до 10 млн 4,8 коп.; 10–50 млн 9,2; 50–100 млн 9,6; 100–300 млн 7,3; 300 млн – 1 млрд 5,4. Выручка в примере взята из середины группы.
+const INC=['В следующей группе больше и прибыль с рубля, и прибыль в рублях. По исследованию типичная компания с выручкой 8 млн ₽ оставляет себе 4,8 копейки с рубля, это около 0,4 млн ₽ в год. Компания с выручкой 30 млн ₽ оставляет 9,2 копейки, это около 2,8 млн ₽.',
+ 'Прибыль с рубля в следующей группе примерно та же, а прибыль в рублях больше. По исследованию типичная компания с выручкой 30 млн ₽ оставляет себе 9,2 копейки с рубля, это около 2,8 млн ₽ в год. Компания с выручкой 75 млн ₽ оставляет 9,6 копейки, это около 7 млн ₽.',
+ 'Прибыль с рубля в следующей группе ниже, а прибыль в рублях больше. По исследованию типичная компания с выручкой 75 млн ₽ оставляет себе 9,6 копейки с рубля, это около 7 млн ₽ в год. Компания с выручкой 200 млн ₽ оставляет 7,3 копейки, это около 15 млн ₽.',
+ 'Прибыль с рубля в следующей группе ниже, а прибыль в рублях больше. По исследованию типичная компания с выручкой 200 млн ₽ оставляет себе 7,3 копейки с рубля, это около 15 млн ₽ в год. Компания с выручкой 500 млн ₽ оставляет 5,4 копейки, это около 27 млн ₽.'];
+const NEXT=['10–50 млн ₽','50–100 млн ₽','100–300 млн ₽','300 млн ₽ и выше'];
+const STRATS=[
+ {id:'adj',tier:1,n:'Выход в соседний растущий сегмент',
+  s:'Берём сегмент, который растёт, тем, что уже умеем, и по ходу собираем в нём портфолио.',
+  when:'участник отметил возможностью сегмент, в котором пока не работает',
+  S:[['+expert','сильной технической экспертизы команды'],['+bim','BIM, допусков и компетенций, которых нет у большинства конкурентов'],['+core','ядра команды, которое работает вместе много лет'],['+rep','репутации, по которой нас зовут без тендера'],[19,'умения сдавать в срок и с малым числом замечаний'],['+loyal','постоянных заказчиков, которые готовы нас рекомендовать'],[9,'продаж, которые идут без участия собственника'],['+mgmt','управленческой команды, которой можно доверить новое направление']],
+  T:[['m1','сокращение рынка']],
+  W:[[11,'Чтобы первые проекты не ушли в убыток, каждое КП считаем по техкарте.'],[8,'В новом сегменте рекомендации не сработают: назначаем ответственного за заявки и идём к заказчикам сами.'],[9,'Первые договоры собственник ведёт сам и сразу описывает путь сделки, чтобы дальше продавала команда.'],[12,'Новые проекты ставим в расписание, чтобы они не забирали людей у действующих.'],[18,'Запас прочности у нас небольшой, поэтому заходим одним-двумя проектами с авансом.']],
+  fit:d=>newSec(d).length?5+(hitSec(d).length?3:0):0,
+  build(d){const n=newSec(d)[0]||THESES.find(t=>t.id==='g_ind'),h=hitSec(d);
+    return made(d,this,{O:n.n,T:h.length?lst(h.map(t=>t.n)):'',say:(s,t,w)=>[`Выходим в ${SEC[n.id][0]}.`,s&&`Берём этот сегмент за счёт ${s}.`,
+      h.length?`Так мы уходим от снижения заказов в ${lst(h.map(x=>SEC[x.id][1]))}.`:t.length?`Так мы отвечаем на ${t[0]}.`:'',
+      'Портфолио в новом сегменте у нас пока нет: первые два-три проекта берём, чтобы его собрать.',...w]})},
+  steps:['Выбираем один сегмент по четырём факторам: объём, рост, прибыльность, барьер входа.','Находим двух-трёх заказчиков, которым наша экспертиза закрывает задачу.','Первые проекты ведём как пилот: считаем трудозатраты и собираем кейс.'],
+  no:'Нынешний сегмент не бросаем. Он кормит компанию, пока новый набирает обороты.'},
+ {id:'niche',tier:1,n:'Становимся первыми в своей нише',
+  s:'Сужаемся до того, в чём сильны, и выходим из сравнения по цене.',
+  when:'есть экспертиза, репутация или понятное отличие, и при этом давит цена или нет чёткой специализации',
+  S:[['+expert','сильная техническая экспертиза в своём типе объектов'],['+bim','BIM, допуски и редкие компетенции'],['+rep','репутация: нас зовут без тендера'],['+diff','понятное отличие от конкурентов, которое знает вся команда'],['+loyal','постоянные заказчики'],[19,'сдача в срок и мало замечаний экспертизы']],
+  T:[['m4','Узкая специализация выводит нас из торга по цене: когда сравнивать не с кем, цену определяет ценность.'],['m12','Нишевую компанию находят сами, и зависимость от рекомендаций снижается.'],['m1','Так мы держим заказы на сокращающемся рынке.']],
+  W:[[6,'Сейчас мы берём разные виды проектирования. Называем то, чего больше не делаем.'],[7,'Позиционирования пока нет: формулируем, какую задачу заказчика решаем, и собираем под это кейсы.'],[8,'Заявки приходят только по рекомендациям: запускаем один канал под свою нишу.'],[11,'Себестоимость типового проекта считаем по техкарте. Это даёт цену, которую трудно перебить.']],
+  fit:d=>{const st=['+expert','+bim','+rep','+diff'].some(k=>has(d,k)),own=mySec(d).filter(t=>mk(d,t.id)==='o').length;
+    return (st||own)&&(mk(d,'m4')==='t'||weak(d,6)||weak(d,7))?4+(mk(d,'m4')==='t'?2:0)+(own?2:0):0},
+  build(d){const own=mySec(d).filter(t=>mk(d,t.id)!=='t'),good=own.filter(t=>mk(d,t.id)==='o');
+    return made(d,this,{O:good.length?lst(good.map(t=>t.n)):mk(d,'k2')==='o'?'Рынку нужны устойчивые компании':'',say:(s,t,w)=>[
+      own.length?`Сужаемся до того, в чём мы сильнее других в ${lst(own.map(x=>SEC[x.id][1]))}.`:'Сужаемся до ниши, в которой мы сильнее других.',
+      s&&`Наша опора: ${s}.`,good.length?'Спрос в этом сегменте есть.':mk(d,'k2')==='o'?'Рынку нужны устойчивые компании с понятной специализацией.':'',...t,...w]})},
+  steps:['Раскладываем выручку и прибыль по типам проектов и заказчиков.','Выбираем нишу и формулируем, какую задачу заказчика мы в ней решаем лучше других.','Собираем три кейса и предложение под эту нишу.'],
+  no:'Стратегия - это про выбор. Проекты вне ниши не берём, даже когда они сами приходят.'},
+ {id:'brand',tier:1,n:'Строим бренд: своя ДНК',
+  s:'Узнаваемых проектных компаний единицы, и это в основном крупные. На рынке есть место для брендов. Небольшая компания, которая работает с брендом, получает преимущество, которое трудно повторить.',
+  when:'участник отметил возможностью «на рынке есть место для брендов», или у него есть отличие, репутация или экспертиза и при этом давит цена или заказы идут только по рекомендациям',
+  S:[['+diff','понятное отличие от конкурентов, которое знает вся команда'],['+expert','сильная техническая экспертиза, о которой пока знают немногие'],['+rep','репутация среди тех, кто с нами уже работал'],['+pr','привычка показывать свою работу: кейсы, публикации, выступления'],['+core','ядро команды с общим почерком'],['+loyal','постоянные заказчики, которые готовы о нас говорить'],[19,'качество и сроки, которые можно показать на примерах']],
+  T:[['m4','Узнаваемой компании реже навязывают цену.'],['m12','К узнаваемой компании заказчик приходит сам, без рекомендации.'],['m11','Сильные специалисты сами хотят работать в компании с именем.']],
+  W:[[7,'Сейчас у нас минимальная упаковка. Формулируем, в чём наша индивидуальность, и показываем её в каждом кейсе.'],[8,'Назначаем ответственного, который каждую неделю выпускает кейс или публикацию.'],[6,'Определяем, для каких заказчиков мы хотим быть компанией, которую вспоминают первой.']],
+  fit:d=>mk(d,'b1')==='o'?6:['+diff','+rep','+expert','+pr'].some(k=>has(d,k))&&(mk(d,'m4')==='t'||mk(d,'m12')==='t')&&weak(d,7)?4:0,
+  build(d){return made(d,this,{O:'На рынке есть место для брендов',say:(s,t,w)=>['Строим бренд компании. Узнаваемых проектных компаний единицы, и это в основном крупные. Небольшая компания с сильным брендом получает преимущество, которое трудно повторить.',
+    s&&`Наша индивидуальность, на которой строим бренд: ${s}.`,...t,...w]})},
+  steps:['Формулируем ДНК компании: в чём мы не похожи на других и почему заказчик выбирает нас.','Собираем упаковку в одном стиле: кейсы, сайт, презентация.','Выбираем одну площадку и регулярно показываем на ней свою работу.'],
+  no:'Упаковку без содержания не делаем. Сначала отличие, потом оформление.'},
+ {id:'take',tier:1,n:'Занимаем место тех, кто уходит с рынка',
+  s:'Мелкие компании закрываются, место на рынке освобождается. Его занимает более крупная и устойчивая компания.',
+  when:'участник отметил возможностью ликвидации мелких бизнесов или вывод «рынку нужны устойчивые компании»',
+  S:[['+rep','репутации, по которой нас зовут без тендера'],[18,'запаса прочности: у нас есть резерв и портфель договоров'],['+loyal','постоянных заказчиков, которые готовы нас рекомендовать'],[19,'умения сдавать в срок'],['+core','ядра команды, к которому сильные люди хотят присоединиться'],['+expert','сильной технической экспертизы'],[15,'найма, который работает как воронка']],
+  T:[['m1','Так мы закрываем сокращение собственных заказов.'],['m11','Так мы решаем и нехватку квалифицированных специалистов.']],
+  W:[[15,'Найм у нас пока не выстроен: под этот ход строим воронку с тестовым заданием.'],[12,'Новых людей и договоры сразу ставим в расписание, иначе рост уйдёт в аврал.'],[18,'Собственный запас прочности небольшой: берём договоры только с авансом.'],[9,'Освободившихся заказчиков собственник обходит сам, пока продажи не переданы команде.'],[11,'Каждый новый договор проверяем на прибыль по техкарте.']],
+  fit:d=>mk(d,'m13')==='o'||mk(d,'k2')==='o'?5+(has(d,18)?2:0):0,
+  build(d){return made(d,this,{O:mk(d,'m13')==='o'?'Ликвидации мелких бизнесов':'Рынку нужны устойчивые компании',say:(s,t,w)=>[
+    'Мелкие компании уходят с рынка, и место освобождается. Их заказчикам и людям нужна более крупная и устойчивая компания.',s?`Занимаем это место за счёт ${s}.`:'Занимаем это место тем, что остаёмся устойчивыми.',...t,...w]})},
+  steps:['Составляем список заказчиков своего сегмента, у которых ослаб или закрылся подрядчик.','Выходим к ним с кейсами и понятными сроками.','Сильных специалистов приглашаем под конкретные проекты из расписания.'],
+  no:'Договор, который не помещается в расписание, не берём в расчёте на субподряд.'},
+ {id:'grow',tier:1,n:'Растём до следующей группы по выручке',
+  s:'Чем крупнее компания, тем реже она работает в убыток и тем больше прибыль в рублях. Ставим цель перейти в следующую группу.',
+  when:'участник отметил возможностью рост до следующей группы по выручке',
+  S:[['+loyal','постоянных заказчиков'],['+mgmt','управленческой команды, которой можно передавать функции'],[9,'продаж, которые идут без собственника'],['+expert','сильной технической экспертизы'],['+rep','репутации'],[19,'качества и сроков'],['+core','ядра команды']],
+  W:[[2,'Сейчас решения замыкаются на собственнике, и рост упрётся в это первым. Раскладываем функции и передаём их руководителям вместе с метриками.'],[4,'Ставим еженедельную встречу по показателям: план, факт, прогноз месяца.'],[12,'Растём выработкой. Штат увеличиваем после того, как появилось расписание.'],[5,'Составляем план прибыли на год, чтобы рост оборота её не съел.'],[9,'Продажи передаём отдельному человеку.'],[1,'Записываем цель в цифрах и доводим её до команды.']],
+  fit:d=>d.band!=null&&d.band<4&&mk(d,'up'+d.band)==='o'?6:0,
+  build(d){const b=d.band==null?1:Math.min(d.band,3),own=mk(d,'sz'+b)==='t';
+    const why=['Так мы уходим из группы, где за год закрывается 8 компаний из 100.','','Рост должен вернуть прибыль с рубля, которая в нашей группе просела.','В нашей группе штат растёт быстрее выработки. Поэтому сначала управление прибылью, потом найм.'][b];
+    return made(d,this,{O:'Рост до '+NEXT[b],T:own?TH('sz'+b).t:'',say:(s,t,w)=>[`Ставим цель вырасти до ${NEXT[b]}: компании этого размера реже работают в убыток.`,INC[b],s&&`Растём за счёт ${s}.`,own?why:'',...w]})},
+  steps:['Записываем цель по выручке и прибыли на два года.','Считаем, сколько людей и какая выработка нужны под эту цель.','Определяем, какие функции собственник передаёт в первую очередь.'],
+  no:'Резких движений не делаем. Рост получаем, выравнивая перекосы в компании.'},
+ {id:'tech',tier:1,n:'Технология как отличие',
+  s:'ИИ уже в руках проектировщиков, а эффекта в деньгах не видит никто. Первым его получит тот, кто привяжет технологию к операциям.',
+  when:'участник отметил ИИ как возможность, или у него сильны технологии и давит рост зарплат',
+  S:[[20,'BIM и ИИ, уже встроенные в операции'],['+bim','BIM, допуски и редкие компетенции'],[11,'техкарта: понятно, какие операции ускорять'],[13,'учёт выработки: эффект можно измерить'],['+core','ядро команды, готовое менять привычный способ работы'],['+expert','сильная техническая экспертиза']],
+  T:[['m8','рост зарплат быстрее выработки'],['m11','нехватку специалистов'],['m7','снижение прибыли с рубля выручки']],
+  W:[[11,'Техкарты пока нет. Начинаем с неё, иначе эффект не измерить.'],[13,'Начинаем считать трудозатраты по операциям до и после.'],[20,'Сейчас ИИ пробуют отдельные сотрудники. Выбираем 3–5 самых трудоёмких операций и закрепляем новый способ для всех.'],[14,'Новый способ записываем в регламент операции.']],
+  fit:d=>mk(d,'m15')==='o'?5+(has(d,20)?2:0)+(has(d,'+bim')?1:0):(has(d,20)||has(d,'+bim'))&&mk(d,'m8')==='t'?4:0,
+  build(d){return made(d,this,{O:'ИИ в проектировании',say:(s,t,w)=>['Делаем технологию своим отличием.','Проектировщики уже пользуются ИИ, а эффекта в деньгах пока не видит никто. Первым его увидит тот, кто привяжет технологию к операциям и начнёт измерять.',
+    s&&`У нас для этого есть ${s}.`,t.length?`Так мы отвечаем на ${lst(t)}.`:'',...w]})},
+  steps:['Выбираем 3–5 самых трудоёмких операций.','Замеряем трудозатраты до и после.','Пересчитываем себестоимость и цену.'],
+  no:'Инструмент без системы не внедряем.'},
+ {id:'team',tier:1,n:'Ставка на команду',
+  s:'На рынке не хватает квалифицированных специалистов. Компания, которая умеет их удерживать, берёт проекты, где решает квалификация.',
+  when:'у участника сильна команда (ядро, удержание или найм) и он отметил нехватку специалистов или ликвидации мелких',
+  S:[['+core','ядро команды работает вместе много лет'],[21,'ключевые люди остаются надолго'],[15,'найм работает как воронка'],['+adapt','есть адаптация и планы развития'],[16,'есть специализация по направлениям и квалификации'],['+mgmt','есть управленческая команда']],
+  T:[['m11','На рынке не хватает квалифицированных специалистов, а у нас они есть.'],['m8','На рост зарплат отвечаем ростом выработки.']],
+  W:[[16,'Многое держится на незаменимых сотрудниках. Разделяем функции так, чтобы должности закрывались специалистами с рынка.'],[17,'Премию привязываем к метрикам.'],[15,'Строим найм как воронку.'],[21,'Даём ключевым людям карьерные ступени и понятный рост дохода.'],[12,'Команду загружаем по расписанию, чтобы сильные люди не выгорали в авралах.']],
+  fit:d=>(has(d,'+core')||has(d,21)||has(d,15))&&(mk(d,'m11')==='t'||mk(d,'m13')==='o')?5+(has(d,21)?1:0):0,
+  build(d){const o=mk(d,'m13')==='o';return made(d,this,{O:o?'Ликвидации мелких бизнесов':'',say:(s,t,w)=>[s?`Наше преимущество в людях: ${s}.`:'Делаем команду своим преимуществом.',...t,
+    'Берём проекты, где решает квалификация команды.',o?'Сильных людей приглашаем из компаний, которые уходят с рынка.':'',...w]})},
+  steps:['Называем 5–7 ключевых людей и то, что удерживает каждого.','Выбираем типы проектов, где заказчик платит за квалификацию.','Описываем должности так, чтобы новых людей можно было вводить быстро.'],
+  no:'Ниже рынка не платим. Штрафы не работают.'},
+ {id:'profit',tier:2,n:'Больше прибыли на том же обороте',
+  s:'Оборот не наращиваем. Задача года: оставлять себе больше с каждого рубля выручки.',
+  when:'участник отметил угрозой снижение прибыли, рост зарплат или налогов, или вывод своей группы по выручке',
+  S:[['+loyal','постоянных заказчиков, которые дают ровный поток работы'],[19,'качество и сроки: переделок у нас мало'],['+core','ядро команды'],[11,'техкарту и расчёт себестоимости до договора'],['+lead_m','опережающие метрики'],[18,'запас прочности']],
+  T:[['m8','рост зарплат быстрее выработки'],['m9','рост налогов и взносов'],['m7','снижение прибыли с рубля выручки'],['m6','бесплатные доработки']],
+  W:[[5,'Прибыль мы пока видим по остатку в кассе. Строим план прибыли на год и ставим целевую прибыль.'],[11,'Себестоимость проекта считаем до подписания договора.'],[12,'Выравниваем загрузку: убытки возникают из простоя и аврала.'],[13,'Начинаем каждый месяц считать выработку на человека.'],[22,'Считаем, сколько прибыли уходит в субподряд.'],[17,'Премии привязываем к метрикам.']],
+  fit:d=>{const n=cnt(d,['m7','m8','m9','sz2','sz3','sz4'],'t');return n?3+Math.min(n,3):0},
+  build(d){return made(d,this,{say:(s,t,w)=>['Оборот в этом году не наращиваем. Задача: оставлять себе больше с каждого рубля выручки.',s&&`Опираемся на ${s}.`,t.length?`Так мы отвечаем на ${lst(t)}.`:'',...w]})},
+  steps:['Ставим целевую прибыль на год от экономики своей компании.','Находим три места, где прибыль теряется сильнее всего.','Каждый месяц сверяем план и факт.'],
+  no:'Нехватку прибыли не лечим ростом продаж. Это вода в дырявое ведро.'},
+ {id:'price',tier:2,n:'Уходим от торга по цене в прямые договоры',
+  s:'Перестаём конкурировать ценой: из тендеров выходим в прямые договоры, а договоры без аванса и с долгим циклом заменяем более короткими.',
+  when:'участник отметил угрозой давление по стоимости, бесплатные доработки или сроки оплаты',
+  S:[['+rep','репутации'],['+expert','технической экспертизы, которую заказчик не найдёт дешевле'],['+loyal','постоянных заказчиков, которые знают нашу работу'],[10,'команды, которая чётко ведёт отношения с заказчиком'],[19,'сдачи в срок'],['+addwork','привычки оформлять допработы и получать за них оплату'],['+diff','понятного отличия от конкурентов']],
+  T:[['m4','жёсткий торг по стоимости'],['m6','бесплатные доработки'],['m5','длинные сроки оплаты']],
+  W:[[10,'Границы проекта у нас размыты. Фиксируем объём пакетами работ, каждое изменение оформляем с ценой и сроком.'],[11,'Свою нижнюю границу цены мы не знаем: считаем каждое КП по техкарте.'],[7,'Формулируем, какую задачу заказчика решаем, чтобы нас не сравнивали по цене часа.'],[18,'В договор ставим аванс и поэтапную оплату.']],
+  fit:d=>{const n=cnt(d,['m4','m6','m5'],'t');return n?3+n:0},
+  build(d){return made(d,this,{say:(s,t,w)=>['Перестаём конкурировать ценой. Из тендеров выходим в прямые договоры, где заказчик выбирает по результату.',s&&`Берём за счёт ${s}.`,t.length?`Так мы отвечаем на ${lst(t)}.`:'',mk(d,'m5')==='t'||weak(d,18)?'Договоры без аванса и с долгим циклом заменяем более короткими, в том числе в другом сегменте, где нужна наша экспертиза.':'',...w]})},
+  steps:['Считаем свою нижнюю границу цены по каждому типу проекта.','Составляем список заказчиков, с которыми можно работать напрямую, без тендера.','В переговорах уступаем объёмом или сроком, а риск передаём заказчику.'],
+  no:'Риск заказчика молча не принимаем. Уступили в цене, передали риск.'},
+ {id:'div',tier:3,n:'Снижаем зависимость от одного сегмента и заказчика',
+  s:'Когда сегмент сжимается или один заказчик держит всю компанию, цель года: довести долю других направлений до трети выручки.',
+  when:'участник отметил угрозой свой сегмент, или у него слабый запас прочности и угроза по срокам оплаты',
+  S:[['+expert','техническую экспертизу, которая нужна и в соседних сегментах'],['+loyal','постоянных заказчиков: начинаем с их смежных задач'],['+rep','репутацию'],['+core','ядро команды'],[9,'продажи без собственника'],['+bim','BIM и редкие компетенции']],
+  W:[[8,'Заявки приходят по рекомендациям, а рекомендации идут из того же сегмента. Строим второй источник заявок.'],[18,'Собираем резерв из прибыли каждого квартала.'],[9,'Новых заказчиков ищет отдельный человек.'],[6,'Раскладываем выручку и прибыль по типам проектов, чтобы видеть зависимость в цифрах.'],[5,'Каждый месяц смотрим прогноз поступлений на три месяца.']],
+  fit:d=>hitSec(d).length?5:weak(d,18)&&mk(d,'m5')==='t'?4:0,
+  build(d){const h=hitSec(d);return made(d,this,{T:h.length?lst(h.map(t=>t.n)):mk(d,'m5')==='t'?tName('m5'):'',say:(s,t,w)=>[
+    h.length?`Наш сегмент сжимается: заказов в ${lst(h.map(x=>SEC[x.id][1]))} становится меньше.`:'Задержка оплаты у одного крупного заказчика бьёт по всей компании.',
+    'За год доводим долю других заказчиков и направлений до трети выручки.',s&&`Опираемся на ${s}.`,...w]})},
+  steps:['Считаем долю каждого заказчика и сегмента в выручке.','Выбираем одно новое направление и одного-двух новых заказчиков на год.','Каждый квартал сверяем, как меняется доля.'],
+  no:'В минус ради оборота по расчёту одного проекта не работаем. Считаем портфель и загрузку.'},
+ {id:'core',tier:3,n:'Сначала устойчивость: оставляем прибыльное ядро',
+  s:'Когда главная задача года устойчивость, оставляем заказчиков и типы проектов, на которых зарабатываем, и собираем запас прочности.',
+  when:'выручка до 10 млн и это отмечено угрозой, или слабый запас прочности при шести и более угрозах',
+  S:[['+loyal','постоянных заказчиков'],['+expert','свою техническую экспертизу'],['+core','ядро команды'],['+rep','репутацию']],
+  T:[['sz0','положение, в котором малым компаниям небезопасно'],['m1','сокращение рынка'],['m5','длинные сроки оплаты'],['m7','снижение прибыли']],
+  W:[[18,'Собираем резерв хотя бы на два месяца расходов.'],[5,'Считаем прибыль по каждому типу проектов.'],[6,'Отказываемся от типов работ, на которых не зарабатываем.'],[11,'Считаем себестоимость до договора и перестаём брать проекты в минус.']],
+  fit:d=>d.band===0&&mk(d,'sz0')==='t'?6:weak(d,18)&&THESES.filter(t=>shown(d,t)&&mk(d,t.id)==='t').length>=6&&swotData(d).S.length<=2?5:0,
+  build(d){return made(d,this,{say:(s,t,w)=>['В этом году приоритет: устойчивость. Оставляем заказчиков и типы проектов, на которых зарабатываем, от остального отказываемся.',s&&`Держимся за ${s}.`,t.length?`Так мы переживаем ${lst(t)}.`:'',...w]})},
+  steps:['Считаем прибыль по каждому заказчику и типу проекта за год.','Называем, от чего отказываемся.','Ставим срок, к которому собираем резерв.'],
+  no:'Новых долгов и проектов в минус не берём.'}
+];
+const ST=id=>STRATS.find(s=>s.id===id);
+const TIERS=['','Рост','Прибыль','Защита'];
+// Подбор: ход предлагается, когда в ответах есть его возможность или угроза. Показываем три сильнейших.
+function recommend(d){
+  return STRATS.map(s=>{const sc=s.fit(d);if(!sc)return null;const b=s.build(d);return{s,score:sc+(b.hasS?2:0),text:b.text,parts:b.parts,why:[],lack:[]}})
+    .filter(Boolean).sort((a,b)=>b.score-a.score).slice(0,3);
+}
+
+// ====== СВЯЗЬ С СЕРВЕРОМ ======
+const API_URL='https://script.google.com/macros/s/AKfycbwLG3w-u4l5QeqRaRSfYyIgWQ86hUbuW8Bkon7Yny0-CFQECxuJNZXH1yYR-2Aeb4pv/exec'; // адрес сервера, если страница лежит отдельно от него
+const Q=window.__Q||Object.fromEntries(new URLSearchParams(location.search));
+const GAS=!!(window.google&&google.script&&google.script.run);
+const LIVE=GAS||!!API_URL;
+async function api(p){
+  if(GAS)return new Promise((res,rej)=>google.script.run.withSuccessHandler(r=>res(JSON.parse(r))).withFailureHandler(e=>rej(e)).api(JSON.stringify(p)));
+  if(API_URL){const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)});return r.json();}
+  return demoApi(p);
+}
+// Демо-режим: всё хранится в этом браузере
+const ls={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const h32=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(36)};
+function demoApi(p){
+  const users=ls.get('sxp_users',{});const key=(p.login||'').trim().toLowerCase();
+  if(p.action==='register'){
+    if(users[key])return{ok:false,error:'Такой логин уже занят'};
+    users[key]={pass:h32(p.pass),name:p.name,company:p.company,data:null};ls.set('sxp_users',users);
+    return{ok:true,token:key,name:p.name,company:p.company,data:null};
+  }
+  if(p.action==='login'){
+    const u=users[key];if(!u||u.pass!==h32(p.pass))return{ok:false,error:'Неверный логин или пароль'};
+    return{ok:true,token:key,name:u.name,company:u.company,data:u.data};
+  }
+  if(p.action==='save'){const u=users[p.token];if(!u)return{ok:false,error:'Сессия не найдена'};u.data=p.data;ls.set('sxp_users',users);return{ok:true}}
+  if(p.action==='host'){
+    const list=Object.values(users).map(u=>({name:u.name,company:u.company,data:u.data}));
+    return{ok:true,list:list.concat(demoGroup())};
+  }
+  return{ok:false,error:'?'};
+}
+function demoGroup(){
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const names=['Архпроект','Гипрострой','Инжпроект-М','Бюро 12','Конструктив','ПроектСити','Севзапинж','ТехноПроект','АБ Линия','Мостпроект','Энергопроект','ГрадПроект','СтройЭксперт Проект','Вектор','Атриум-Инж','ПИ Урал','Форма','НИПИ Волга','Инсайт Проект','Проектное бюро №1','КБ Сфера','Арка','Генплан','ПСК Опора'];
+  return names.map((c,i)=>{
+    const lvl=rnd();const cc={};
+    const ss={};PARAMS.forEach(p=>{const x=rnd()+(lvl-.5)*.5-([4,8,13,17].includes(p.id)?.18:0),L=x<.52?1:x<.86?2:3;
+      let k=0;p.st.forEach((o,j)=>{if(o.l<=L)k=j+1});ss[p.id]=k||1;
+      (p.plus||[]).forEach(q=>{if(rnd()<.25+lvl*.3)cc['+'+q.k]=1})});
+    const m={};THESES.forEach((t,j)=>{const x=rnd();const pos=t.tr==='up'||/^up|^k2|^b1|^sz1/.test(t.id);m[t.id]=pos?(x<.62?'o':x<.75?'t':'n'):(x<.66?'t':x<.76?'o':'n')});
+    const secs=THESES.filter(t=>t.sec),band=Math.floor(rnd()*5),seg=[secs[Math.floor(rnd()*secs.length)].id];
+    THESES.forEach(t=>{if(!shown({band},t))delete m[t.id]});
+    const d={band,seg,c:cc,s:ss,m,ks:[],kw:[],own:{},pick:[],bet:'',note:'',call:false};
+    const rec=recommend(d);if(i<19&&rec.length){d.pick=rec.slice(0,1+Math.floor(rnd()*3)).map(x=>x.s.id);d.bet=d.pick[0];d.call=rnd()<.45}
+    return{name:'Участник '+(i+1),company:c,demo:true,data:d};
+  });
+}
+
+// ====== СОСТОЯНИЕ ======
+const blank=()=>({band:null,seg:[],c:{},s:{},ks:[],kw:[],m:{},own:{S:'',W:'',O:'',T:''},pick:[],bet:'',note:'',call:false,step:0,why:{src:'',q:['','','','',''],root:'',zone:'',task:''}});
+let S=blank(),ME=ls.get('sxp_session',null),saveT=null,saveState='';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function merge(d){S=Object.assign(blank(),d||{});S.own=Object.assign(blank().own,S.own||{});if(!Array.isArray(S.seg))S.seg=[];if(!Array.isArray(S.pick))S.pick=[];S.why=Object.assign(blank().why,S.why||{});if(!Array.isArray(S.why.q)||S.why.q.length!==5)S.why.q=['','','','',''];}
+function save(){saveState='сохраняю…';tick();clearTimeout(saveT);saveT=setTimeout(async()=>{try{const r=await api({action:'save',token:ME.token,data:S});saveState=r.ok?'сохранено':'не сохранено: '+(r.error||'')}catch(e){saveState='нет связи, повторю';saveT=setTimeout(save,4000)}tick()},LIVE?2500:700)}
+function tick(){const e=document.getElementById('sv');if(e)e.textContent=saveState}
+
+// ====== РАСЧЁТЫ ======
+// Уровень параметра: 1 = ничего не отмечено (слабая сторона), 2 = отмечено частично, 3 = отмечено всё
+function stOf(d,p){const k=(d.s||{})[p.id];return k&&p.st[k-1]||null}
+// Уровень темы: 0 = участник не ответил, 1 и 2 = слабая сторона, 3 = сильная
+function lev(d,id){const o=stOf(d,P(id));return o?o.l:0}
+// Сторона в SWOT: сильная только при верхнем состоянии, среднее и нижнее идут в слабые (решение Александра 10.12)
+function side(d,id){const l=lev(d,id);return l===3?'S':l?'W':null}
+function touched(d){return Object.keys(d.s||{}).some(k=>d.s[k])}
+function swotData(d){
+  const m=d.m||{};
+  return{S:PARAMS.filter(p=>side(d,p.id)==='S').map(p=>({id:p.id,n:p.n})).concat(PLUS.filter(x=>(d.c||{})['+'+x.k]).map(x=>({id:'+'+x.k,n:x.n}))),
+    W:PARAMS.filter(p=>side(d,p.id)==='W').map(p=>({id:p.id,n:p.n})),
+    O:THESES.filter(t=>shown(d,t)&&m[t.id]==='o'),T:THESES.filter(t=>shown(d,t)&&m[t.id]==='t')};
+}
+function cleanKeys(){S.ks=S.ks.filter(x=>typeof x==='string'?S.c[x]:side(S,x)==='S');S.kw=S.kw.filter(x=>side(S,x)==='W')}
+function vulnCount(d,id){return THESES.filter(t=>(d.m||{})[t.id]==='t'&&t.p.includes(id)&&side(d,id)==='W').length}
+
+// ====== ЭКРАНЫ ======
+const app=document.getElementById('app');
+function head(extra=''){return `<header><a class="logo-a" href="https://simplexity.pro/" target="_blank" rel="noopener" aria-label="Simplexity, перейти на сайт">${LOGO}</a><div class="ttl"><b>${'deck' in Q?'Страница ведущего':'Рабочая тетрадь'}</b><span>Воркшоп «Стратегия проектной компании»</span></div>${extra}</header>`}
+function render(){
+  if('review' in Q)return renderReview();
+  if('host' in Q)return renderHost();
+  if('deck' in Q)return renderDeck();
+  if(!ME)return renderAuth();
+  const W=S.why||{};
+  const done=[S.step>0||touched(S),THESES.filter(t=>shown(S,t)&&S.m[t.id]).length>=5,touched(S),S.ks.length+S.kw.length>0,S.pick.length>0,!!(W.root||'').trim(),S.step>6&&S.pick.length>0,!!S.call];
+  const st=STEPS.map((x,i)=>`<button data-go="${i}" class="${i===S.step?'on':done[i]?'done':''}"${i===S.step?' aria-current="step"':''}><span class="n">${String(i+1).padStart(2,'0')}</span><span>${x}</span><span class="ok">готово</span></button>`).join('');
+  const body=[stepIntro,stepM,stepCheck,stepSW,stepStr,stepWhy,stepOut,stepCall][S.step]();
+  const last=STEPS.length-1;
+  app.innerHTML=head(`<span class="who"><span class="co">${esc(ME.company)}</span><span class="nm">${esc(ME.name)}</span><span id="sv">${saveState}</span><a href="#" data-act="logout">выйти</a></span>`)+
+   `<div class="shell"><nav class="steps" aria-label="Разделы тетради">${st}<div class="hint">Ответы сохраняются сами. Вернуться можно по своей ссылке.</div></nav>
+    <main class="wrap"><span class="kick">Раздел ${S.step+1} из ${STEPS.length}</span>${body}
+    <div class="nav">${S.step>0?`<button class="btn ghost" data-go="${S.step-1}">Назад</button>`:'<span></span>'}${S.step<last?`<button class="btn" data-go="${S.step+1}">${S.step===0?'Начать':'Дальше'}</button>`:''}</div></main></div>${S.step===last-1?ECO:''}`;
+}
+function renderAuth(mode='reg',err=''){
+  app.innerHTML=head()+`<div class="gate"><div><h1>Стратегия проектной компании</h1><p class="lead">Рабочая тетрадь воркшопа. За час вы соберёте свою матрицу SWOT и выберете стратегию на 2027 год.</p></div>
+   <div class="form"><label>Название компании</label><input type="text" id="f_company" autocomplete="organization"><label>Имя и фамилия</label><input type="text" id="f_name" autocomplete="name">
+   <div class="err">${esc(err)}</div><button class="btn" data-act="enter">Открыть тетрадь</button>
+   </div></div>`;
+}
+function stepIntro(){
+  const route=[['Рынок','Находите свою группу по выручке и свои сегменты, отмечаете угрозы и возможности','7 минут'],['Что у вас есть','По каждой теме выбираете состояние компании сегодня','10 минут'],['Сильные и слабые','Видите свои стороны и отмечаете по три ключевых','3 минуты'],['Стратегия','Получаете подобранные стратегии и берёте одну-две','7 минут'],['5 почему','Готовите главную слабую сторону к разбору','дома'],['Итог','Ваша стратегическая карта на одном листе','3 минуты'],['Разбор','Записываетесь на индивидуальный разбор стратегии','1 минута']];
+  return `<h1>SWOT-анализ: как создать стратегию</h1><p class="lead">SWOT сводит на одном листе то, что есть внутри компании, и то, что происходит на рынке. Стратегия рождается на стыке.</p>
+   <div class="swot axis"><span class="ax"></span><span class="ax top">Помогает</span><span class="ax top">Мешает</span>
+    <span class="ax">Внутри компании</span><div class="q S"><h3>Сильные стороны</h3><p>То, что уже есть и работает. На это опираемся.</p></div><div class="q W"><h3>Слабые стороны</h3><p>То, что пока не выстроено. Это важно признать.</p></div>
+    <span class="ax">Снаружи, рынок</span><div class="q O"><h3>Возможности</h3><p>То, что рынок даёт взять.</p></div><div class="q T"><h3>Угрозы</h3><p>То, что на рынке может по нам ударить.</p></div></div>
+   <div class="rule3"><div><b><span class="lk S">S</span><span class="lk O">O</span>Берём</b>Сильной стороной берём возможность, которую даёт рынок.</div><div><b><span class="lk T">T</span>Обходим</b>Уходим от угроз рынка, которые нас касаются.</div><div><b><span class="lk W">W</span>Усиливаем</b>Слабая сторона не должна помешать. Стратегия включает её усиление.</div></div>
+   <h2>Как пройдёт работа</h2><div class="rows">${route.map((r,i)=>`<div class="rw"><span class="n">${String(i+2).padStart(2,'0')}</span><div><b>${r[0]}</b><span class="t">${r[1]}</span></div><span class="m">${r[2]}</span></div>`).join('')}</div>
+   <p class="mini" style="margin-top:var(--space-md)">Ваши ответы видит ведущий. На общем экране показывается только сводка по залу.</p>`;
+}
+function stepCall(){
+  return `<div class="cta call">${XSIGN}<h3>Индивидуальный разбор вашей стратегии</h3><p>Сейчас ваша стратегия остаётся гипотезой. На индивидуальном разборе разбираем вашу конкретную ситуацию и показываем дорожную карту: твёрдый стратегический план достижения целевого результата.</p>
+   <div class="acts"><a class="btn" data-callgo="tg" href="https://t.me/alexnikiforov_pro" target="_blank" rel="noopener">Записаться в Telegram</a><a class="btn" data-callgo="max" href="https://max.ru/id771533151256_biz" target="_blank" rel="noopener">Записаться в MAX</a></div>
+   <div class="adr"><span>Telegram: <a data-callgo="tg" href="https://t.me/alexnikiforov_pro" target="_blank" rel="noopener">@alexnikiforov_pro</a></span><span>MAX: <a data-callgo="max" href="https://max.ru/id771533151256_biz" target="_blank" rel="noopener">max.ru/id771533151256_biz</a></span></div></div>`;
+}
+function stepWhy(){
+  const W=S.why,d=swotData(S);
+  const cand=[...S.kw.map(id=>P(id).n),...d.T.slice(0,4).map(t=>t.t)];
+  return `<h1>5 почему: от проблемы к первопричине</h1><p class="lead">Идём от того, как проблема выглядит снаружи, к её причине. Отделяем то, на что повлиять не можем, от того, чем управляем сами.</p>
+   <div class="pair"><div class="soft"><span class="mini">Объяснение, с которым ничего не сделать</span><p>«На рынке нет подходящих специалистов»</p></div>
+   <div class="hard"><span class="mini">Причина, с которой можно работать</span><p>«У нас не описаны функции должности, требования к кандидату и ожидаемый результат его работы»</p></div></div>
+   <div class="card"><div class="block-title">С чего начинаем</div><p class="mini" style="margin:0">Возьмите препятствие, которое мешает выполнить вашу стратегию: ключевую слабую сторону или угрозу. Этот раздел можно заполнить дома.</p>
+   ${cand.length?`<div class="pick">${cand.map(x=>`<button class="n ${W.src===x?'on':''}" data-whysrc="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}
+   <label>Проблема своими словами</label><textarea data-why="src" placeholder="Как это проявляется в компании">${esc(W.src)}</textarea></div>
+   <div class="card"><div class="block-title">Цепочка</div><div class="chain">${[0,1,2,3,4].map(i=>`<div class="lk"><span class="n">${i+1}</span><div><label style="margin-top:0">${i?'А почему так?':'Почему так происходит?'}</label><textarea data-why="q${i}">${esc(W.q[i])}</textarea></div></div>`).join('')}</div></div>
+   <div class="card"><div class="block-title">Первопричина</div><textarea data-why="root" placeholder="Конкретная причина, с которой можно работать">${esc(W.root)}</textarea>
+   <div class="pick"><button class="o ${W.zone==='in'?'on':''}" data-whyzone="in">В зоне нашего управления</button><button class="n ${W.zone==='out'?'on':''}" data-whyzone="out">Повлиять не можем</button></div>
+   <label>Что делаем в первую очередь</label><textarea data-why="task" placeholder="Например: описать функции и профиль должности ГИПа.">${esc(W.task)}</textarea></div>`;
+}
+function stepCheck(){
+  const need=PARAMS.length,got=PARAMS.filter(p=>S.s[p.id]).length;
+  let h=`<h1>Что у вас уже есть</h1><p class="lead">По каждой теме выберите одно состояние, которое ближе всего к вашей компании сегодня, и отметьте галочками то, на что вы уже опираетесь. Отвечайте честно: то, что «почти есть» или «было когда-то», не считается. Тем заполнено ${got} из ${need}.</p>`;
+  BLOCKS.forEach((b,bi)=>{h+=`<div class="card"><div class="block-title">${b}</div>`;
+    PARAMS.filter(p=>p.b===bi).forEach(p=>{
+      h+=`<div class="pname">${p.n} <span class="mini">выберите одно</span></div>`;
+      p.st.forEach((o,j)=>{const on=S.s[p.id]===j+1;h+=`<button class="chk rad ${on?'on':''}" data-s="${p.id}" data-v="${j+1}"><i>${on?'●':''}</i><span>${o.t}</span></button>`});
+      if(p.plus)h+=`<div class="mini" style="margin:8px 0 4px">Отметьте, если это про вас</div>`;
+      (p.plus||[]).forEach(x=>{const k='+'+x.k;h+=`<button class="chk ${S.c[k]?'on':''}" data-c="${k}"><i>${S.c[k]?'✓':''}</i><span>${x.t}</span></button>`})});
+    h+='</div>'});
+  return h;
+}
+function quad(k,title,src,items,ro,keys,kind){
+  return `<div class="q ${k}"><h3>${title}<span class="mini">${src}</span></h3>${items.map(x=>{const on=keys&&keys.includes(x.id);
+    return `<button class="it ${on?'on':''} ${ro?'ro':''}" ${ro||!kind?'':`data-key="${kind}" data-id="${x.id}"`}><b>${on?'★':(ro?'·':'☆')}</b><span>${esc(x.n||x.t)}${x.part?' <span class="mini">(частично)</span>':''}</span></button>`}).join('')||'<div class="mini">пока пусто</div>'}
+    ${S.own[k]?S.own[k].split('\n').filter(Boolean).map(x=>`<div class="it ro"><b>·</b><span>${esc(x)}</span></div>`).join(''):''}</div>`;
+}
+function stepSW(){
+  const d=swotData(S),Sx=d.S,Wx=d.W;
+  return `<h1>Ваши сильные и слабые стороны</h1><p class="lead">Собрано из ваших отметок. Слева то, на что можно опереться. Справа то, что пока не выстроено. Слабые стороны есть у каждой компании, их важно признать. Отметьте звёздочкой до трёх самых важных в каждой колонке: с ними будем строить стратегию.</p>
+   <div class="swot">${quad('S','Сильные стороны',`ключевых: ${S.ks.length} из 3`,Sx,false,S.ks,'ks')}${quad('W','Слабые стороны',`ключевых: ${S.kw.length} из 3`,Wx,false,S.kw,'kw')}
+   <div><label>Добавить свою сильную сторону</label><textarea data-own="S" placeholder="Каждая мысль с новой строки">${esc(S.own.S)}</textarea></div>
+   <div><label>Добавить свою слабую сторону</label><textarea data-own="W" placeholder="Каждая мысль с новой строки">${esc(S.own.W)}</textarea></div>
+   ${quad('O','Возможности','из раздела «Рынок»',d.O,true,[])}${quad('T','Угрозы','из раздела «Рынок»',d.T,true,[])}</div>`;
+}
+function thCard(t){
+  const v=S.m[t.id],here=(S.seg||[]).includes(t.id),tr=t.tr&&TREND[t.tr];
+  return `<div class="card" ${here?'style="border-color:var(--acc);border-width:2px"':''}><div class="row"><div class="grow"><h3>${t.t}</h3><div class="fact">${t.f}</div></div>
+    ${t.sec?`<button class="btn sm ${here?'':'ghost'}" data-seg="${t.id}">${here?'✓ Мы здесь работаем':'Мы здесь работаем'}</button>`:''}</div>
+    <div class="pick"><button class="t ${v==='t'?'on':''}" data-m="${t.id}" data-v="t">Для меня угроза</button><button class="o ${v==='o'?'on':''}" data-m="${t.id}" data-v="o">Для меня возможность</button><button class="n ${v==='n'?'on':''}" data-m="${t.id}" data-v="n">Не касается</button></div></div>`;
+}
+function stepM(){
+  let h=`<h1>Рынок: угрозы и возможности</h1><p class="lead">Это выводы из исследования рынка проектирования. Один и тот же факт для одной компании угроза, для другой возможность. Найдите свою группу по выручке и свои сегменты, а по каждому выводу отметьте, что это для вас.</p>`;
+  GROUPS.forEach((g,gi)=>{
+    h+=`<h2>${g}</h2>`;
+    if(gi===1){h+=`<div class="card"><label style="margin-top:0">Ваша выручка за год</label><div class="pick" style="margin-top:0">${BANDS.map((x,i)=>`<button class="n ${S.band===i?'on':''}" data-band="${i}">${x}</button>`).join('')}</div>${S.band==null?'<div class="mini" style="margin-top:8px">Выберите группу: покажем, что исследование говорит о таких компаниях и о тех, кто на ступень выше.</div>':''}</div>`}
+    if(gi===2)h+=`<p class="mini">Отметьте сегменты, в которых вы работаете. Остальные посмотрите как варианты, куда можно пойти.</p>`;
+    const list=THESES.filter(t=>t.g===gi&&shown(S,t));
+    if(gi===2)list.sort((a,b)=>(S.seg.includes(b.id)-S.seg.includes(a.id)));
+    h+=list.map(thCard).join('')});
+  h+=`<h2>Своё</h2><div class="grid2"><div><label>Своя возможность</label><textarea data-own="O" placeholder="Каждая мысль с новой строки">${esc(S.own.O)}</textarea></div><div><label>Своя угроза</label><textarea data-own="T" placeholder="Каждая мысль с новой строки">${esc(S.own.T)}</textarea></div></div>`;
+  return h+`<p class="mini" style="margin-top:12px">Источники: исследование Simplexity по отчётности 1 188 проектных компаний за 2021–2025, реестр НОПРИЗ, Росстат, ДОМ.РФ, отчёты компаний; экспресс-опрос Simplexity 20 проектных компаний (ноябрь 2026); опрос проектировщиков РУСЭКО 2026 (228 ответов).</p>`;
+}
+function matrix(){
+  const d=swotData(S);
+  return `<div class="swot">${quad('S','Сильные стороны','',d.S,true,S.ks)}${quad('W','Слабые стороны','',d.W,true,S.kw)}${quad('O','Возможности','',d.O,true,[])}${quad('T','Угрозы','',d.T,true,[])}</div>`;
+}
+function stratCard(x0,ro){
+  const s=x0.s,x=x0.text?x0:Object.assign({},x0,s.build(S)),on=S.pick.includes(s.id),full=S.pick.length>=3,p=x.parts||{};
+  const cell=(k,l,c)=>`<div class="part ${c}"><span>${l}</span>${p[k]?esc(p[k]):'<i>в ваших ответах не нашлось</i>'}</div>`;
+  return `<div class="strat ${on?'on':''}"><div class="row"><div class="grow"><span class="tag u">${TIERS[s.tier]}</span><h3 style="font-size:18px;margin-top:6px">${s.n}</h3></div>
+    ${ro?'':`<button class="btn sm ${on?'':'ghost'}" data-pick="${s.id}" ${!on&&full?'disabled':''}>${on?'В моей стратегии':'Взять в стратегию'}</button>`}</div>
+   <p class="stext">${esc(x.text)}</p>
+   <div class="parts">${cell('S','Сильной стороной','S')}${cell('O','берём возможность','O')}${cell('T','уходим от угрозы','T')}${cell('W','и усиливаем слабую сторону','W')}</div>
+   <div class="mini" style="margin-top:10px;font-weight:700">С чего начать</div><ol>${s.steps.map(t=>`<li>${t}</li>`).join('')}</ol>
+   <div class="no"><b>Чего не делаем.</b> ${s.no}</div></div>`;
+}
+function stepStr(){
+  const rec=recommend(S);
+  let h=`<h1>Стратегия 2027: вывод на пересечении матрицы SWOT</h1><p class="lead">Перед вами ваша матрица. Стратегия появляется на пересечении матрицы: сильной стороной берём возможность рынка, уходим от угрозы, а слабую сторону усиливаем по ходу. Ниже три стратегии, которые сложились из ваших ответов. Стратегия - это про выбор: возьмите одну-две и поправьте своими словами.</p>${matrix()}<h2>Стратегии для вашей компании</h2>`;
+  if(!rec.length)h+=`<div class="concl warn">Сложить стратегию пока не из чего: отметьте угрозы и возможности на шаге «Рынок».</div>`;
+  h+=rec.map(x=>stratCard(x)).join('');
+  const rest=STRATS.filter(s=>!rec.some(x=>x.s.id===s.id));
+  h+=`<details class="card"><summary><b>Другие возможные стратегии</b> <span class="mini">(${rest.length})</span></summary><div style="margin-top:12px">${rest.map(s=>stratCard({s,why:[],lack:[]})).join('')}</div></details>`;
+  h+=`<h2>Главная ставка на 2027 год</h2><div class="card">${S.pick.length?`<div class="pick" style="margin-top:0">${S.pick.map(id=>`<button class="o ${S.bet===id?'on':''}" data-bet="${id}">${ST(id).n}</button>`).join('')}</div>`:'<div class="mini">Сначала возьмите хотя бы одну стратегию выше.</div>'}
+   <label>Своими словами: что делаем в первую очередь и от чего отказываемся</label><textarea data-note="1" placeholder="Например: выходим в промышленное проектирование силами своей инженерной команды, первые два проекта берём ради портфолио. Проекты вне этого направления не берём.">${esc(S.note)}</textarea></div>`;
+  return h;
+}
+function stepOut(){
+  const rec=recommend(S),picks=S.pick.map(id=>rec.find(x=>x.s.id===id)||{s:ST(id),why:[],lack:[]}).sort((a,b)=>(b.s.id===S.bet)-(a.s.id===S.bet)||a.s.tier-b.s.tier);
+  let h=`<h1>Стратегическая карта: ${esc(ME.company)}</h1><p class="lead">Собрано из ваших ответов за сегодня. Звёздочкой отмечены ключевые стороны.</p>${matrix()}`;
+  if(S.bet||S.note)h+=`<div class="concl good" style="margin-top:14px"><div class="mini">Главная ставка на 2027 год</div><b>${S.bet?ST(S.bet).n:''}</b>${S.note?`<div style="margin-top:6px">${esc(S.note)}</div>`:''}</div>`;
+  h+=`<h2>Стратегии</h2>`+(picks.length?picks.map(x=>stratCard(x,true)).join(''):'<div class="concl warn">Стратегии не выбраны (шаг 4).</div>');
+  const W=S.why;
+  if((W.root||'').trim())h+=`<h2>5 почему</h2><div class="concl"><div class="mini">Проблема</div>${esc(W.src)}<div class="mini" style="margin-top:8px">Первопричина${W.zone==='in'?', в зоне нашего управления':W.zone==='out'?', повлиять не можем':''}</div><b>${esc(W.root)}</b>${W.task?`<div class="mini" style="margin-top:8px">Что делаем</div>${esc(W.task)}`:''}</div>`;
+  h+=`<p class="lead" style="margin-top:var(--space-xl)">Сейчас ваша стратегия остаётся гипотезой. Следующий шаг: индивидуальный разбор.</p>`;
+  return h;
+}
+
+// ====== СТРАНИЦА ВЫЧИТКИ (адрес с ?review) ======
+function renderReview(){
+  let h=head('<span class="who">Вычитка текстов · участникам эта страница не видна</span>')+`<div class="wrap solo"><h1>Вычитка: всё, что видит участник</h1>
+   <p class="lead">У каждого текста есть номер. Диктуйте правки по номерам: «чек-лист 5.2 заменить на…», «рынок 7 убрать», «стратегия 3, шаг 2…». Разделы: <a href="#r1">чек-лист</a>, <a href="#r2">рынок</a>, <a href="#r3">стратегии</a>.</p>
+   <h2 id="r1">1. Чек-лист «Что у вас уже есть»</h2>
+   <p class="mini">Кружок: в теме участник выбирает одно утверждение, и тема попадает в сильные или слабые стороны по пометке справа. Квадрат: галочка, отдельная сильная сторона под своим коротким названием. Тема, в которой ничего не выбрано, в SWOT не попадает. Жирным названия тем.</p>`;
+  BLOCKS.forEach((b,bi)=>{h+=`<div class="card"><div class="block-title">Блок: ${b}</div>`+PARAMS.filter(p=>p.b===bi).map(p=>`<div style="margin:12px 0 4px"><b>${p.id}. ${p.n}</b></div>`
+    +p.st.map((o,j)=>`<div class="rv"><span>${p.id}.${j+1}</span>○ ${o.t} ${o.l===3?'<span class="tag o">сильная сторона</span>':'<span class="tag d">слабая сторона</span>'}</div>`).join('')
+    +(p.plus||[]).map((x,j)=>`<div class="rv"><span>${p.id}.${p.st.length+j+1}</span>☐ ${x.t} <span class="tag o">сильная сторона: ${x.n}</span></div>`).join('')).join('')+'</div>'});
+
+  h+=`<h2 id="r2">2. Рынок: ${THESES.length} выводов</h2><p class="mini">По каждому участник отмечает: угроза, возможность или не касается. Строка «бьёт по» участнику не видна: по ней подбираются стратегии.</p>`;
+  let rn=0;GROUPS.forEach((g,gi)=>{h+=`<div class="block-title" style="margin-top:18px">${g}${gi===1?' (участник выбирает выручку: '+BANDS.join(' · ')+'; видит два вывода своей группы)':gi===2?' (у каждого кнопка «Мы здесь работаем»)':''}</div>`;THESES.filter(t=>t.g===gi).forEach(t=>{rn++;const tr=t.tr&&TREND[t.tr];h+=`<div class="card"><div class="rv"><span>${rn}</span><b>${t.t}</b> ${tr?`<span class="tag ${tr[1]}">${tr[0]}</span>`:''}${t.band!==undefined?` <span class="tag n">только для ${BANDS[t.band]}</span>`:''}</div><div class="fact" style="margin-left:52px">${t.f}</div><div class="mini" style="margin:6px 0 0 52px">Связан с темами: ${t.p.map(x=>P(x).n).join(', ')}</div></div>`})});
+  h+=`<h2 id="r3">3. Стратегии: ${STRATS.length} ходов</h2><p class="mini">Участник видит три хода, которые сложились из его ответов. Текст каждого хода собирается из фраз ниже: одна сильная сторона, до двух угроз и до двух слабых сторон, первыми идут отмеченные звёздочкой. Номера фраз: «стратегия 2, сильная 3».</p>`;
+  const ex={band:3,seg:['m2'],c:{'+expert':1,'+loyal':1},s:{11:1,8:1,2:2,5:1,10:1,6:1,7:1,15:1,12:1,18:1,16:1,13:1,20:2},ks:[],kw:[],m:{m2:'t',g_ind:'o',m13:'o',up3:'o',sz3:'t',m4:'t',m6:'t',m7:'t',m8:'t',m15:'o',m11:'t',m1:'t'}};
+  STRATS.forEach((s,i)=>{h+=`<div class="strat"><span class="tag u">${TIERS[s.tier]}</span><div class="rv" style="margin-top:6px"><span>${i+1}</span><b style="font-size:18px">${s.n}</b></div>
+    <p style="margin:8px 0">${s.s}</p><div class="mini"><b>Когда предлагается:</b> ${s.when}.</div>
+    <div class="why" style="margin:10px 0"><b>Пример текста</b> (жильё, 100–300 млн, сильная экспертиза и постоянные заказчики)<p class="stext" style="margin:6px 0 0">${esc(s.build(ex).text)}</p></div>
+    <div class="mini" style="font-weight:700">Сильные стороны, одна из</div>${s.S.map(([k,t],j)=>`<div class="rv"><span>${j+1}</span>${t} <span class="tag o">${sName(k)}</span></div>`).join('')}
+    ${s.T?`<div class="mini" style="font-weight:700;margin-top:8px">Угрозы, до двух</div>${s.T.map(([k,t],j)=>`<div class="rv"><span>${j+1}</span>${t} <span class="tag t">${tName(k)}</span></div>`).join('')}`:''}
+    <div class="mini" style="font-weight:700;margin-top:8px">Слабые стороны, до двух</div>${s.W.map(([k,t],j)=>`<div class="rv"><span>${j+1}</span>${t} <span class="tag d">${P(k).n}</span></div>`).join('')}
+    <div class="mini" style="font-weight:700;margin-top:8px">С чего начать</div><ol>${s.steps.map(t=>`<li>${t}</li>`).join('')}</ol>
+    <div class="no"><b>Чего не делаем.</b> ${s.no}</div></div>`});
+  h+=`<h2>4. Остальные тексты</h2><div class="card"><div class="rv"><span>1</span>Шаг 1: «По каждой теме выберите одно состояние, которое ближе всего к вашей компании сегодня, и отметьте галочками то, на что вы уже опираетесь. Отвечайте честно: то, что „почти есть“ или „было когда-то“, не считается.»</div>
+   <div class="rv"><span>2</span>Шаг 2: «Слева то, на что можно опереться. Справа то, что пока не выстроено. Слабые стороны есть у каждой компании, их важно признать. Отметьте звёздочкой до трёх самых важных в каждой колонке.»</div>
+   <div class="rv"><span>3</span>Шаг 3: «Один и тот же факт для одной компании угроза, для другой возможность. Найдите свою группу по выручке и свои сегменты, а по каждому выводу отметьте, что это для вас.»</div>
+   <div class="rv"><span>4</span>Шаг 4: «Ниже стратегии, которые подобраны под ваши ответы и стоят в том порядке, в котором их стоит брать: сначала экономика, затем организация, затем рынок. Стратегия - это про выбор. Возьмите до трёх.»</div>
+   <div class="rv"><span>5</span>Итог: «Сейчас ваша стратегия остаётся гипотезой. На индивидуальном разборе разбираем вашу конкретную ситуацию и показываем дорожную карту: твёрдый стратегический план достижения целевого результата.» Кнопка: «Записаться на индивидуальный разбор».</div></div></div>`;
+  app.innerHTML=h;
+}
+
+// ====== ЭКРАН ВЕДУЩЕГО ======
+let HOST={key:ls.get('sxp_hostkey',''),list:null,err:'',anon:false,timer:null};
+async function hostLoad(){
+  try{const r=await api({action:'host',key:HOST.key});if(r.ok){HOST.list=r.list;HOST.err=''}else{HOST.err=r.error||'Нет доступа';HOST.list=null}}catch(e){HOST.err='Нет связи'}
+  renderHost(true);
+}
+function pct(n,t){return t?Math.round(n/t*100):0}
+function bar(parts){return `<div class="bar">${parts.filter(x=>x[1]>0).map(([c,v,l])=>`<span class="${c}" style="width:${v}%">${v>=9?l:''}</span>`).join('')}</div>`}
+function renderHost(loaded){
+  if(LIVE&&!HOST.list&&!loaded&&HOST.key){hostLoad();}
+  if(LIVE&&!HOST.list){app.innerHTML=head()+`<div class="wrap solo" style="max-width:420px"><div class="card box"><h1>Экран ведущего</h1><label>Ключ ведущего</label><input type="password" id="f_key"><div class="err">${esc(HOST.err)}</div><button class="btn" data-act="hostkey">Открыть</button></div></div>`;return}
+  if(!HOST.list){hostLoad();return}
+  if(!HOST.timer)HOST.timer=setInterval(hostLoad,5000);
+  const L=HOST.list,act=L.filter(u=>u.data&&touched(u.data)),N=act.length;
+  const withM=act.filter(u=>Object.keys(u.data.m||{}).length),withS=act.filter(u=>(u.data.pick||[]).length),calls=act.filter(u=>u.data.call);
+  const rows=PARAMS.map(p=>{const c=[0,0,0,0];act.forEach(u=>c[lev(u.data,p.id)]++);
+    return{p,d:pct(c[1],N),u:pct(c[2],N),r:pct(c[3],N),ks:act.filter(u=>(u.data.ks||[]).includes(p.id)).length,kw:act.filter(u=>(u.data.kw||[]).includes(p.id)).length,vul:act.filter(u=>vulnCount(u.data,p.id)).length}});
+  const weak=[...rows].sort((x,y)=>y.d-x.d).slice(0,3).map(r=>r.p.id),strong=[...rows].sort((x,y)=>x.d-y.d).slice(0,3).map(r=>r.p.n);
+  const sc=STRATS.map(s=>({s,rec:act.filter(u=>recommend(u.data).some(x=>x.s.id===s.id)).length,pick:act.filter(u=>(u.data.pick||[]).includes(s.id)).length,bet:act.filter(u=>u.data.bet===s.id).length})).sort((a,b)=>b.pick-a.pick||b.rec-a.rec);
+  const mx=Math.max(1,...sc.map(x=>x.rec));
+  let h=head(`<span class="who"><span class="co">Экран ведущего</span><span class="nm">обновляется каждые 5 секунд</span><a href="#" data-act="anon">${HOST.anon?'показать названия':'скрыть названия'}</a></span>`)+`<div class="wrap solo wide">
+   ${L.some(u=>u.demo)?'<div class="demo">Демо-данные: 24 условные компании для показа макета. На эфире здесь будут ответы участников.</div>':''}
+   <div class="grid3"><div class="card"><div class="mini">Зарегистрировались</div><div class="big">${L.length}</div><div class="mini">заполнили чек-лист: ${N}, отметили рынок: ${withM.length}</div></div>
+   <div class="card"><div class="mini">Выбрали стратегию</div><div class="big">${withS.length}</div><div class="mini">главную ставку назвали: ${act.filter(u=>u.data.bet).length}</div></div>
+   <div class="card"><div class="mini">Записались на индивидуальный разбор</div><div class="big">${calls.length}</div><div class="mini">${calls.slice(0,6).map((u,i)=>HOST.anon?'':esc(u.company)).filter(Boolean).join(', ')}${!HOST.anon&&calls.length>6?' и ещё '+(calls.length-6):''}</div></div></div>
+   <h2>Сильные и слабые стороны зала</h2><div class="legend"><span><i style="background:var(--d)"></i>слабая сторона</span><span><i style="background:var(--u)"></i>слабая сторона, начало положено</span><span><i style="background:var(--r)"></i>сильная сторона</span><span>★ три самых слабых места зала</span></div>
+   <div class="concl good">Зал сильнее всего в: ${strong.join(', ')}.</div>
+   <div class="card"><table><tr><th>Параметр</th><th style="width:40%">Распределение, %</th><th>Назвали ключевой силой</th><th>Назвали ключевой слабостью</th><th>Слабость под угрозой рынка</th></tr>
+   ${rows.map(r=>`<tr><td>${weak.includes(r.p.id)?'★ ':''}${r.p.n}</td><td>${bar([['b1',r.d,r.d],['b2',r.u,r.u],['b3',r.r,r.r]])}</td><td>${r.ks}</td><td>${r.kw}</td><td>${r.vul}</td></tr>`).join('')}</table></div>
+   <h2>На что зал опирается</h2><div class="card"><table>${PLUS.map(x=>({x,n:act.filter(u=>(u.data.c||{})['+'+x.k]).length})).sort((a,b)=>b.n-a.n).map(({x,n})=>`<tr><td style="width:46%">${x.n}</td><td>${bar([['b3',pct(n,N),n]])}</td></tr>`).join('')}</table></div>
+   <h2>Кто в зале</h2><div class="grid2"><div class="card"><div class="mini" style="margin-bottom:6px">По выручке</div><table>${BANDS.map((x,i)=>{const n=act.filter(u=>u.data.band===i).length;return `<tr><td style="width:40%">${x}</td><td>${bar([['b2',pct(n,N),n]])}</td></tr>`}).join('')}</table></div><div class="card"><div class="mini" style="margin-bottom:6px">По сегментам</div><table>${THESES.filter(t=>t.sec).map(t=>{const n=act.filter(u=>(u.data.seg||[]).includes(t.id)).length;return `<tr><td style="width:50%">${t.n}</td><td>${bar([['b2',pct(n,N),n]])}</td></tr>`}).join('')}</table></div></div>
+   <h2>Рынок глазами зала</h2><div class="legend"><span><i style="background:var(--t)"></i>угроза</span><span><i style="background:var(--o)"></i>возможность</span><span><i style="background:var(--c-rule-2)"></i>не касается</span></div><div class="card"><table>
+   ${THESES.filter(t=>act.some(u=>(u.data.m||{})[t.id])).map(t=>{const c={t:0,o:0,n:0};act.forEach(u=>{const v=(u.data.m||{})[t.id];if(v)c[v]++});const s=c.t+c.o+c.n;return{t,s,c}}).sort((x,y)=>pct(y.c.t,y.s)-pct(x.c.t,x.s)).map(({t,s,c})=>`<tr><td style="width:46%">${t.t}</td><td>${bar([['bt',pct(c.t,s),pct(c.t,s)],['bo',pct(c.o,s),pct(c.o,s)],['bn',pct(c.n,s),pct(c.n,s)]])}</td></tr>`).join('')}</table></div>
+   <h2>Какие стратегии нужны залу</h2><div class="card"><table><tr><th>Стратегия</th><th>Тип</th><th style="width:30%">Сложилась, компаний</th><th>Взяли</th><th>Главная ставка</th></tr>
+   ${sc.map(x=>`<tr><td><b>${x.s.n}</b></td><td>${TIERS[x.s.tier]}</td><td>${bar([['b2',pct(x.rec,mx),x.rec]])}</td><td>${x.pick}</td><td>${x.bet}</td></tr>`).join('')}</table></div>
+   <h2>Стратегии участников</h2><div class="card"><table><tr><th>Компания</th><th>Выручка, сегменты</th><th>Главная ставка</th><th>Своими словами</th><th>Ещё взяли</th><th>Разбор</th></tr>
+   ${withS.map((u,i)=>{const d=u.data;return `<tr><td>${HOST.anon?'Компания '+(i+1):esc(u.company)}</td><td class="mini">${d.band!=null?BANDS[d.band]:''}<br>${(d.seg||[]).map(x=>TH(x)?TH(x).n:'').join(', ')}</td><td><b>${d.bet?ST(d.bet).n:''}</b></td><td>${esc(d.note||'')}</td><td class="mini">${d.pick.filter(x=>x!==d.bet).map(x=>ST(x).n).join('<br>')}</td><td>${d.call?'✓':''}</td></tr>`}).join('')||'<tr><td colspan="6" class="mini">Пока никто не дошёл до этого шага</td></tr>'}</table></div>
+   </div>`;
+  const y=window.scrollY;app.innerHTML=h;window.scrollTo(0,y);
+}
+
+
+// ====== СТРАНИЦА ВЕДУЩЕГО: СЛАЙДЫ ======
+let DK={i:0,rail:false,last:-1};
+const dkFig=(n,l,c='')=>{const [v,u]=String(n).split('|');return `<div class="fg"><div class="num ${c}"><span class="v" data-cnt>${v}</span>${u?`<span class="u">${u}</span>`:''}</div><div class="lab">${l}</div></div>`};
+const dkFigs=(a)=>`<div class="figs" style="--n:${a.length}">${a.map(x=>dkFig(...x)).join('')}</div>`;
+// столбики: [[подпись,[значения],[надписи]]], cls по рядам
+function dkCols(rows,max,cls=['']){return `<div class="cols" style="--n:${rows.length}">${rows.map((r,ri)=>`<div class="c" style="--j:${ri}">${r[1].map((v,j)=>`<div class="b ${r[3]||cls[j]||''}"><span>${(r[2]||r[1])[j]}</span><i style="height:${Math.max(1,v/max*82)}%"></i></div>`).join('')}</div>`).join('')}</div><div class="colsx" style="--n:${rows.length}">${rows.map(r=>`<span>${r[0]}</span>`).join('')}</div>`}
+const dkFirst=t=>{const m=t.f.match(/^.*?[.!?](\s|$)/);return m?m[0].trim():t.f};
+const dkSeg=trs=>THESES.filter(t=>t.sec&&trs.includes(t.tr)).map(t=>`<div class="r"><b>${t.t}</b><span>${dkFirst(t)}</span></div>`).join('');
+const SL=[
+ {g:'Начало',t:'Стратегия 2027',r:()=>`<div class="cover"><div><span class="kick">Воркшоп Simplexity</span><h1>Стратегия проектной компании на 2027 год</h1><p class="lead">За час каждый собирает SWOT своей компании и выбирает стратегию.</p>
+   <div class="rows">${[['Рынок','Смотрим цифры и отмечаем свои угрозы и возможности'],['Компания','Отмечаем, что уже есть, и видим сильные и слабые стороны'],['Стратегия','Получаем выводы на пересечении матрицы SWOT'],['Разбор','Разбираем вашу ситуацию и показываем дорожную карту']].map((r,i)=>`<div class="rw"><span class="n">${i+1}</span><div><b>${r[0]}</b><span class="t">${r[1]}</span></div></div>`).join('')}</div></div>
+   <div class="plate">${XSIGN}<p>Откройте рабочую тетрадь по личной ссылке. Заполняем вместе, шаг за шагом.</p></div></div>`},
+ {g:'Начало',t:'SWOT-анализ',r:()=>`<h1>SWOT-анализ: как создать стратегию</h1><p class="lead">На одном листе сводим то, что есть внутри компании, и то, что происходит на рынке.</p>
+   <div class="mx"><span></span><span class="ax t">Помогает</span><span class="ax t">Мешает</span>
+    <span class="ax">Внутри компании</span><div class="q S"><div class="lt">S</div><h3>Сильные стороны</h3><p>То, что уже есть и работает. На это опираемся.</p></div><div class="q W"><div class="lt">W</div><h3>Слабые стороны</h3><p>То, что пока не выстроено. Это важно признать.</p></div>
+    <span class="ax">Снаружи, рынок</span><div class="q O"><div class="lt">O</div><h3>Возможности</h3><p>То, что рынок даёт взять.</p></div><div class="q T"><div class="lt">T</div><h3>Угрозы</h3><p>То, что на рынке может по нам ударить.</p></div>
+    <div class="hub">Стратегия</div></div>
+   <div class="rule3"><div><b><span class="lk S">S</span><span class="lk O">O</span>Берём</b>Сильной стороной берём возможность, которую даёт рынок.</div><div><b><span class="lk T">T</span>Обходим</b>Уходим от угроз рынка, которые нас касаются.</div><div><b><span class="lk W">W</span>Усиливаем</b>Слабая сторона не должна помешать. Стратегия включает её усиление.</div></div>`},
+ {g:'Рынок',t:'Размер рынка',r:()=>`<h1>Рынок проектирования России: около 1 трлн ₽</h1>${dkFigs([['974|млрд ₽','выручка проектных организаций за 2025 год, оценка'],['16|тыс.','проектных организаций'],['2,8%','компаний: на них приходится 56% выручки рынка','acc'],['80%','компаний: на них приходится 13% выручки']])}
+   <div class="split"><div class="ln"><span>Доля компаний</span><div class="bar"><span class="g1" style="width:79.7%">79,7%</span><span class="g2" style="width:17.5%">17,5%</span><span class="g3" style="width:2.8%"></span></div></div>
+   <div class="ln"><span>Доля выручки</span><div class="bar"><span class="g1" style="width:13%">13%</span><span class="g2" style="width:31%">31%</span><span class="g3" style="width:56%">56%</span></div></div></div>
+   <div class="legend" style="margin-top:var(--space-sm)"><span><i style="background:var(--c-glyph-2)"></i>до 50 млн ₽ в год, около 12 890 компаний</span><span><i style="background:var(--c-glyph-3)"></i>50–300 млн ₽, около 2 830</span><span><i style="background:var(--c-accent)"></i>свыше 300 млн ₽, 445 компаний</span></div>
+   <p class="src">Исследование Simplexity, ноябрь 2026: отчётность ФНС, реестр НОПРИЗ. Диапазон оценки выручки 900–1 080 млрд ₽.</p>`},
+ {g:'Рынок',t:'Рынок сократился',r:()=>`<h1>${TH('m1').t}</h1>${dkFigs([['−2%','выручка рынка в 2025 году в рублях','sig'],['−10%','то же с учётом роста цен','sig'],['+43%','рост рынка за четыре года в рублях'],['+1%','рост за четыре года с учётом роста цен']])}
+   <h2>${TH('m13').t}</h2>${dkFigs([['1 066','проектных компаний закрылось с января по середину ноября 2026 года','sig'],['845','закрылось за весь 2025 год'],['89%','закрывшихся имели выручку до 10 млн ₽ в год']])}`},
+ {g:'Рынок',t:'Зарплаты и выработка',r:()=>`<h1>${TH('m8').t}</h1><p class="lead">Рост за четыре года, с 2021 по 2025.</p>
+   ${dkCols([['Зарплата в отрасли',[72],['+72%'],'s'],['Выработка на человека',[57],['+57%']],['Сметная цена проектных работ',[48],['+48%']],['Цены в стране',[42],['+42%'],'p']],72)}
+   <div class="rule3"><div><b>С учётом роста цен</b>Выработка выросла на 10%, зарплата на 21%. В 2025 году выработка снизилась.</div><div><b>Взносы с 2026 года</b>Для малого и среднего бизнеса 30% вместо 15% на часть зарплаты выше полутора МРОТ. Это добавляет к затратам 4–5% от выручки.</div><div><b>Налоги</b>НДС 22%. Налог на прибыль 25%.</div></div>`},
+ {g:'Рынок',t:'Прибыль с рубля',r:()=>`<h1>${TH('m7').t}</h1><p class="lead">Сколько копеек чистой прибыли остаётся у типичной компании с рубля выручки.</p>
+   ${dkCols([['до 10 млн ₽',[7.1,0.7],['7,1','0,7']],['10–50 млн ₽',[7.7,7.3],['7,7','7,3']],['50–100 млн ₽',[9.0,4.5],['9,0','4,5']],['100–300 млн ₽',[5.8,3.6],['5,8','3,6']],['300 млн – 1 млрд ₽',[3.8,2.1],['3,8','2,1']],['от 1 млрд ₽',[4.2,1.9],['4,2','1,9']],['Весь рынок',[7.1,5.0],['7,1','5,0']]],9,['p',''])}
+   <div class="key"><span><i class="p"></i>2021 год</span><span><i></i>2025 год</span></div>
+   <p class="src">Одни и те же 1 188 компаний с отчётностью за все пять лет. Типичная компания: у половины компаний прибыль выше, у половины ниже.</p>`},
+ {g:'Рынок',t:'Масштаб и устойчивость',r:()=>`<h1>Компании, выросшие до 300 млн ₽, умеют стабильно удерживать прибыль</h1><p class="lead">Доля компаний, у которых за пять лет был хотя бы один убыточный год.</p>
+   ${dkCols([['до 10 млн ₽',[61],['61%'],'s'],['10–50 млн ₽',[47],['47%']],['50–100 млн ₽',[38],['38%']],['100–300 млн ₽',[31],['31%']],['300 млн – 1 млрд ₽',[29],['29%']],['от 1 млрд ₽',[18],['18%']]],61)}
+   <p class="src">Исследование Simplexity, ноябрь 2026: 1 188 компаний с отчётностью за 2021–2025 годы.</p>`},
+ {g:'Рынок',t:'Штат и выработка',r:()=>`<h1>От 100 млн ₽ растёт штат. Выработка не растёт</h1>
+   <table><tr><th>Выручка компании</th><th>Выработка в 2021, тыс. ₽ в месяц</th><th>В 2025</th><th>С учётом роста цен</th><th>Штат за четыре года</th></tr>
+   ${[['до 10 млн ₽',80,95,'−16%','нет данных'],['10–50 млн ₽',173,300,'+22%','+6%'],['50–100 млн ₽',254,405,'+12%','+12%'],['100–300 млн ₽',315,438,'−2%','+31%'],['от 300 млн ₽',418,584,'−2%','+35%']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="${r[3][0]==='+'?'pos':'neg'}">${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</table>
+   <div class="rule3"><div><b>10–50 млн ₽</b>Компании растут почти без найма. Выработка растёт быстрее всех на рынке.</div><div><b>50–100 млн ₽</b>Растут и выработка, и штат. Прибыль в 2025 году снизилась.</div><div><b>От 100 млн ₽</b>Штат растёт на треть, выработка отстаёт. Причины: условия рынка и внутренняя организация работы.</div></div>`},
+ {g:'Рынок',t:'Сегменты',r:()=>`<h1>Спрос на проектирование смещается между сегментами</h1><div class="two"><div class="up"><h3>Растут</h3>${dkSeg(['up'])}</div><div class="dn"><h3>Снижаются или идут по-разному</h3>${dkSeg(['down','peak','mix'])}</div></div>`},
+ {g:'Рынок',t:'Заказчик',r:()=>`<h1>Заказчик торгуется жёстче и платит позже</h1>${dkFigs([['12|из 19','компаний: заказчики стали сильнее давить на цену','sig'],['13|из 19','компаний: заказчики стали платить позже','sig'],['12|из 19','компаний отдают от 10% рабочего времени на бесплатные доработки','sig'],['85%','проектировщиков, которые берут заказы сами, находят их по рекомендациям']])}
+   <p class="src">Экспресс-опрос Simplexity, руководители проектных компаний, ноябрь 2026. Рекомендации: опрос проектировщиков РУСЭКО 2026.</p>`},
+ {g:'Рынок',t:'Люди и технологии',r:()=>`<h1>Специалистов не хватает, ИИ пока не даёт эффекта в деньгах</h1>${dkFigs([['44%','проектировщиков совмещают работу с подработкой. 59% из них объясняют это нехваткой зарплаты, два года назад 41%','sig'],['38%','говорят, что в проекте нет сильного ГИПа'],['85%','проектировщиков пользуются ИИ','acc'],['0|из 20','компаний видят от ИИ измеримый эффект в деньгах']])}
+   <p class="src">Опрос проектировщиков РУСЭКО 2026, 228 ответов. Экспресс-опрос Simplexity, ноябрь 2026.</p>`},
+ {g:'Рынок',t:'Главные выводы',r:()=>`<h1>Что рынок говорит проектной компании</h1><div class="rows big-rows">${['Рынок перестал расти. За заказы придётся конкурировать.','Труд дорожает быстрее выработки, налоги выросли. Прибыль с рубля выручки снижается.','Крупные компании реже работают в убыток. Рынку нужны устойчивые компании.','Жильё снижается. Растут промышленность и энергетика.','С рынка уходят малые компании. Место освобождается для более крупных и устойчивых.'].map((x,i)=>`<div class="rw"><span class="n">${i+1}</span><div><b>${x}</b></div></div>`).join('')}</div>`},
+ {g:'Рынок',t:'Отмечаем рынок',act:1,r:()=>stepM()},
+ {g:'Компания',t:'Организация как система',steps:7,after:()=>orgApply(),r:()=>`<h1>Организация как система</h1><p class="lead">Функциональные блоки связаны между собой и с рынком. Внутри них около 150 функций. Разработка чертежей одна из них.</p>
+   <div class="osys"><svg viewBox="0 0 1200 520" role="img" aria-label="Схема: функциональные блоки организации, рынок труда и клиенты">
+   <defs><marker id="oa" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0L12 6L0 12z"/></marker><marker id="ob" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0L12 6L0 12z"/></marker></defs>
+   ${[['org','Управление организацией','цели, метрики, ритм',150,130,240,116,1],['mk','PR и маркетинг','поток заявок',640,24,250,106,0],['pr','Производство','выработка',430,206,250,106,0],['pm','Управление проектами','сроки, деньги, заказчик',770,206,250,106,0],['hr','Персонал','люди под функции',190,384,200,112,1],['it','IT','инструменты',440,384,200,112,0],['fin','Управленческий учёт','прибыль, деньги, прогноз',770,384,290,112,1]].map((b,i)=>`<g class="ob k-${b[0]}" data-b="${b[0]}" style="--d:${i}"><rect class="body" x="${b[3]}" y="${b[4]}" width="${b[5]}" height="${b[6]}" rx="14"/><path class="cap" d="M${b[3]} ${b[4]+44}V${b[4]+14}a14 14 0 0 1 14-14h${b[5]-28}a14 14 0 0 1 14 14v30z"/><text class="hd ${b[0]==='hr'?'dk':''}" x="${b[3]+b[5]/2}" y="${b[4]+29}">${b[1]}</text><text class="cp" x="${b[3]+b[5]/2}" y="${b[4]+(b[6]+44)/2+5}">${b[2]}</text></g>`).join('')}
+   ${[['lab','Рынок труда',66,240],['cli','Клиенты',1136,240]].map((m,i)=>`<g class="ob" data-b="${m[0]}" style="--d:${7+i}"><circle class="man" cx="${m[2]}" cy="${m[3]}" r="11"/><path class="man" d="M${m[2]-17} ${m[3]+16}h34v30h-7v34h-20v-34h-7z"/><text class="ex" x="${m[2]}" y="${m[3]+104}">${m[1]}</text></g>`).join('')}
+   ${[
+    [1,[['M1106 268H1026','проект',1066,256],['','задачи, решения',1066,290]]],
+    [2,[['M768 284H686','заказ',727,304],['M682 240H764','продукт',723,230]]],
+    [3,[['M1136 356V440H1066','деньги',1150,420],['M768 440H646','',0,0]]],
+    [4,[['M66 356V440H184','персонал',124,428],['M290 382V252','',0,0]]],
+    [5,[['M392 188H555V200','',0,0]]],
+    [6,[['M1136 216V60H896','обратная связь',1016,48],['M892 100H1090V214','',0,0],['M638 77H610V200','',0,0]]]
+   ].map(g=>`<g class="fg" data-s="${g[0]}">${g[1].map(f=>`${f[0]?`<path class="w" pathLength="1" d="${f[0]}"/><circle class="pl" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" path="${f[0]}"/></circle>`:''}${f[1]?`<text class="fl" x="${f[2]}" y="${f[3]}">${f[1]}</text>`:''}`).join('')}</g>`).join('')}
+   </svg></div>
+   <div class="osteps"><div class="say" id="osay"></div><span class="cnt" id="ocnt"></span><button class="btn ghost sm" data-act="orgback">Назад по схеме</button><button class="btn sm" data-act="orgnext">Дальше по схеме</button></div>`},
+ {g:'Компания',t:'Отмечаем, что есть',act:1,r:()=>stepCheck()},
+ {g:'Компания',t:'Сильные и слабые',act:1,r:()=>stepSW()},
+ {g:'Стратегия',t:'Стратегия 2027',r:()=>`<h1>Стратегия 2027: вывод на пересечении матрицы SWOT</h1><p class="lead">Опираясь на сильные стороны, берём возможности рынка. Так уходим от угроз и усиливаем слабые стороны.</p>
+   <div class="ex">${[
+    ['Выход в соседний сегмент','Сильная команда специалистов с профильной экспертизой','Промышленность: сегмент растёт','Жильё: снижение объёмов проектирования','Недостаточное портфолио в новом сегменте','Рассматриваем выход в соседний сегмент за счёт сильной команды с профильной экспертизой. Так мы уходим от падения заказов в жилье. Портфолио собираем работой: два-три проекта, и оно появится.'],
+    ['Занимаем место тех, кто уходит с рынка','Репутация: доводим проекты до конца','С рынка уходят небольшие компании, рынку нужны устойчивые','Рынок сократился, новых договоров меньше','Продажи держатся на собственнике','Выходим к заказчикам, у которых ослаб подрядчик. Берём их репутацией компании, которая доводит проекты до конца. Так получаем заказы на рынке, который сокращается. Под эту стратегию назначаем ответственного за продажи и описываем путь сделки.'],
+    ['Рост прибыли на том же обороте','Постоянные заказчики и загруженный портфель','На нашем масштабе бизнеса есть потенциал роста прибыли','Зарплаты растут быстрее выработки, налоги выросли','Себестоимость проекта до договора не считаем','В 2027 году увеличиваем прибыль на том же обороте. Постоянные заказчики дают загрузку. Зарплаты и налоги растут, поэтому каждое новое КП считаем от себестоимости по техкарте. Так закрываем слабую сторону и перестаём брать проекты в убыток.']
+   ].map(e=>`<div class="e"><h3>${e[0]}</h3><dl><dt>Сильная сторона</dt><dd class="S">${e[1]}</dd><dt>Возможность</dt><dd class="O">${e[2]}</dd><dt>Угроза</dt><dd class="T">${e[3]}</dd><dt>Слабая сторона</dt><dd class="W">${e[4]}</dd></dl><p>${e[5]}</p></div>`).join('')}</div>`},
+ {g:'Стратегия',t:'Моя стратегия',act:1,r:()=>stepStr()},
+ {g:'Разбор',t:'5 почему',wsteps:1,after:()=>whyApply(),r:()=>{const w=WHY[DK.wt||0];
+   return `<h1>5 почему: от стратегии к твёрдым задачам</h1><p class="lead">Вопрос «почему» задаём препятствию, которое мешает выполнить стратегию. Идём вниз до причины в зоне нашего управления.</p>
+   <div class="wtabs">${WHY.map((x,i)=>`<button data-wt="${i}" class="${i===(DK.wt||0)?'on':''}">${x.tab}</button>`).join('')}</div>
+   <div class="osteps"><div class="say" id="wsay"></div><span class="cnt" id="wcnt"></span><button class="btn ghost sm" data-act="whyback">Назад по дереву</button><button class="btn sm" data-act="whynext">Дальше по дереву</button></div>
+   <div class="tree"><div class="root"><span>${w.kind}</span><b>${w.name}</b><span>Вопрос на входе</span><b>${w.q}</b></div>
+   <div class="brs" style="--n:${w.br.length}">${w.br.map(c=>`<div class="br">${c.map((x,i)=>`<div class="nd l${i+1} ${i===c.length-1?'leaf':''}" data-l="${i+1}">${i===c.length-1?'<small>Твёрдое: с этим можно работать</small>':''}${x}</div>`).join('')}</div>`).join('')}</div></div>
+`}},
+ {g:'Разбор',t:'Индивидуальный разбор',r:()=>`<div class="fin">${XSIGN}<div class="txt" style="position:relative"><h1>Индивидуальный разбор вашей стратегии</h1><p class="lead">Сейчас ваша стратегия остаётся гипотезой. На разборе разбираем вашу конкретную ситуацию и показываем дорожную карту: твёрдый стратегический план достижения целевого результата.</p>
+   <div class="acts"><a class="btn" href="https://t.me/alexnikiforov_pro" target="_blank" rel="noopener">Записаться в Telegram</a><a class="btn" href="https://max.ru/id771533151256_biz" target="_blank" rel="noopener">Записаться в MAX</a></div>
+   <div class="adr"><span>Telegram: <a href="https://t.me/alexnikiforov_pro" target="_blank" rel="noopener">@alexnikiforov_pro</a></span><span>MAX: <a href="https://max.ru/id771533151256_biz" target="_blank" rel="noopener">max.ru/id771533151256_biz</a></span></div></div></div>
+   <p class="src">В рабочей тетради запись на разбор стоит отдельной страницей: последний раздел «Разбор».</p>`}
+];
+// «5 почему»: деревья. У стратегии несколько препятствий, по каждому своя цепочка вниз до твёрдого.
+const WHY=[
+ {tab:'Больше прибыли на том же обороте',kind:'Стратегия',name:'Больше прибыли на том же обороте',q:'Почему прибыль с рубля низкая?',br:[
+   ['Проекты выходят дороже, чем мы считали','Трудозатраты выше плана','Объём растёт по ходу, доработки не оплачиваются','Объём в договоре не зафиксирован пакетами работ','Цену берём от рынка, техкарты нет'],
+   ['Люди загружены неровно: аврал, потом простой','Берём проекты, не глядя на загрузку','Не видим загрузку на месяцы вперёд','Мощность и проекты не посчитаны в одних единицах, расписания нет'],
+   ['О прибыли узнаём в конце года','Смотрим на деньги на счёте, прибыль не считаем','Нет ежемесячного отчёта о прибыли и прогноза']]},
+ {tab:'Выход в соседний сегмент',kind:'Стратегия',name:'Выход в соседний растущий сегмент',q:'Почему мы до сих пор не работаем в этом сегменте?',br:[
+   ['Нас туда не зовут','У нас нет портфолио в этом сегменте','Мы ни разу не выходили к таким заказчикам','Продажи идут по входящим, их ведёт собственник','Нет ответственного за продажи и предложения для нового заказчика'],
+   ['Не уверены, что справимся технически','Не знаем, какие наши разделы подходят новому сегменту','Не описано, что из нашей экспертизы переносится в новый сегмент'],
+   ['Нет свободных людей под новый проект','Все заняты на текущих проектах','Не видим, когда освободится мощность','Нет расписания загрузки на месяцы вперёд']]},
+ {tab:'Рост до следующей группы',kind:'Стратегия',name:'Растём до следующей группы по выручке',q:'Что именно ограничивает рост сейчас?',br:[
+   ['Не хватает заявок','Заказы приходят только по рекомендациям','Другими каналами никто не занимается','Нет ответственного за маркетинг и второго источника заявок'],
+   ['Не хватает людей под новые проекты','Вакансии закрываются месяцами','Не понимаем, какого специалиста ищем','Не описаны функции должности и ожидаемый результат'],
+   ['Все решения идут через собственника','Руководители не принимают решения сами','У руководителей нет целей и показателей','Функции не распределены, у руководителей нет метрик']]},
+ {tab:'Пример с ГИПом',kind:'Проблема',name:'Я четыре года не могу нанять главного инженера проекта',q:'Почему?',br:[
+   ['На рынке нет подходящих специалистов','Возможно, мы не можем предложить условия, которые предлагают конкуренты','Мы не до конца понимаем, какого специалиста ищем, какие задачи он должен решать и за какой результат отвечать','У нас не описаны функции должности, требования к кандидату и ожидаемый результат его работы']]}
+];
+function whyMax(){return Math.max(...WHY[DK.wt||0].br.map(c=>c.length))}
+function whyApply(){
+  const el=document.querySelector('.tree');if(!el)return;const n=DK.ws||0,mx=whyMax(),w=WHY[DK.wt||0];
+  el.querySelectorAll('.nd').forEach(e=>e.classList.toggle('hid',+e.dataset.l>n));
+  const say=document.getElementById('wsay'),cnt=document.getElementById('wcnt');
+  if(say)say.textContent=n===0?(w.br.length>1?'У одной стратегии несколько препятствий. По каждому идём вниз своей цепочкой.':'Проблема звучит слишком широко. Идём вниз.'):n<mx?(n===1&&w.br.length>1?'Первый уровень: что мешает. Берём то, что есть по фактам.':'Спрашиваем «почему» ещё раз.'):'Внизу твёрдое: причина в зоне нашего управления. Программу действий под неё собираем на разборе.';
+  if(cnt)cnt.textContent=n+' из '+mx;
+  const nb=document.querySelector('[data-act="whynext"]'),bb=document.querySelector('[data-act="whyback"]');if(nb)nb.disabled=n>=mx;if(bb)bb.disabled=n===0;
+}
+function whyStep(d){const n=(DK.ws||0)+d;if(n<0||n>whyMax())return false;DK.ws=n;whyApply();return true}
+// Схема организации раскрывается по шагам: 0 = только блоки, дальше по одной связи
+const ORG=[
+ ['Семь функциональных блоков. Внутри них около 150 функций.',[]],
+ ['Клиент приносит проект, задачи и решения.',['cli','pm']],
+ ['Управление проектами даёт заказ производству и получает продукт.',['pm','pr']],
+ ['Деньги клиента попадают в управленческий учёт. Для учёта нужны инструменты.',['cli','fin','it']],
+ ['Рынок труда даёт людей. Блок «Персонал» подбирает их под функции.',['lab','hr','org']],
+ ['Управление организацией ставит цели и держит ритм.',['org','pr']],
+ ['Маркетинг работает с рынком и получает обратную связь.',['mk','cli','pr']],
+ ['Блоки работают друг на друга. Слабый блок тормозит остальные.',[]]
+];
+function orgApply(){
+  const el=document.querySelector('.osys');if(!el)return;const n=DK.org||0,all=n===ORG.length-1;
+  el.querySelectorAll('.fg').forEach(g=>{const s=+g.dataset.s;g.classList.toggle('on',s<=n);g.classList.toggle('old',s<n&&!all)});
+  el.querySelectorAll('.ob').forEach(o=>{const hot=ORG[n][1].includes(o.dataset.b);o.classList.toggle('hot',hot);o.classList.toggle('dim',n>0&&!hot&&!all)});
+  const say=document.getElementById('osay'),cnt=document.getElementById('ocnt');if(say)say.textContent=ORG[n][0];if(cnt)cnt.textContent=n+' из '+(ORG.length-1);
+  const nb=document.querySelector('[data-act="orgnext"]'),bb=document.querySelector('[data-act="orgback"]');if(nb)nb.disabled=all;if(bb)bb.disabled=n===0;
+}
+function orgStep(d){const n=(DK.org||0)+d;if(n<0||n>=ORG.length)return false;DK.org=n;orgApply();return true}
+function renderDeck(){
+  DK.i=Math.max(0,Math.min(SL.length-1,DK.i));const x=SL[DK.i];let g='';
+  const rail=SL.map((q,i)=>`${q.g!==g?`<div class="g">${g=q.g}</div>`:''}<button data-sl="${i}" class="${i===DK.i?'on':''} ${q.act?'act':''}"${i===DK.i?' aria-current="step"':''}><span class="n">${i+1}</span><span>${q.t}</span></button>`).join('');
+  app.innerHTML=head(`<span class="who"><button class="hbtn" data-act="rail">${DK.rail?'скрыть список':'показать список'}</button><a href="?host" target="_blank" rel="noopener">сводка по залу</a></span>`)+
+   `<div class="prog"><i style="transform:scaleX(${(DK.i+1)/SL.length})"></i></div><div class="dk ${DK.rail?'':'norail'}"><nav class="rail" aria-label="Слайды">${rail}<div class="g">Подчёркнутые слайды: показ заполнения</div></nav>
+    <main class="stage"><section class="sl ${x.act?'act top':''} ${x.top?'top':''} ${x.wsteps?'wy top':''} ${DK.last!==DK.i&&!x.act?'fx':''}">${x.act?'<span class="kick">Показываю на примере: участники отмечают у себя в тетради</span>':''}${x.r()}</section>
+    <div class="pager">${DK.i>0?`<button class="btn ghost sm" data-sl="${DK.i-1}">Назад</button>`:''}<span>${DK.i+1} из ${SL.length}</span><span class="sp"></span>${DK.i<SL.length-1?`<button class="btn sm" data-sl="${DK.i+1}">${SL[DK.i+1].t}</button>`:''}</div></main></div>`;
+  if(DK.last!==DK.i&&!x.act)dkFx();
+  DK.last=DK.i;
+  if(x.after)x.after();
+}
+// очередь появления и счёт цифр
+function dkFx(){
+  const sl=document.querySelector('.sl');if(!sl)return;
+  ['.figs .fg','.rows .rw','.two .r','.ex .e','.why5 .st','.rule3 div','.mx .q','table tr'].forEach(q=>sl.querySelectorAll(q).forEach((e,k)=>e.style.setProperty('--k',k+2)));
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  sl.querySelectorAll('[data-cnt]').forEach((e,k)=>{
+    const s=e.textContent,m=s.match(/\d[\d\s]*(,\d+)?/);if(!m)return;
+    const raw=m[0],dec=(m[1]||'').length?m[1].length-1:0,to=parseFloat(raw.replace(/\s/g,'').replace(',','.')),t0=performance.now()+140+k*70,dur=900;
+    const fmt=v=>{let x=v.toFixed(dec).replace('.',',');if(/\s/.test(raw))x=x.replace(/\B(?=(\d{3})+(?!\d))/g,' ');return s.replace(raw,x)};
+    e.textContent=fmt(0);
+    const tick=now=>{const q=Math.min(1,Math.max(0,(now-t0)/dur)),y=1-Math.pow(1-q,3);e.textContent=q>=1?s:fmt(to*y);if(q<1&&e.isConnected)requestAnimationFrame(tick)};
+    requestAnimationFrame(tick);
+  });
+}
+document.addEventListener('keydown',e=>{
+  if(!('deck' in Q)||('host' in Q)||/^(INPUT|TEXTAREA)$/.test((e.target.tagName||'')))return;
+  const d=(e.key==='ArrowRight'||e.key==='PageDown')?1:(e.key==='ArrowLeft'||e.key==='PageUp')?-1:0;if(!d)return;
+  e.preventDefault();if(SL[DK.i].steps&&orgStep(d))return;if(SL[DK.i].wsteps&&whyStep(d))return;const n=Math.max(0,Math.min(SL.length-1,DK.i+d));if(n===DK.i)return;DK.i=n;DK.org=d<0&&SL[n].steps?SL[n].steps:0;DK.ws=d<0&&SL[n].wsteps?whyMax():0;history.replaceState(null,'','#'+(n+1));render();window.scrollTo(0,0);
+});
+
+// ====== СОБЫТИЯ ======
+const val=id=>(document.getElementById(id)||{}).value||'';
+const keep=()=>{const y=scrollY;render();scrollTo(0,y)};
+document.addEventListener('click',async e=>{
+  const el=e.target.closest('[data-go],[data-s],[data-c],[data-key],[data-m],[data-pick],[data-bet],[data-band],[data-seg],[data-act],[data-whysrc],[data-whyzone],[data-sl],[data-wt]');if(!el)return;const ds=el.dataset;
+  if(ds.act)e.preventDefault();
+  if(ds.go!==undefined){S.step=+ds.go;save();render();window.scrollTo(0,0)}
+  else if(ds.band!==undefined){const b=+ds.band;S.band=S.band===b?null:b;Object.keys(S.m).forEach(k=>{const t=TH(k);if(t&&t.band!==undefined&&t.band!==S.band)delete S.m[k]});save();keep()}
+  else if(ds.seg){const i=ds.seg;S.seg=S.seg.includes(i)?S.seg.filter(x=>x!==i):[...S.seg,i];save();keep()}
+  else if(ds.s){const i=+ds.s,v=+ds.v;S.s[i]=S.s[i]===v?0:v;cleanKeys();save();keep()}
+  else if(ds.c){S.c[ds.c]=S.c[ds.c]?0:1;cleanKeys();save();keep()}
+  else if(ds.key){const k=ds.key,i=ds.id[0]==='+'?ds.id:+ds.id;if(S[k].includes(i))S[k]=S[k].filter(x=>x!==i);else if(S[k].length<3)S[k].push(i);save();keep()}
+  else if(ds.m){S.m[ds.m]=ds.v;save();keep()}
+  else if(ds.pick){const id=ds.pick;if(S.pick.includes(id)){S.pick=S.pick.filter(x=>x!==id);if(S.bet===id)S.bet=S.pick[0]||''}else if(S.pick.length<3){S.pick.push(id);if(!S.bet)S.bet=id}save();keep()}
+  else if(ds.bet){S.bet=ds.bet;save();keep()}
+  else if(ds.whysrc!==undefined){S.why.src=ds.whysrc;save();keep()}
+  else if(ds.wt!==undefined){DK.wt=+ds.wt;DK.ws=0;keep()}
+  else if(ds.act==='whynext'){whyStep(1)}
+  else if(ds.act==='whyback'){whyStep(-1)}
+  else if(ds.act==='orgnext'){orgStep(1)}
+  else if(ds.act==='orgback'){orgStep(-1)}
+  else if(ds.sl!==undefined){DK.i=+ds.sl;DK.org=0;DK.ws=0;history.replaceState(null,'','#'+(DK.i+1));render();window.scrollTo(0,0)}
+  else if(ds.act==='rail'){DK.rail=!DK.rail;keep()}
+  else if(ds.whyzone){S.why.zone=S.why.zone===ds.whyzone?'':ds.whyzone;save();keep()}
+  else if(ds.act==='enter'){
+    const company=val('f_company').trim(),name=val('f_name').trim();
+    if(!company)return renderAuth('reg','Напишите название компании');
+    await enter('p'+Date.now().toString(36),company,name);
+  }
+  else if(ds.act==='tologin')renderAuth('login');
+  else if(ds.act==='toreg')renderAuth('reg');
+  else if(ds.act==='doreg'||ds.act==='dologin'){
+    const reg=ds.act==='doreg',p={action:reg?'register':'login',login:val('f_login').trim(),pass:val('f_pass'),name:val('f_name').trim(),company:val('f_company').trim()};
+    if(!p.login||!p.pass||(reg&&(!p.name||!p.company)))return renderAuth(reg?'reg':'login','Заполните все поля');
+    if(reg&&p.pass.length<4)return renderAuth('reg','Пароль не короче 4 символов');
+    el.disabled=true;
+    try{const r=await api(p);if(!r.ok)return renderAuth(reg?'reg':'login',r.error);ME={token:r.token,name:r.name,company:r.company};ls.set('sxp_session',ME);merge(r.data);render()}
+    catch(err){renderAuth(reg?'reg':'login','Нет связи с сервером, попробуйте ещё раз')}
+  }
+  else if(ds.act==='logout'){ME=null;ls.set('sxp_session',null);S=blank();render()}
+  else if(ds.act==='print')window.print();
+  else if(ds.act==='call'){S.call=true;save();keep()}
+  else if(ds.act==='hostkey'){HOST.key=val('f_key');ls.set('sxp_hostkey',HOST.key);hostLoad()}
+  else if(ds.act==='anon'){HOST.anon=!HOST.anon;renderHost(true)}
+});
+document.addEventListener('input',e=>{
+  const ds=e.target.dataset;if(!ds||!ME)return;
+  if(ds.own){S.own[ds.own]=e.target.value;save()}
+  else if(ds.note){S.note=e.target.value;save()}
+  else if(ds.why){const k=ds.why;if(k[0]==='q'&&k.length===2)S.why.q[+k[1]]=e.target.value;else S.why[k]=e.target.value;save()}
+});
+// Вход по личной ссылке: код в адресе (?k=код) и есть ключ, пароль не нужен
+async function enter(code,company,name){
+  let r=await api({action:'register',login:code,pass:'link',name:name||'',company});
+  if(!r.ok)r=await api({action:'login',login:code,pass:'link'});
+  if(!r.ok)return renderAuth('reg',r.error||'Ссылка не найдена');
+  ME={token:r.token,name:r.name,company:r.company};ls.set('sxp_session',ME);merge(r.data);render();
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-callgo]');if(a&&ME){S.call=true;save()}});
+// ====== СТАРТ ======
+(async()=>{
+  if(('deck' in Q)&&!('host' in Q)){
+    let r=await api({action:'register',login:'lector',pass:'link',name:'Александр Никифоров',company:'Компания для примера'});
+    if(!r.ok)r=await api({action:'login',login:'lector',pass:'link'});
+    ME={token:r.token,name:r.name,company:r.company};merge(r.data);DK.i=(parseInt(location.hash.slice(1))||1)-1;render();return}
+  if(Q.k&&!('host' in Q)&&(!ME||ME.token!==String(Q.k).toLowerCase())){ME=null;await enter(String(Q.k),Q.c||'Компания участника',Q.n||'');return}
+  if(ME&&!('host' in Q)){
+    if(LIVE){try{const r=await api({action:'resume',token:ME.token});if(r.ok)merge(r.data);else{ME=null;ls.set('sxp_session',null)}}catch(e){}}
+    else{const u=ls.get('sxp_users',{})[ME.token];if(u)merge(u.data);else ME=null}
+  }
+  render();
+})();
+</script>
+</body>
+</html>
