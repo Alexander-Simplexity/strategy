@@ -258,7 +258,8 @@ th{font-weight:500;color:var(--c-muted)}
   .grid3 .card{border-left:0;padding-left:0;border-top:1px solid var(--c-rule)}
   .axis{grid-template-columns:minmax(0,1fr)} .axis .ax{display:none}
   .row{flex-direction:column} .rw{grid-template-columns:32px minmax(0,1fr)} .rw .m{grid-column:2}
-  header{gap:var(--space-sm);padding:0 var(--space-md)} header .ttl{padding-left:var(--space-sm)} .logo{height:20px}
+  header{gap:var(--space-sm);padding:0 var(--space-md)} header .ttl{padding-left:var(--space-sm);flex:1 1 0;overflow:hidden} .logo{height:20px}
+  header .who{flex:none;gap:var(--space-xs)} header .who a{white-space:nowrap}
   .cta{padding:var(--space-lg)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
