@@ -964,6 +964,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-callgo]');
     if(LIVE){try{const r=await api({action:'resume',token:ME.token});if(r.ok)merge(r.data);else{ME=null;ls.set('sxp_session',null)}}catch(e){}}
     else{const u=ls.get('sxp_users',{})[ME.token];if(u)merge(u.data);else ME=null}
   }
+  if(ME&&ME.code&&!Q.k&&!('host' in Q))try{history.replaceState(null,'','?k='+encodeURIComponent(ME.code))}catch(e){}
   render();
 })();
 </script>
