@@ -6,7 +6,7 @@
 <title>Рабочая тетрадь: стратегия проектной компании</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Рабочая тетрадь воркшопа: стиль сайта simplexity.pro (токены главной, 22.11.2026). Прототип. */
+/* Рабочая тетрадь воркшопа: стиль сайта simplexity.pro (токены главной, 22.11.2026). */
 :root{
   --c-paper: oklch(98.6% 0.005 250); --c-paper-2: oklch(96.2% 0.008 252); --c-paper-3: oklch(93% 0.011 252);
   --c-ink: oklch(21% 0.028 262); --c-ink-2: oklch(36% 0.022 260); --c-muted: oklch(47% 0.018 258);
@@ -180,9 +180,11 @@ summary{cursor:pointer}
 .cta > *:not(.xsign){position:relative}
 .mylink{margin-top:var(--space-md);padding-top:var(--space-sm);border-top:1px solid var(--c-rule);display:grid;gap:var(--space-2xs)}
 .mylink b{color:var(--c-ink);font-weight:600}
-.mylink span{word-break:break-all;color:var(--c-accent)}
+.mylink span{color:var(--c-accent);font-size:13px;line-height:1.35;word-break:normal;overflow-wrap:normal;white-space:normal}
 .mylink i{font-style:normal}
-.mylink .btn{justify-self:start;margin:var(--space-2xs) 0}
+.mylink .copybtn{justify-self:start;display:inline-flex;align-items:center;min-height:34px;padding:0 var(--space-md);margin:var(--space-2xs) 0;border:1px solid var(--c-rule-2);border-radius:var(--radius-input);background:var(--c-key-face);color:var(--c-ink);font-size:var(--text-sm);font-weight:500;text-decoration:none;white-space:nowrap;cursor:pointer}
+.mylink .copybtn:hover{border-color:var(--c-ink-2)}
+.mylink .copybtn:focus-visible{outline:2px solid var(--c-accent);outline-offset:2px}
 /* отдельная страница записи на разбор */
 .cta.call{margin-top:0;padding:var(--space-2xl) var(--space-xl)}
 .cta .acts{display:flex;flex-wrap:wrap;gap:var(--space-md)}
@@ -541,7 +543,7 @@ const STRATS=[
   when:'участник отметил возможностью ликвидации мелких бизнесов или вывод «рынку нужны устойчивые компании»',
   S:[['+rep','репутации, по которой нас зовут без тендера'],[18,'запаса прочности: у нас есть резерв и портфель договоров'],['+loyal','постоянных заказчиков, которые готовы нас рекомендовать'],[19,'умения сдавать в срок'],['+core','ядра команды, к которому сильные люди хотят присоединиться'],['+expert','сильной технической экспертизы'],[15,'найма, который работает как воронка']],
   T:[['m1','Так мы закрываем сокращение собственных заказов.'],['m11','Так мы решаем и нехватку квалифицированных специалистов.']],
-  W:[[15,'Найм у нас пока не выстроен: под этот ход строим воронку с тестовым заданием.'],[12,'Новых людей и договоры сразу ставим в расписание, иначе рост уйдёт в аврал.'],[18,'Собственный запас прочности небольшой: берём договоры только с авансом.'],[9,'Освободившихся заказчиков собственник обходит сам, пока продажи не переданы команде.'],[11,'Каждый новый договор проверяем на прибыль по техкарте.']],
+  W:[[15,'Найм у нас пока не выстроен: под эту стратегию строим воронку с тестовым заданием.'],[12,'Новых людей и договоры сразу ставим в расписание, иначе рост уйдёт в аврал.'],[18,'Собственный запас прочности небольшой: берём договоры только с авансом.'],[9,'Освободившихся заказчиков собственник обходит сам, пока продажи не переданы команде.'],[11,'Каждый новый договор проверяем на прибыль по техкарте.']],
   fit:d=>mk(d,'m13')==='o'||mk(d,'k2')==='o'?5+(has(d,18)?2:0):0,
   build(d){return made(d,this,{O:mk(d,'m13')==='o'?'Ликвидации мелких бизнесов':'Рынку нужны устойчивые компании',say:(s,t,w)=>[
     'Мелкие компании уходят с рынка, и место освобождается. Их заказчикам и людям нужна более крупная и устойчивая компания.',s?`Занимаем это место за счёт ${s}.`:'Занимаем это место тем, что остаёмся устойчивыми.',...t,...w]})},
@@ -716,7 +718,7 @@ function render(){
   const body=[stepIntro,stepM,stepCheck,stepSW,stepStr,stepWhy,stepOut,stepCall][S.step]();
   const last=STEPS.length-1;
   app.innerHTML=head(`<span class="who"><span class="co">${esc(ME.company)}</span><span class="nm">${esc(ME.name)}</span><span id="sv">${saveState}</span><a href="#" data-act="logout">выйти</a></span>`)+
-   `<div class="shell"><nav class="steps" aria-label="Разделы тетради">${st}<div class="hint">Ответы сохраняются сами.${ME&&ME.code?`<div class="mylink"><b>Ваша личная ссылка</b><span id="mylink">simplexity.pro/strategy2027?k=${esc(ME.code)}</span><button class="btn ghost sm" data-copylink="https://simplexity.pro/strategy2027?k=${esc(ME.code)}">Скопировать</button><i>Сохраните её: по ней тетрадь откроется на любом устройстве.</i></div>`:''}</div></nav>
+   `<div class="shell"><nav class="steps" aria-label="Разделы тетради">${st}<div class="hint">${ME&&ME.code?`<div class="mylink"><b>Ваша личная ссылка</b><span id="mylink">simplexity.pro/strategy2027<wbr>?k=${esc(ME.code)}</span><a href="#" role="button" class="copybtn" data-copylink="https://simplexity.pro/strategy2027?k=${esc(ME.code)}">Скопировать</a><i>Сохраните её: по ней тетрадь откроется на любом устройстве.</i></div>`:''}</div></nav>
     <main class="wrap"><span class="kick">Раздел ${S.step+1} из ${STEPS.length}</span>${body}
     <div class="nav">${S.step>0?`<button class="btn ghost" data-go="${S.step-1}">Назад</button>`:'<span></span>'}${S.step<last?`<button class="btn" data-go="${S.step+1}">${S.step===0?'Начать':'Дальше'}</button>`:''}</div></main></div>${S.step===last-1?ECO:''}`;
 }
@@ -827,7 +829,7 @@ function stepOut(){
   const rec=recommend(S),picks=S.pick.map(id=>rec.find(x=>x.s.id===id)||{s:ST(id),why:[],lack:[]}).sort((a,b)=>(b.s.id===S.bet)-(a.s.id===S.bet)||a.s.tier-b.s.tier);
   let h=`<h1>Стратегическая карта: ${esc(ME.company)}</h1><p class="lead">Собрано из ваших ответов за сегодня. Звёздочкой отмечены ключевые стороны.</p>${matrix()}`;
   if(S.bet||S.note)h+=`<div class="concl good" style="margin-top:14px"><div class="mini">Главная ставка на 2027 год</div><b>${S.bet?ST(S.bet).n:''}</b>${S.note?`<div style="margin-top:6px">${esc(S.note)}</div>`:''}</div>`;
-  h+=`<h2>Стратегии</h2>`+(picks.length?picks.map(x=>stratCard(x,true)).join(''):'<div class="concl warn">Стратегии не выбраны (шаг 4).</div>');
+  h+=`<h2>Стратегии</h2>`+(picks.length?picks.map(x=>stratCard(x,true)).join(''):'<div class="concl warn">Стратегии пока не выбраны: вернитесь в раздел «Стратегия».</div>');
   const W=S.why;
   if((W.root||'').trim())h+=`<h2>5 почему</h2><div class="concl"><div class="mini">Проблема</div>${esc(W.src)}<div class="mini" style="margin-top:8px">Первопричина${W.zone==='in'?', в зоне нашего управления':W.zone==='out'?', повлиять не можем':''}</div><b>${esc(W.root)}</b>${W.task?`<div class="mini" style="margin-top:8px">Что делаем</div>${esc(W.task)}`:''}</div>`;
   h+=`<p class="lead" style="margin-top:var(--space-xl)">Сейчас ваша стратегия остаётся гипотезой. Следующий шаг: индивидуальный разбор.</p>`;
@@ -956,7 +958,7 @@ async function enter(code,company,name){
   if(!r.ok)return renderAuth('reg',r.error||'Ссылка не найдена');
   ME={token:r.token,name:r.name,company:r.company,code:String(code).toLowerCase()};ls.set('sxp_session',ME);try{history.replaceState(null,'','?k='+encodeURIComponent(ME.code))}catch(e){}merge(r.data);render();
 }
-document.addEventListener('click',e=>{const a=e.target.closest('[data-callgo]');if(a&&ME){S.call=true;save()}const c=e.target.closest('[data-copylink]');if(c){const u=c.dataset.copylink;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{c.textContent='Скопировано'}).catch(()=>{const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy');c.textContent='Скопировано'}catch(x){}t.remove()})}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-callgo]');if(a&&ME){S.call=true;save()}const c=e.target.closest('[data-copylink]');if(c){e.preventDefault();const u=c.dataset.copylink;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{c.textContent='Скопировано'}).catch(()=>{const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy');c.textContent='Скопировано'}catch(x){}t.remove()})}});
 // ====== СТАРТ ======
 (async()=>{
   if(Q.k&&!('host' in Q)&&(!ME||ME.token!==String(Q.k).toLowerCase())){ME=null;await enter(String(Q.k),Q.c||'Компания участника',Q.n||'');return}
