@@ -309,11 +309,13 @@ th{font-weight:500;color:var(--c-muted)}
 .vb-wke{padding-block:var(--space-2xl);margin-top:var(--space-xl)} .vb-wke .vb-wke__wrap{max-width:1240px;padding-inline:var(--space-lg)}
 @media print{header,.steps,.nav,.noprint,.demo,.vb-wke{display:none!important}.shell{display:block}body{background:var(--c-key-face)}.card,.concl,.q,.strat{break-inside:avoid}}
 
-.rzs{display:flex;align-items:center;gap:var(--space-md);margin:0 0 var(--space-lg);padding:var(--space-sm) var(--space-md) var(--space-sm) var(--space-sm);border:1px solid var(--c-rule);border-radius:var(--radius-card);background:var(--c-key-face)}
-.rzs__i{flex:none;width:44px;height:64px;object-fit:cover;object-position:top;border-radius:4px}
+.rzs{display:flex;align-items:center;gap:var(--space-md);margin:var(--space-xl) 0 var(--space-lg);padding:var(--space-sm) var(--space-md);border:1px solid var(--c-rule);border-radius:var(--radius-card);background:var(--c-key-face)}
 .rzs__t{flex:1;min-width:0} .rzs__t b{display:block;font-weight:600}
-.rzs .btn{flex:none;text-decoration:none}
-.rzb{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:var(--space-xl);align-items:start;margin:var(--space-2xl) 0 var(--space-lg);padding-top:var(--space-xl);border-top:1px solid var(--c-rule-2);scroll-margin-top:calc(var(--hdr-h,64px) + 16px)}
+.rzs .btn{flex:none}
+.rzb{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:var(--space-xl);align-items:start;scroll-margin-top:calc(var(--hdr-h,64px) + 16px)}
+.rzb--m{margin:0 0 var(--space-xl);padding-bottom:var(--space-xl);border-bottom:1px solid var(--c-rule-2)}
+.rzb--s{margin:var(--space-2xl) 0 var(--space-lg);padding-top:var(--space-xl);border-top:1px solid var(--c-rule-2)}
+.rzb--sent{display:block;padding:0;border:0}
 .rzb__i{display:block;width:100%;height:auto;border-radius:14px}
 .rzb h2{margin:0 0 var(--space-xs);overflow-wrap:break-word;min-width:0}
 .rzb .lead{margin-bottom:var(--space-md)}
@@ -334,7 +336,7 @@ th{font-weight:500;color:var(--c-muted)}
 .rzdlg::backdrop{background:color-mix(in oklch,var(--c-ink) 55%,transparent)}
 .rzdlg h2{margin:0 0 var(--space-xs)} .rzdlg p{margin:0 0 var(--space-lg);color:var(--c-ink-2)}
 .dk .rzs,.dk .rzb{display:none}
-@media(max-width:760px){.rzb,.rzf__two{grid-template-columns:minmax(0,1fr)}.rzb__i{max-width:260px}.rzs{flex-direction:column;align-items:stretch}.rzs__i{display:none}}
+@media(max-width:760px){.rzb,.rzf__two{grid-template-columns:minmax(0,1fr)}.rzb{gap:var(--space-md)}.rzb__i{max-width:200px}.rzs{flex-direction:column;align-items:stretch}}
 @media print{.rzs,.rzb{display:none}}
 @media(prefers-reduced-motion:reduce){.rzf__ch button{transition:none}}
 </style>
@@ -829,7 +831,7 @@ function thCard(t){
 }
 function stepM(){
   let h=`<h1>Рынок: угрозы и возможности</h1><p class="lead">Это выводы из исследования рынка проектирования. Один и тот же факт для одной компании угроза, для другой возможность. Найдите свою группу по выручке и свои сегменты, а по каждому выводу отметьте, что это для вас.</p>`;
-  h+=rzStrip();
+  h+=rzBlock('m');
   GROUPS.forEach((g,gi)=>{
     h+=`<h2>${g}</h2>`;
     if(gi===1){h+=`<div class="card"><label style="margin-top:0">Ваша выручка за год</label><div class="pick" style="margin-top:0">${BANDS.map((x,i)=>`<button class="n ${S.band===i?'on':''}" data-band="${i}">${x}</button>`).join('')}</div>${S.band==null?'<div class="mini" style="margin-top:8px">Выберите группу: покажем, что исследование говорит о таких компаниях и о тех, кто на ступень выше.</div>':''}</div>`}
@@ -838,7 +840,7 @@ function stepM(){
     if(gi===2)list.sort((a,b)=>(S.seg.includes(b.id)-S.seg.includes(a.id)));
     h+=list.map(thCard).join('')});
   h+=`<h2>Своё</h2><div class="grid2"><div><label>Своя возможность</label><textarea data-own="O" placeholder="Каждая мысль с новой строки">${esc(S.own.O)}</textarea></div><div><label>Своя угроза</label><textarea data-own="T" placeholder="Каждая мысль с новой строки">${esc(S.own.T)}</textarea></div></div>`;
-  return h+rzBlock()+`<p class="mini" style="margin-top:12px">Источники: исследование Simplexity по отчётности 1 188 проектных компаний за 2021–2025, реестр НОПРИЗ, Росстат, ДОМ.РФ, отчёты компаний; экспресс-опрос Simplexity 20 проектных компаний (ноябрь 2026); опрос проектировщиков РУСЭКО 2026 (228 ответов).</p>`;
+  return h+rzStrip()+`<p class="mini" style="margin-top:12px">Источники: исследование Simplexity по отчётности 1 188 проектных компаний за 2021–2025, реестр НОПРИЗ, Росстат, ДОМ.РФ, отчёты компаний; экспресс-опрос Simplexity 20 проектных компаний (ноябрь 2026); опрос проектировщиков РУСЭКО 2026 (228 ответов).</p>`;
 }
 function matrix(){
   const d=swotData(S);
@@ -863,7 +865,7 @@ function stepStr(){
   h+=`<details class="card"><summary><b>Другие возможные стратегии</b> <span class="mini">(${rest.length})</span></summary><div style="margin-top:12px">${rest.map(s=>stratCard({s,why:[],lack:[]})).join('')}</div></details>`;
   h+=`<h2>Главная ставка на 2027 год</h2><div class="card">${S.pick.length?`<div class="pick" style="margin-top:0">${S.pick.map(id=>`<button class="o ${S.bet===id?'on':''}" data-bet="${id}">${ST(id).n}</button>`).join('')}</div>`:'<div class="mini">Сначала возьмите хотя бы одну стратегию выше.</div>'}
    <label>Своими словами: что делаем в первую очередь и от чего отказываемся</label><textarea data-note="1" placeholder="Например: выходим в промышленное проектирование силами своей инженерной команды, первые два проекта берём ради портфолио. Проекты вне этого направления не берём.">${esc(S.note)}</textarea></div>`;
-  return h;
+  return h+rzBlock('s');
 }
 function stepOut(){
   const rec=recommend(S),picks=S.pick.map(id=>rec.find(x=>x.s.id===id)||{s:ST(id),why:[],lack:[]}).sort((a,b)=>(b.s.id===S.bet)-(a.s.id===S.bet)||a.s.tier-b.s.tier);
@@ -1000,28 +1002,34 @@ async function enter(code,company,name){
 }
 document.addEventListener('click',e=>{const a=e.target.closest('[data-callgo]');if(a&&ME){S.call=true;save()}const c=e.target.closest('[data-copylink]');if(c){e.preventDefault();const u=c.dataset.copylink;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{c.textContent='Скопировано'}).catch(()=>{const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy');c.textContent='Скопировано'}catch(x){}t.remove()})}});
 // ====== ИССЛЕДОВАНИЕ «РАЗРЕЗ 26–3»: заявка на выпуск ======
-const RZ={tel:'',mail:'',ch:['Telegram'],ok:false,news:false,err:'',bad:'',busy:false};
+const RZ={tel:'',mail:'',ch:['Telegram'],ok:false,news:false,err:'',bad:'',busy:false,open:''};
 const RZ_IMG='https://alexander-simplexity.github.io/strategy/razrez.jpg';
 const rzSent=()=>!!(S.rz&&S.rz.sent);
 const rzWhere=ch=>'на почту'+(ch&&ch.length?', в '+ch.join(' и '):'');
-function rzStrip(){
-  if(rzSent())return '';
-  return `<div class="rzs"><img class="rzs__i" src="${RZ_IMG}" alt="" width="44" height="64"><div class="rzs__t"><b>Цифры этого раздела взяты из исследования «Разрез 26–3»</b><span class="mini">19 страниц о рынке проектирования России. Пришлём полный выпуск.</span></div><a class="btn ghost" href="#rz" data-rzgo>Получить исследование</a></div>`;
-}
-function rzBlock(){
-  const body=rzSent()
-   ?`<div class="rzdone"><b>Заявка принята</b>В течение 24 часов направим выпуск «Разрез 26–3» ${rzWhere(S.rz.ch)}.</div>`
-   :`<p class="lead">Пришлём полный выпуск: 19 страниц с графиками по рынку проектирования России.</p><div class="rzf">
+// Крупный блок: наверху раздела «Рынок» (p='m') и в конце раздела «Стратегия» (p='s'). Форма открывается по кнопке, она одна на всю тетрадь.
+const RZ_H={m:'Все цифры этого раздела взяты из исследования «Разрез 26–3»',s:'Проверьте стратегию цифрами рынка'};
+const RZ_L={m:'Пришлём полный выпуск: 19 страниц с графиками по рынку проектирования России.',s:'Пришлём полный выпуск исследования «Разрез 26–3»: 19 страниц с графиками по рынку проектирования России.'};
+function rzForm(){
+  return `<div class="rzf">
     <div class="rzf__two"><label>Телефон<input type="tel" data-rz="tel" class="${RZ.bad==='tel'?'bad':''}" value="${esc(RZ.tel)}" placeholder="+7" autocomplete="tel"></label><label>Почта<input type="email" data-rz="mail" class="${RZ.bad==='mail'?'bad':''}" value="${esc(RZ.mail)}" placeholder="name@company.ru" autocomplete="email"></label></div>
     <div><div class="mini">Продублировать по номеру телефона</div><div class="rzf__ch">${['Telegram','MAX'].map(c=>`<button type="button" class="${RZ.ch.includes(c)?'on':''}" aria-pressed="${RZ.ch.includes(c)}" data-rzch="${c}">${c}</button>`).join('')}</div></div>
     <label class="rzf__cb"><input type="checkbox" data-rzcb="ok" ${RZ.ok?'checked':''}><span>Даю <a href="https://simplexity.pro/soglasie" target="_blank" rel="noopener">согласие на обработку персональных данных</a></span></label>
     <label class="rzf__cb"><input type="checkbox" data-rzcb="news" ${RZ.news?'checked':''}><span>Хочу получать следующие выпуски «Разреза» раз в квартал</span></label>
     <div class="rzf__err" role="alert">${esc(RZ.err)}</div>
-    <div><button class="btn" type="button" data-rzsend ${RZ.busy?'disabled':''}>${RZ.busy?'Отправляем заявку':'Получить исследование'}</button></div></div>`;
-  return `<section class="rzb" id="rz"><img class="rzb__i" src="${RZ_IMG}" alt="Обложка исследования «Разрез 26–3». Рынок проектирования России" loading="lazy" width="680" height="980"><div class="rzb__x"><h2>Все цифры этого раздела взяты из исследования «Разрез 26–3»</h2>${body}</div></section>`;
+    <div><button class="btn" type="button" data-rzsend ${RZ.busy?'disabled':''}>${RZ.busy?'Отправляем заявку':'Отправить заявку'}</button></div></div>`;
+}
+function rzBlock(p){
+  if(rzSent())return `<section class="rzb rzb--${p} rzb--sent" data-p="${p}"><div class="rzdone"><b>Заявка на исследование принята</b>В течение 24 часов направим выпуск «Разрез 26–3» ${rzWhere(S.rz.ch)}.</div></section>`;
+  const body=RZ.open===p?rzForm():`<div><button class="btn" type="button" data-rzopen="${p}">Получить исследование</button></div>`;
+  return `<section class="rzb rzb--${p}" data-p="${p}"><img class="rzb__i" src="${RZ_IMG}" alt="Обложка исследования «Разрез 26–3». Рынок проектирования России" width="680" height="980"><div class="rzb__x"><h2>${RZ_H[p]}</h2><p class="lead">${RZ_L[p]}</p>${body}</div></section>`;
+}
+// Тонкая полоса в конце раздела «Рынок»: напоминание, кнопка ведёт к блоку наверху.
+function rzStrip(){
+  if(rzSent())return '';
+  return `<div class="rzs"><div class="rzs__t"><b>Исследование «Разрез 26–3»: полный выпуск</b><span class="mini">19 страниц о рынке проектирования России. Пришлём на почту и в мессенджер.</span></div><button class="btn ghost" type="button" data-rzgo>Получить исследование</button></div>`;
 }
 function rzPaint(){
-  const b=document.getElementById('rz');if(b)b.outerHTML=rzBlock();
+  document.querySelectorAll('.rzb').forEach(b=>{b.outerHTML=rzBlock(b.dataset.p)});
   const s=document.querySelector('.rzs');if(s&&rzSent())s.remove();
   if(RZ.bad){const i=document.querySelector('[data-rz="'+RZ.bad+'"]');if(i)i.focus()}
 }
@@ -1034,9 +1042,11 @@ function rzDialog(){
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.rz)RZ[t.dataset.rz]=t.value});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.rzcb)RZ[t.dataset.rzcb]=t.checked});
 document.addEventListener('click',async e=>{
-  if(e.target.closest('[data-rzgo]')){
-    e.preventDefault();const b=document.getElementById('rz');if(!b)return;
-    b.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  const o=e.target.closest('[data-rzopen],[data-rzgo]');
+  if(o){
+    const p=o.dataset.rzopen||'m';RZ.open=p;RZ.err='';RZ.bad='';rzPaint();
+    const b=document.querySelector('.rzb--'+p);if(!b)return;
+    if(!o.dataset.rzopen)b.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
     const i=b.querySelector('input');if(i)i.focus({preventScroll:true});return;
   }
   const c=e.target.closest('[data-rzch]');
