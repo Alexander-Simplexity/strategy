@@ -376,6 +376,119 @@ th{font-weight:500;color:var(--c-muted)}
 .tr-done{border-left:4px solid var(--c-teal);background:var(--c-teal-wash)}
 @media (max-width:640px){.tr-two{grid-template-columns:1fr}.tr-form,.tr-done{padding:var(--space-lg) var(--space-md)}.tr-go .btn,.tr-acts .btn{width:100%;justify-content:center}}
 @media print{.tr{display:none!important}}
+/* ===== 24.12, четвёртая редакция ===== */
+.concl10.sm{padding:var(--space-xl) var(--space-2xl)} .concl10.sm h1{margin:0;max-width:28ch;font-size:clamp(1.75rem,1.6vw + 1rem,2.75rem)}
+.concl10.sm + .t10{margin-top:var(--space-lg)!important}
+.rzsq{display:flex;align-items:flex-end;gap:var(--space-md);margin:var(--space-lg) 0 0} .rzsq img{display:block;width:210px;height:auto;border-radius:var(--cut-l) var(--cut);box-shadow:0 10px 24px -12px rgba(0,0,0,.45)}
+.rzsq figcaption{max-width:22ch;font-size:var(--text-md);color:var(--c-ink-2)}
+/* ===== 24.12, третья редакция ===== */
+.sgh{display:flex;align-items:baseline;gap:var(--space-md);margin:var(--space-xl) 0 var(--space-sm);padding-top:var(--space-sm);border-top:2px solid var(--c-ink)} .sgh h2{margin:0;font-size:var(--text-h2)} .sgh p{margin:0;color:var(--c-ink-2)}
+.scs{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:var(--space-md)!important}
+.sc{padding:var(--space-lg)!important} .sc-n{font-size:var(--text-md)!important} .sc h3{font-size:var(--text-h2)!important} .sc-s{font-size:var(--text-md)!important}
+.sc-f{padding:var(--space-sm)!important} .sd{max-height:300px!important} .sc-f figcaption{font-size:var(--text-sm)!important}
+.sc dt{font-size:var(--text-sm)!important} .sc dd{font-size:var(--text-md)!important;line-height:1.45!important}
+.house{flex:1;display:grid;place-items:center;margin-top:var(--space-sm)} .house svg{width:100%;height:auto;max-height:calc(100svh - var(--hdr-h) - 300px)}
+.house text{font-family:var(--f-body)} .house .tn{font-size:18px;font-weight:600;fill:var(--c-ink)} .house .tn.big{font-size:22px} .house .ts{font-size:14px;fill:var(--c-ink-2)} .house .tbig{font-size:30px;font-weight:600;fill:var(--c-glyph-3)}
+.house .bx{fill:var(--c-key-face);stroke:var(--c-ink-2);stroke-width:1.5} .house .gnd{stroke:var(--c-ink);stroke-width:2} .house .gnd2{stroke:var(--c-glyph-3);stroke-width:1.2}
+.house.st-start g[data-d="1"] .bx,.house g[data-d="9"] .bx{fill:var(--c-accent);stroke:var(--c-accent-edge)} .house.st-start g[data-d="1"] text,.house g[data-d="9"] text{fill:var(--c-accent-ink)}
+.house .bx{transition:fill .35s,stroke .35s,stroke-width .35s} .house text{transition:fill .35s}
+.house.st-final .bx,.house.st-final g[data-d="9"] .bx{fill:var(--c-paper-2);stroke:var(--c-rule-2)}
+.house.st-final text,.house.st-final g[data-d="9"] text{fill:var(--c-muted)}
+.house.st-final.hl g[data-d="9"] .bx{fill:none;stroke:var(--c-accent);stroke-width:4}
+.house.st-final.hl g[data-d="9"] text{fill:var(--c-accent)}
+.rzin{display:grid;grid-template-columns:72px minmax(0,1fr);gap:var(--space-md);align-items:center;margin-top:var(--space-lg);padding:var(--space-sm);border:1px solid var(--c-rule);border-radius:var(--cut) var(--cut) var(--cut-l) var(--cut);background:var(--c-key-face)}
+.rzin img{display:block;width:72px;height:auto;border-radius:4px;box-shadow:0 4px 12px -6px rgba(0,0,0,.4)} .rzin p{margin:0;font-size:var(--text-sm);color:var(--c-ink-2)} .rzin b{display:block;color:var(--c-ink);font-size:var(--text-md)}
+.clb{display:grid;grid-template-columns:minmax(0,0.7fr) minmax(0,2fr);gap:var(--space-lg);align-items:stretch}
+.clb-p{display:flex;flex-direction:column;padding:var(--space-xl) var(--space-lg);border-radius:var(--cut-l) var(--cut);background:var(--c-ink);color:var(--c-paper)}
+.clb-p img{width:88px;height:88px;margin-bottom:var(--space-lg)} .clb-p .kick{color:var(--c-paper);opacity:.7} .clb-p h2{margin:4px 0 var(--space-sm);color:var(--c-paper);font-size:clamp(1.5rem,1vw + 1rem,2rem);hyphens:none;overflow-wrap:normal} .clb-p p{margin:0;color:oklch(100% 0 0 / .8)}
+.clb-f{display:flex;gap:var(--space-xl);margin:var(--space-xl) 0} .clb-f b{display:block;font-family:var(--f-display);font-size:3rem;line-height:1;letter-spacing:-.03em} .clb-f span{color:oklch(100% 0 0 / .75)}
+.clb-p .clb-s{margin-top:auto;font-size:var(--text-sm);color:oklch(100% 0 0 / .6)}
+.clb .pcs{margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start} .clb .pc{flex-direction:row} .clb .pc img{width:132px;flex:none;aspect-ratio:auto;height:100%;min-height:150px;object-fit:cover;object-position:50% 15%} .clb .pc-h{font-size:var(--text-md)}
+@media(max-width:1100px){.clb{grid-template-columns:minmax(0,1fr)}.scs{grid-template-columns:minmax(0,1fr)!important}}
+
+/* ===== 24.12: школы, направления, клуб ===== */
+.sl h1.h-sm{font-size:var(--text-h1);max-width:none;margin-bottom:var(--space-sm)}
+.ask{text-align:center} .ask h1{margin:0 auto var(--space-sm);max-width:none;font-size:clamp(2.75rem,4vw + 1rem,5.5rem)} .ask .lead{margin:0 auto} .ask .src{margin:var(--space-2xl) auto 0;max-width:70ch}
+.smap{border:1px solid var(--c-rule);border-radius:var(--cut-l) var(--cut);background:var(--c-key-face);padding:var(--space-md) var(--space-lg)}
+.smap svg{display:block;width:100%;height:auto;max-height:calc(100svh - var(--hdr-h) - 260px);margin:0 auto}
+.smap .ax{fill:none;stroke:var(--c-glyph-3);stroke-width:2} .smap .axh{fill:var(--c-glyph-3)}
+.smap .lb{font-family:var(--f-body);font-size:17px;font-weight:600;fill:var(--c-ink-2)} .smap .st{text-anchor:start} .smap .en{text-anchor:end}
+.smap .cfg{fill:none;stroke:var(--c-ink);stroke-width:2;stroke-dasharray:5 6}
+.smap .nm{font-family:var(--f-body);font-size:17px;font-weight:600;fill:var(--c-ink);text-anchor:middle}
+.smap .dt.a{fill:var(--c-accent)} .smap .dt.s{fill:var(--c-signal)} .smap .dt.k{fill:var(--c-ink)}
+.smap .lg{font-family:var(--f-body);font-size:19px;font-weight:600;fill:var(--c-ink)} .smap .ls{font-family:var(--f-body);font-size:16px;fill:var(--c-ink-2)}
+.grp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-md);margin-top:var(--space-lg)}
+.grp .gc{padding:var(--space-lg);border:1px solid var(--c-rule);border-top:4px solid var(--c-accent);border-radius:var(--cut) var(--cut) var(--cut-l) var(--cut);background:var(--c-key-face)}
+.grp .g1{border-top-color:var(--c-signal)} .grp .g2{border-top-color:var(--c-ink)}
+.grp h3{margin:0 0 var(--space-2xs);font-size:var(--text-h2)} .grp p{margin:0 0 var(--space-md);color:var(--c-ink-2)}
+.grp ol{list-style:none;margin:0;padding:0;display:grid;gap:6px} .grp li{display:grid;grid-template-columns:32px minmax(0,1fr);font-size:var(--text-lg);font-weight:600}
+.grp li span{color:var(--c-muted);font-variant-numeric:tabular-nums}
+.scs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--space-sm);margin-top:var(--space-sm)}
+.sc{position:relative;display:flex;flex-direction:column;padding:var(--space-md);border:1px solid var(--c-rule);border-radius:var(--cut) var(--cut) var(--cut-l) var(--cut);background:var(--c-key-face);min-width:0}
+.sc.on{border:2px solid var(--c-accent);background:var(--c-accent-wash)}
+.sc-tag{position:absolute;top:-12px;right:var(--space-md);padding:2px 10px;border-radius:99px;background:var(--c-accent);color:var(--c-accent-ink);font-size:var(--text-sm);font-weight:600}
+.sc-n{font-size:var(--text-sm);color:var(--c-accent);font-weight:600}
+.sc h3{margin:2px 0 0;font-size:var(--text-lg);line-height:1.2} .sc-s{margin:0;color:var(--c-ink-2);font-size:var(--text-sm)}
+.sc-f{margin:var(--space-xs) 0 var(--space-xs);padding:var(--space-xs);border-radius:var(--cut);background:var(--c-paper)} .sc.on .sc-f{background:var(--c-key-face)}
+.sc-f figcaption{margin-top:4px;font-size:12.5px;line-height:1.35;color:var(--c-muted);text-align:center}
+.sd{display:block;width:100%;height:auto;max-height:150px}
+.sd text{font-family:var(--f-body);font-size:10.5px;fill:var(--c-ink);text-anchor:middle} .sd text.bb{font-weight:600} .sd text.sm{font-size:9.5px} .sd text.xs{font-size:8.6px} .sd text.st{text-anchor:start} .sd text.en{text-anchor:end}
+.sd text.tw{fill:var(--c-accent-ink)} .sd text.to{fill:var(--c-signal-ink)}
+.sd .w{fill:var(--c-accent-wash);stroke:var(--c-accent);stroke-width:1} .sd .a{fill:var(--c-accent)} .sd .k{fill:var(--c-ink)} .sd .g{fill:var(--c-glyph-3)} .sd .b{fill:var(--c-key-face);stroke:var(--c-ink);stroke-width:1}
+.sd .ring{fill:var(--c-accent-wash);stroke:var(--c-accent);stroke-width:1.5}
+.sd .ln{fill:none;stroke:var(--c-ink-2);stroke-width:1.4} .sd .ln.acc{stroke:var(--c-accent);stroke-width:1.8} .sd .ln.org{stroke:var(--c-signal);stroke-width:2} .sd .ln.dsh{stroke-dasharray:4 4} .sd .ln.thick{stroke:var(--c-ink);stroke-width:3.5} .sd .ln.thick.acc{stroke:var(--c-accent)}
+.sd .pk{fill:var(--c-ink)} .sd .po{fill:var(--c-signal)} .sd .pa{fill:var(--c-accent)}
+.sc dl{margin:0;display:grid;gap:2px} .sc dt{margin-top:6px;font-size:12.5px;font-weight:600;color:var(--c-accent)} .sc dt.wk{color:var(--c-signal-ink)} .sc dd{margin:0;font-size:var(--text-sm);line-height:1.4}
+.t10{width:100%;border-collapse:collapse;font-size:var(--text-md)!important;margin-top:var(--space-md)!important}
+.t10 th{text-align:left;font-size:var(--text-sm);color:var(--c-accent);border-bottom:2px solid var(--c-rule-2)} .t10 td{border-bottom:1px solid var(--c-rule)}
+.sl .t10 td,.sl .t10 th{padding:9px var(--space-md) 9px 0} .t10 tr.on td{background:var(--c-accent-wash)} .t10 tr.on td:first-child{box-shadow:inset 4px 0 0 var(--c-accent);padding-left:12px}
+.concl10{padding:var(--space-2xl);border-radius:var(--cut-l) var(--cut);background:var(--c-ink);color:var(--c-paper)} .concl10 h1{color:var(--c-paper);max-width:24ch} .concl10 .kick{color:var(--c-paper);opacity:.75}
+.concl10 .rule3 div{border-top-color:oklch(100% 0 0 / .3);color:var(--c-paper)} .concl10 .rule3 b{color:var(--c-paper);font-size:var(--text-lg)}
+.dirs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-sm);margin-top:var(--space-lg)}
+.dirs .dr{display:grid;align-content:start;grid-template-columns:32px minmax(0,1fr);gap:2px var(--space-xs);padding:var(--space-sm) var(--space-md);border:1px solid var(--c-rule);border-radius:var(--cut) var(--cut) var(--cut-l) var(--cut);background:var(--c-key-face)}
+.dirs .dr .n{grid-row:span 2;font-family:var(--f-display);font-weight:600;font-size:var(--text-h2);line-height:1;color:var(--c-muted)}
+.dirs .dr b{font-weight:600;font-size:var(--text-md)} .dirs .dr span:last-child{font-size:var(--text-sm);color:var(--c-ink-2)}
+.dirs .dr.on{background:var(--c-accent-wash);border-color:var(--c-accent)} .dirs .dr.on .n{color:var(--c-accent)}
+.dirs.dimx .dr:not(.on){opacity:.5;padding-block:var(--space-xs)} .dirs.dimx .dr:not(.on) span:last-child{display:none} .dirs.dimx .dr:not(.on) .n{grid-row:auto;font-size:var(--text-lg)}
+.dirs.dimx .dr.od9{grid-column:1/-1;padding:var(--space-md) var(--space-lg);background:var(--c-accent);border-color:var(--c-accent-edge);color:var(--c-accent-ink)}
+.dirs.dimx .dr.od9 .n,.dirs.dimx .dr.od9 span:last-child{color:var(--c-accent-ink)} .dirs.dimx .dr.od9 b{font-size:var(--text-h2)} .dirs.dimx .dr.od9 span:last-child{font-size:var(--text-lg)}
+/* модуль: текст и врезка материала клуба на пол-экрана, как подводки к «Разрезу» */
+.mod{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:var(--space-2xl);align-items:center}
+.mod h1{font-size:clamp(1.75rem,1.4vw + 1rem,2.5rem);max-width:none} .mod .lead{margin-bottom:var(--space-md)} .mod-x{margin:0;color:var(--c-ink-2);font-size:var(--text-sm);max-width:56ch}
+.mod-i{margin:0} .mod-i img{display:block;width:100%;height:auto;border-radius:var(--cut-l) var(--cut);box-shadow:0 12px 32px -14px rgba(0,0,0,.45)}
+.mod-i figcaption{margin-top:var(--space-xs);font-size:var(--text-sm);color:var(--c-muted)}
+.path{list-style:none;display:flex;flex-wrap:wrap;gap:var(--space-xs);margin:0 0 var(--space-md);padding:0}
+.path li{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border:1px solid var(--c-rule-2);border-radius:99px;background:var(--c-key-face);font-weight:600}
+.path li span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--c-accent);color:var(--c-accent-ink);font-size:var(--text-sm)}
+.pcs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--space-sm);margin-top:var(--space-lg)}
+.pc{display:flex;flex-direction:column;border:1px solid var(--c-rule);border-radius:var(--cut) var(--cut) var(--cut-l) var(--cut);background:var(--c-key-face);overflow:hidden}
+.pc img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 18%}
+.pc-b{padding:var(--space-sm) var(--space-md) var(--space-md)} .pc-b b{display:block;font-weight:600} .pc-co{display:block;font-size:var(--text-sm);color:var(--c-muted)}
+.pc-h{display:block;margin:var(--space-xs) 0 4px;font-family:var(--f-display);font-weight:600;font-size:var(--text-lg);line-height:1.15;color:var(--c-accent)}
+.pc p{margin:0;font-size:var(--text-sm);line-height:1.4;color:var(--c-ink-2)}
+.devnote{display:inline-block;align-self:center;padding:var(--space-xs) var(--space-md);border:2px dashed currentColor;border-radius:8px;font-weight:600}
+img[data-zoom]{cursor:zoom-in}
+.zoomov{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:16px;background:color-mix(in oklch,var(--c-ink) 88%,transparent);cursor:zoom-out}
+.zoomov img{max-width:100%;max-height:100%;border-radius:10px}
+@media(max-width:1100px){.dirs,.grp,.mod{grid-template-columns:minmax(0,1fr)}.scs{grid-template-columns:repeat(2,minmax(0,1fr))}.pcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* вводная часть в тетради */
+.intro{margin-bottom:var(--space-2xl);padding-bottom:var(--space-xl);border-bottom:1px solid var(--c-rule)}
+.intro>h1{margin-top:0}
+.intro h2.ih{margin-top:var(--space-2xl)}
+.intro .src{margin-top:var(--space-md);font-size:var(--text-sm);color:var(--c-muted)}
+.intro .t10{width:100%;border-collapse:collapse;font-size:var(--text-sm)}
+.intro .t10 th,.intro .t10 td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--c-rule)}
+.intro .concl10{margin-top:var(--space-2xl)}
+.intro .house{margin-top:var(--space-md)}
+@media (max-width:700px){.intro .t10{display:block;overflow-x:auto}}
+@media print{.intro{display:none}}
+
+.rzb--lite{grid-template-columns:120px minmax(0,1fr);gap:var(--space-lg);align-items:center}
+.rzb--lite .rzb__i{width:120px;height:120px;border-radius:10px}
+.rzb--lite h2{font-size:var(--text-h2)}
+.rzb--lite .lead{margin:0}
 </style>
 </head>
 <body>
@@ -809,7 +922,7 @@ function stepIntro(){
   const route=[['Рынок: возможности и угрозы','Находите свою группу по выручке и свои сегменты, отмечаете угрозы и возможности','7 минут'],
    ['Компания: что уже есть','По каждой теме выбираете состояние компании сегодня','10 минут'],
    ['Сильные и слабые стороны','Видите свои стороны и отмечаете до трёх ключевых','3 минуты'],['Стратегия 2027','Получаете подобранные стратегии и берёте одну-две','7 минут'],['5 почему','Разбираете препятствие, которое мешает стратегии','дома'],['Стратегическая карта','Ваша стратегия на одном листе','3 минуты'],['Бесплатное обучение','Записываетесь на бесплатное обучение с Александром Никифоровым','1 минута']];
-  return `<h1>SWOT-анализ: как создать стратегию</h1><p class="lead">SWOT сводит на одном листе то, что есть внутри компании, и то, что происходит на рынке. Стратегия рождается на стыке.</p>
+  return INTRO()+`<h1>SWOT-анализ: как создать стратегию</h1><p class="lead">SWOT сводит на одном листе то, что есть внутри компании, и то, что происходит на рынке. Стратегия рождается на стыке.</p>
    <div class="swot axis"><span class="ax"></span><span class="ax top">Помогает</span><span class="ax top">Мешает</span>
     <span class="ax">Внутри компании</span><div class="q S"><h3>Сильные стороны</h3><p>То, что уже есть и работает. На это опираемся.</p></div><div class="q W"><h3>Слабые стороны</h3><p>То, что пока не выстроено. Это важно признать.</p></div>
     <span class="ax">Снаружи, рынок</span><div class="q O"><h3>Возможности</h3><p>То, что рынок даёт взять.</p></div><div class="q T"><h3>Угрозы</h3><p>То, что на рынке может по нам ударить.</p></div></div>
@@ -1037,7 +1150,7 @@ async function enter(code,company,name){
 document.addEventListener('click',e=>{const a=e.target.closest('[data-callgo]');if(a&&ME){S.call=true;save()}const c=e.target.closest('[data-copylink]');if(c){e.preventDefault();const u=c.dataset.copylink;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{c.textContent='Скопировано'}).catch(()=>{const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy');c.textContent='Скопировано'}catch(x){}t.remove()})}});
 // ====== ИССЛЕДОВАНИЕ «РАЗРЕЗ 26–3»: заявка на выпуск ======
 const RZ={tel:'',mail:'',ch:['Telegram'],ok:false,news:false,err:'',bad:'',busy:false,open:''};
-const RZ_IMG='https://alexander-simplexity.github.io/strategy/razrez.jpg';
+const RZ_IMG='https://alexander-simplexity.github.io/strategy/img/razrez-sq.jpg';
 const rzSent=()=>!!(S.rz&&S.rz.sent);
 const rzWhere=ch=>'на почту'+(ch&&ch.length?(ch.length>1?', в ':' и в ')+ch.join(' и '):'');
 // Крупный блок: наверху раздела «Рынок» (p='m') и в конце раздела «Стратегия» (p='s'). Форма открывается по кнопке, она одна на всю тетрадь.
@@ -1053,13 +1166,11 @@ function rzForm(){
     <div><button class="btn" type="button" data-rzsend ${RZ.busy?'disabled':''}>${RZ.busy?'Отправляем заявку':'Отправить заявку'}</button></div></div>`;
 }
 function rzBlock(p){
-  if(rzSent())return `<section class="rzb rzb--${p} rzb--sent" data-p="${p}"><div class="rzdone"><b>Заявка на исследование принята</b>В течение 24 часов направим выпуск «Разрез 26–3» ${rzWhere(S.rz.ch)}.</div></section>`;
-  const body=RZ.open===p?rzForm():`<div><button class="btn" type="button" data-rzopen="${p}">Получить исследование</button></div>`;
-  return `<section class="rzb rzb--${p}" data-p="${p}"><img class="rzb__i" src="${RZ_IMG}" alt="Обложка исследования «Разрез 26–3». Рынок проектирования России" width="680" height="980"><div class="rzb__x"><h2>${RZ_H[p]}</h2><p class="lead">${RZ_L[p]}</p>${body}</div></section>`;
+  return `<section class="rzb rzb--${p} rzb--lite" data-p="${p}"><img class="rzb__i" src="${RZ_IMG}" alt="Разрез 26–3. Рынок проектирования России. Исследование Simplexity" width="720" height="720"><div class="rzb__x"><h2>${RZ_H[p]}</h2><p class="lead"><a href="https://simplexity.pro/analytics" target="_blank" rel="noopener">simplexity.pro/analytics</a></p></div></section>`;
 }
 // Тонкая полоса в конце раздела «Рынок»: напоминание, кнопка ведёт к блоку наверху.
 function rzStrip(){
-  if(rzSent())return '';
+  return '';
   return `<div class="rzs"><div class="rzs__t"><b>Исследование «Разрез 26–3»: полный выпуск</b><span class="mini">19 страниц о рынке проектирования России. Пришлём на почту и в мессенджер.</span></div><button class="btn ghost" type="button" data-rzgo>Получить исследование</button></div>`;
 }
 function rzPaint(){
@@ -1184,6 +1295,125 @@ document.addEventListener('click',async e=>{
   if(!r||!r.ok){if(r&&r.field)return stop(r.error,r.field);return stop('Не удалось сохранить заявку. Данные остались в форме. Попробуйте ещё раз.')}
   TR.busy=false;TR.edit=false;TR.open=false;S.tr={sent:true,at:new Date().toISOString()};save();trPaint();trFocus();
 });
+// ====== ВВОДНАЯ ЧАСТЬ: школы стратегии и направления (24.12) ======
+const INTRO=(()=>{
+const SD={
+1:`<defs><clipPath id="sdc1"><circle cx="112" cy="46" r="38"/></clipPath></defs><circle class="w" cx="112" cy="46" r="38"/><circle class="w" cx="148" cy="46" r="38"/><circle class="a" cx="148" cy="46" r="38" clip-path="url(#sdc1)"/>
+ <text class="t en" x="70" y="36">Сильные</text><text class="t en" x="70" y="48">и слабые</text><text class="t en" x="70" y="60">стороны</text><text class="t st" x="190" y="36">Шансы</text><text class="t st" x="190" y="48">и угрозы</text><text class="t st" x="190" y="60">среды</text><text class="tw bb" x="130" y="50">Выбор</text>
+ <path class="ln" d="M130 84V96"/><rect class="k" x="88" y="96" width="84" height="20" rx="3"/><text class="tw bb" x="130" y="110">Стратегия</text><path class="ln dsh" d="M130 116V126"/><rect class="w" x="94" y="126" width="72" height="18" rx="3"/><text class="t" x="130" y="139">Внедрение</text>`,
+2:`${[['Цели',4,4,0],['Аудит среды и компании',28,30,0],['Стратегия',52,56,1],['Программы',76,82,0],['Бюджеты и контроль',100,108,0]].map((b,i,a)=>`<rect class="${b[3]?'k':'w'}" x="${b[1]}" y="${b[2]}" width="150" height="20" rx="3"/><text class="${b[3]?'tw bb':'t'}" x="${b[1]+75}" y="${b[2]+14}">${b[0]}</text>${i<a.length-1?`<path class="ln" d="M${b[1]+10} ${b[2]+20}V${a[i+1][2]+10}H${a[i+1][1]}"/>`:''}`).join('')}`,
+3:`<rect class="a" x="56" y="4" width="98" height="50" rx="3"/><text class="tw bb" x="105" y="26">Лидерство</text><text class="tw bb" x="105" y="39">по издержкам</text>
+ <rect class="w" x="158" y="4" width="98" height="50" rx="3"/><text class="t" x="207" y="33">Дифференциация</text><rect class="w" x="56" y="58" width="200" height="44" rx="3"/><text class="t" x="156" y="84">Фокусирование</text>
+ <text class="t" x="28" y="26">Весь</text><text class="t" x="28" y="38">рынок</text><text class="t" x="28" y="78">Один</text><text class="t" x="28" y="90">сегмент</text>
+ <text class="t" x="105" y="118">Низкие издержки</text><text class="t" x="207" y="118">Уникальность</text><text class="to bb" x="156" y="138">Источник преимущества</text>`,
+4:`<path class="ln acc dsh" d="M70 100L182 52"/><text class="t" x="104" y="60">Направление</text><text class="t" x="104" y="72">твёрдое</text>
+ <path class="ln org" d="M74 120C120 146 150 128 172 108S200 84 205 72"/><polygon class="po" points="200,78 205,68 210,78"/><text class="to bb" x="214" y="118">Маршрут</text><text class="to bb" x="214" y="130">гибкий</text>
+ <circle class="k" cx="50" cy="112" r="26"/><text class="tw bb" x="50" y="116">Лидер</text><circle class="ring" cx="206" cy="36" r="31"/><circle class="a" cx="206" cy="36" r="24"/><text class="tw bb" x="206" y="40">Видение</text>`,
+5:`${[[14,22,4],[34,14,3],[52,30,5],[16,50,3],[40,56,6],[58,76,4],[14,84,5],[34,100,3],[54,108,6],[20,116,4]].map(d=>`<circle class="g" cx="${d[0]}" cy="${d[1]}" r="${d[2]}"/>`).join('')}
+ ${[36,64,92].map(y=>`<path class="ln" d="M70 ${y}H96"/><polygon class="pk" points="96,${y-4} 102,${y} 96,${y+4}"/>`).join('')}<ellipse class="w" cx="120" cy="64" rx="15" ry="54"/>
+ ${[[44,40],[64,64],[84,92]].map(q=>`<path class="ln acc" d="M137 ${q[0]}L166 ${q[1]}"/>`).join('')}<path class="ln acc" d="M186 36L226 30M186 36L204 64M226 30L204 64M204 64L184 94M204 64L230 92M184 94L230 92"/>${[[186,36],[226,30],[204,64],[184,94],[230,92]].map(n=>`<circle class="a" cx="${n[0]}" cy="${n[1]}" r="6"/>`).join('')}
+ <text class="t" x="36" y="138">Реальность</text><text class="to bb" x="120" y="134">Фильтр:</text><text class="to bb" x="120" y="146">опыт и искажения</text><text class="t" x="208" y="122">Ментальная</text><text class="t" x="208" y="134">карта</text>`,
+6:`<text class="t" x="16" y="78">Пробы</text><circle class="g" cx="44" cy="14" r="5"/><circle class="g" cx="44" cy="128" r="5"/><path class="ln" d="M49 14H112M49 128H112"/><path class="ln org" d="M114 8l10 12M124 8l-10 12M114 122l10 12M124 122l-10 12"/><text class="to bb" x="146" y="18">Тупик</text><text class="to bb" x="146" y="132">Тупик</text>
+ ${[40,70,100].map(y=>`<circle class="a" cx="44" cy="${y}" r="5"/>`).join('')}<path class="ln acc" d="M49 40C110 40 120 70 160 70M49 70H160M49 100C110 100 120 70 160 70"/><path class="ln thick" d="M160 70H238"/><polygon class="pk" points="236,63 250,70 236,77"/>
+ <text class="t bb" x="206" y="50">Складывается</text><text class="t bb" x="206" y="62">стратегия</text><path class="ln org dsh" d="M226 82C214 108 176 110 152 90"/><polygon class="po" points="158,86 150,88 154,95"/><text class="to bb" x="210" y="114">Осмысление</text><text class="to bb" x="210" y="126">опыта</text>`,
+7:`<path class="ln acc" d="M70 52L96 66M190 52L164 66M70 98L96 84M190 98L164 84"/>${[[40,36,'Собственник'],[220,36,'Продажи'],[40,114,'Финансы'],[220,114,'Производство']].map(c=>`<circle class="w" cx="${c[0]}" cy="${c[1]}" r="35"/><text class="t xs" x="${c[0]}" y="${c[1]+4}">${c[2]}</text>`).join('')}
+ <rect class="k" x="88" y="62" width="84" height="26" rx="3"/><text class="tw bb" x="130" y="79">Компромисс</text>`,
+8:`<rect class="w" x="0" y="50" width="260" height="100"/><path class="ln" d="M0 50H260"/><polygon class="b" points="90,50 130,12 170,50"/><text class="t" x="130" y="44">Решения</text>
+ <polygon class="a" points="60,50 200,50 216,84 130,148 44,84"/><text class="tw bb" x="130" y="72">Общие убеждения</text><text class="tw bb" x="130" y="92">Привычки и нормы</text><text class="tw bb" x="130" y="111">История компании</text>
+ <text class="t st" x="4" y="44">Видно</text><text class="t st" x="4" y="66">Неявно</text>`,
+9:`<polygon class="pa" points="124,20 136,20 136,32 144,32 130,44 116,32 124,32"/><polygon class="pa" points="124,130 136,130 136,118 144,118 130,106 116,118 124,118"/><polygon class="pa" points="74,69 84,69 84,61 98,75 84,89 84,81 74,81"/><polygon class="pa" points="186,69 176,69 176,61 162,75 176,89 176,81 186,81"/>
+ <circle class="k" cx="130" cy="75" r="33"/><text class="tw bb xs" x="130" y="79">Организация</text><text class="t" x="130" y="12">Сложность</text><text class="t" x="130" y="146">Враждебность</text><text class="t sm st" x="0" y="64">Изменчивость</text><text class="t sm en" x="260" y="62">Разнообразие</text><text class="t sm en" x="260" y="96">рынков</text>`,
+10:`<path class="ln" d="M10 128H246"/><polygon class="pk" points="244,123 254,128 244,133"/><text class="t" x="130" y="146">Время</text>
+ <path class="ln thick acc" d="M10 108H80M110 72H180M204 34H254"/><text class="t" x="45" y="88">Простая</text><text class="t" x="45" y="100">структура</text><text class="t" x="145" y="52">Машинная</text><text class="t" x="145" y="64">бюрократия</text><text class="t" x="229" y="24">Адхократия</text>
+ <path class="ln org" d="M84 106C96 100 100 86 106 76"/><polygon class="po" points="101,79 108,71 110,81"/><text class="to bb" x="112" y="100">Скачок</text><path class="ln org" d="M184 70C192 62 196 48 200 40"/><polygon class="po" points="195,43 202,35 204,45"/><text class="to bb" x="214" y="64">Скачок</text>`
+};
+const SCH=[
+ [1,'предписывающая','Школа дизайна','Стратегия как осмысление','Селзник, Чандлер, Эндрюс','Даёт общий язык и идею соответствия: возможности компании отвечают условиям среды.','Мышление оторвано от действия. Компетенции оценивают за столом, без проверки практикой.','Смена курса при переходе к стабильности, создание новой организации.','Руководитель находит соответствие, формулирует стратегию и только потом внедряет.'],
+ [2,'предписывающая','Школа планирования','Стратегия как формальный процесс','Ансофф, Стайнер, Лоранж','Связывает цели с программами и бюджетом. Развила сценарии и стратегический контроль.','Анализ не заменяет синтез: процедура раскладывает стратегию на части, но не рождает её.','Среда стабильна, предсказуема или под контролем самой компании.','Каждый шаг запускает следующий. Сбой прогноза наверху проходит по всей лестнице.'],
+ [3,'предписывающая','Школа позиционирования','Стратегия как анализ','Портер, Хендерсон (BCG), Шендел и Хаттен','Принесла содержание: анализ отрасли, цепочку ценности, типовые стратегии.','Видит то, что поддаётся подсчёту. Выбор из готового списка мешает создать новую категорию.','Зрелая отрасль, устойчивая структура рынка, есть надёжные данные.','Аналитик выбирает позицию из набора типовых стратегий Портера.'],
+ [4,'описательная','Школа предпринимательства','Стратегия как предвидение','Шумпетер, Коул, Коллинз и Поррас','Показывает силу личного видения: цельный замысел и быстрые решения.','Всё держится на одном человеке. Его уход или ошибка останавливают компанию.','Старт, выход из кризиса, небольшая компания с владельцем у руля.','Лидер держит направление в голове и меняет маршрут по ходу движения.'],
+ [5,'описательная','Когнитивная школа','Стратегия как ментальный процесс','Саймон, Канеман и Тверски, Вейк','Объясняет, почему умные руководители видят разное и держатся за старую картину.','Хорошо описывает искажения, слабо объясняет озарение и творческий синтез.','Разбор спорных решений, пересмотр привычных взглядов на рынок.','Решение принимают по карте в голове, а карта проще и кривее реальности.'],
+ [6,'описательная','Школа обучения','Стратегия как развивающийся процесс','Линдблом, Куинн, Вейк, Прахалад и Хэмел','Соединяет мысль и действие. Стратегия может прорасти в любом месте компании.','Риск дрейфа: много проб, высокая цена и ни одного ясного выбора.','Сложная, непредсказуемая среда и знания, распределённые по команде.','Удачные пробы повторяют и закрепляют. Повторяющийся рисунок становится стратегией.'],
+ [7,'описательная','Школа власти','Стратегия как переговоры','Аллисон, Пфеффер и Салансик, Фримен','Признаёт реальность: у групп разные интересы, и план проходит через торг.','Недооценивает то, что объединяет: лидерство и культуру.','Крупные перемены, делёж ресурсов, альянсы и партнёрства.','Итог отражает расстановку сил между группами.'],
+ [8,'описательная','Школа культуры','Стратегия как коллективный процесс','Ренман, Норманн, Петтигрю, Барни','Объясняет преимущество, которое трудно скопировать: общие убеждения и ресурсы.','Тянет к застою: культура защищает текущий курс даже тогда, когда он устарел.','Давно работающая компания с сильными традициями, слияния, сопротивление переменам.','Решения видны всем. Держит их то, о чём в компании обычно не говорят.'],
+ [9,'описательная','Школа внешней среды','Стратегия как реакция','Ханнан и Фриман, Мейер и Роуэн, Оливер','Отрезвляет: показывает ограничения, инерцию и давление отраслевых норм.','Почти не оставляет места выбору, хотя под одним давлением компании ведут себя по-разному.','Жёсткое регулирование, зрелая отрасль, поздние стадии жизни компании.','Среда давит, организация приспосабливается или уходит с рынка.'],
+ [10,'объединяющая','Школа конфигурации','Стратегия как трансформация','Миллер, Чандлер, Майлз и Сноу, Минцберг','Собирает остальные школы: у каждой стадии своя форма и свой способ делать стратегию.','Упрощает. Большинство компаний живут между чистыми типами.','Переход между стадиями, когда прежняя форма перестала держать рост.','Долгие периоды устойчивости прерываются быстрой перестройкой.']
+];
+const dkSch=n=>{const c=SCH[n-1];return `<article class="sc"><span class="sc-n">Школа ${n} из 10, ${c[1]}</span><h3>${c[2]}</h3><p class="sc-s">${c[3]}</p>
+  <figure class="sc-f"><svg class="sd" viewBox="0 0 260 150" role="img" aria-label="Схема: ${c[2].toLowerCase()}">${SD[n]}</svg><figcaption>${c[8]}</figcaption></figure>
+  <dl><dt>Авторы</dt><dd>${c[4]}</dd><dt>Сильная сторона</dt><dd>${c[5]}</dd><dt class="wk">Слабое место</dt><dd>${c[6]}</dd><dt>Когда уместна</dt><dd>${c[7]}</dd></dl></article>`};
+const dkSchools=(ns)=>`<div class="scs">${ns.map(dkSch).join('')}</div>`;
+// карта школ: оси «задумана заранее — складывается по ходу», «снаружи — внутри»
+const MAPDOTS=[['Позиционирование',110,92,'a'],['Дизайн',236,178,'a',-22],['Планирование',92,420,'a'],['Предпринимательство',262,378,'s'],['Познание',440,392,'s'],['Власть',452,250,'k'],['Внешняя среда',566,84,'k'],['Обучение',604,350,'k'],['Культура',560,418,'k']];
+const dkMap=()=>`<div class="smap"><svg viewBox="0 0 1000 520" role="img" aria-label="Карта десяти школ стратегии">
+  <path class="ax" d="M24 250H660M340 18V486"/><polygon class="axh" points="660,244 672,250 660,256"/><polygon class="axh" points="24,244 12,250 24,256"/><polygon class="axh" points="334,18 340,6 346,18"/><polygon class="axh" points="334,486 340,498 346,486"/>
+  <text class="lb st" x="352" y="22">Снаружи: рынок и среда</text><text class="lb st" x="352" y="496">Внутри: лидер, люди, культура</text><text class="lb st" x="24" y="236">Задумана заранее</text><text class="lb en" x="668" y="236">Складывается по ходу</text>
+  <circle class="cfg" cx="340" cy="250" r="50"/><text class="nm" x="340" y="255">Конфигурация</text>
+  ${MAPDOTS.map(d=>`<circle class="dt ${d[3]}" cx="${d[1]}" cy="${d[2]}" r="11"/><text class="nm" x="${d[1]}" y="${d[2]+(d[4]||32)}">${d[0]}</text>`).join('')}
+  <g transform="translate(730,40)">${[['a','Анализ','Стратегию вычисляют','и выбирают'],['s','Мышление лидера','Стратегию видят и чувствуют',''],['k','Люди и среда','Стратегию создаёт','взаимодействие']].map((l,i)=>`<g transform="translate(0,${i*92})"><circle class="dt ${l[0]}" cx="10" cy="10" r="10"/><text class="lg" x="32" y="16">${l[1]}</text><text class="ls" x="32" y="42">${l[2]}</text><text class="ls" x="32" y="64">${l[3]}</text></g>`).join('')}
+   <path class="ax" d="M0 286H250"/><text class="lg" x="0" y="320">Конфигурация в центре</text><text class="ls" x="0" y="346">Описывает переходы между</text><text class="ls" x="0" y="368">остальными школами, поэтому</text><text class="ls" x="0" y="390">показана кольцом</text></g></svg></div>`;
+const GRP=[['Предписывающие','Какой стратегия должна быть и как её правильно создавать',[1,2,3]],['Описательные','Как стратегия складывается на самом деле',[4,5,6,7,8,9]],['Объединяющая','Когда какая логика работает: стадии и переходы',[10]]];
+const SNAME=['Дизайн','Планирование','Позиционирование','Предпринимательство','Познание','Обучение','Власть','Культура','Внешняя среда','Конфигурация'];
+const CMP=[['Первое лицо','Источник шансов и угроз','Наши силы отвечают условиям рынка?'],['Плановики','Предсказуема','Цели дошли до бюджета?'],['Аналитики','Набор измеримых сил','Где прибыльное место в отрасли?'],['Лидер','Поле для манёвра и ниш','Куда мы идём?'],['Ум стратега','Такая, какой её видят','Что мы не замечаем?'],['Любой, кто учится','Сложная, непредсказуемая','Что уже работает?'],['Коалиции','Источник давления и ресурсов','Кто за и кто против?'],['Коллектив','Отходит на второй план','Во что мы верим?'],['Сама среда','Главная сила','Что от нас не зависит?'],['Зависит от стадии','Меняется со стадией','Пора ли менять форму?']];
+// девять направлений стратегии (формулировки Александра, 24.12)
+const HOUSE=`<path class="gnd" d="M60 572H1140"/>
+<path class="gnd2" d="M80 572l-14 16"/>
+<path class="gnd2" d="M108 572l-14 16"/>
+<path class="gnd2" d="M136 572l-14 16"/>
+<path class="gnd2" d="M164 572l-14 16"/>
+<path class="gnd2" d="M192 572l-14 16"/>
+<path class="gnd2" d="M220 572l-14 16"/>
+<path class="gnd2" d="M248 572l-14 16"/>
+<path class="gnd2" d="M276 572l-14 16"/>
+<path class="gnd2" d="M304 572l-14 16"/>
+<path class="gnd2" d="M332 572l-14 16"/>
+<path class="gnd2" d="M360 572l-14 16"/>
+<path class="gnd2" d="M388 572l-14 16"/>
+<path class="gnd2" d="M416 572l-14 16"/>
+<path class="gnd2" d="M444 572l-14 16"/>
+<path class="gnd2" d="M472 572l-14 16"/>
+<path class="gnd2" d="M500 572l-14 16"/>
+<path class="gnd2" d="M528 572l-14 16"/>
+<path class="gnd2" d="M556 572l-14 16"/>
+<path class="gnd2" d="M584 572l-14 16"/>
+<path class="gnd2" d="M612 572l-14 16"/>
+<path class="gnd2" d="M640 572l-14 16"/>
+<path class="gnd2" d="M668 572l-14 16"/>
+<path class="gnd2" d="M696 572l-14 16"/>
+<path class="gnd2" d="M724 572l-14 16"/>
+<path class="gnd2" d="M752 572l-14 16"/>
+<path class="gnd2" d="M780 572l-14 16"/>
+<path class="gnd2" d="M808 572l-14 16"/>
+<path class="gnd2" d="M836 572l-14 16"/>
+<path class="gnd2" d="M864 572l-14 16"/>
+<path class="gnd2" d="M892 572l-14 16"/>
+<path class="gnd2" d="M920 572l-14 16"/>
+<path class="gnd2" d="M948 572l-14 16"/>
+<path class="gnd2" d="M976 572l-14 16"/>
+<path class="gnd2" d="M1004 572l-14 16"/>
+<path class="gnd2" d="M1032 572l-14 16"/>
+<path class="gnd2" d="M1060 572l-14 16"/>
+<path class="gnd2" d="M1088 572l-14 16"/>
+<path class="gnd2" d="M1116 572l-14 16"/>
+<g data-d="1"><polygon class="bx" points="150,200 600,40 600,200"/><text class="tn" x="470" y="160" text-anchor="middle">1  Рыночная</text><text class="ts" x="470" y="182" text-anchor="middle">рынки, сегменты, заказчики</text></g>
+<g data-d="2"><polygon class="bx" points="600,40 1050,200 600,200"/><text class="tn" x="730" y="160" text-anchor="middle">2  Конкурентная</text><text class="ts" x="730" y="182" text-anchor="middle">за счёт чего выбирают нас</text></g>
+<g data-d="3"><rect class="bx" x="150" y="210" width="446" height="60" rx="4"/><text class="tn" x="373" y="238" text-anchor="middle">3  Продуктовая</text><text class="ts" x="373" y="258" text-anchor="middle">услуги, продукты, решения</text></g>
+<g data-d="4"><rect class="bx" x="604" y="210" width="446" height="60" rx="4"/><text class="tn" x="827" y="238" text-anchor="middle">4  Маркетинговая</text><text class="ts" x="827" y="258" text-anchor="middle">спрос и позиционирование</text></g>
+<g data-d="5"><rect class="bx" x="165" y="280" width="180" height="190" rx="4"/><text class="tbig" x="255" y="326" text-anchor="middle">5</text><text class="tn" x="255" y="358" text-anchor="middle">Производственная</text><text class="ts" x="255" y="388" text-anchor="middle">объёмы, качество,</text><text class="ts" x="255" y="406" text-anchor="middle">сроки, себестоимость</text></g>
+<g data-d="6"><rect class="bx" x="400" y="280" width="180" height="190" rx="4"/><text class="tbig" x="490" y="326" text-anchor="middle">6</text><text class="tn" x="490" y="358" text-anchor="middle">Финансовая</text><text class="ts" x="490" y="388" text-anchor="middle">развитие, прибыльность,</text><text class="ts" x="490" y="406" text-anchor="middle">устойчивость</text></g>
+<g data-d="7"><rect class="bx" x="635" y="280" width="180" height="190" rx="4"/><text class="tbig" x="725" y="326" text-anchor="middle">7</text><text class="tn" x="725" y="358" text-anchor="middle">Кадровая</text><text class="ts" x="725" y="388" text-anchor="middle">люди и компетенции</text><text class="ts" x="725" y="406" text-anchor="middle"></text></g>
+<g data-d="8"><rect class="bx" x="870" y="280" width="180" height="190" rx="4"/><text class="tbig" x="960" y="326" text-anchor="middle">8</text><text class="tn" x="960" y="358" text-anchor="middle">Технологическая</text><text class="ts" x="960" y="388" text-anchor="middle">цифровые инструменты</text><text class="ts" x="960" y="406" text-anchor="middle">и инновации</text></g>
+<g data-d="9"><rect class="bx" x="110" y="480" width="980" height="82" rx="4"/><text class="tn big" x="600" y="516" text-anchor="middle">9  Стратегия организационного развития</text><text class="ts" x="600" y="542" text-anchor="middle">структура, система управления, ответственность, роль собственника и ключевой команды</text></g>`;
+const dkHouse=st=>`<div class="house st-${st}"><svg viewBox="0 0 1200 600" role="img" aria-label="Компания как здание: девять направлений стратегии">${HOUSE}</svg></div>`;
+const dkDirs=(on,mode)=>`<div class="dirs ${mode}">${DIRS.map((d,i)=>`<div class="dr ${on.includes(i+1)?'on':''} ${i===8?'od9':''}"><span class="n">${i+1}</span><b>${d[0]}</b><span>${d[1]}</span></div>`).join('')}</div>`;
+// кейсы резидентов из журнала клуба 2026: фото и слова из анкет дословно
+
+return ()=>`<section class="intro"><h1>Что такое стратегия?</h1>
+ <span class="kick">Карта школ</span><h2 class="ih" style="margin-top:var(--space-xs)">Откуда берётся стратегия</h2>${dkMap()}<p class="src">Школы стратегии по книге Генри Минцберга и соавторов «Стратегическое сафари».</p>
+ <span class="kick" style="display:block;margin-top:var(--space-2xl)">Десять школ стратегии</span><h2 class="ih" style="margin-top:var(--space-xs)">Как рождается стратегия: десять объяснений, их сила и слепые зоны</h2>${GRP.map(g=>`<div class="sgh"><h2>${g[0]}</h2><p>${g[1]}</p></div>${dkSchools(g[2])}`).join('')}<p class="src">По книге Генри Минцберга, Брюса Альстрэнда и Джозефа Лэмпела «Стратегическое сафари».</p>
+ <div class="concl10 sm"><h1>Каждая школа смотрит на стратегию с разных перспектив</h1></div><table class="t10"><tr><th>Школа</th><th>Кто создаёт стратегию</th><th>Какой видят среду</th><th>Главный вопрос</th></tr>${CMP.map((r,i)=>`<tr class="${i===0?'on':''}"><td><b>${i+1}. ${SNAME[i]}</b></td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table>
+ <h2 class="ih">Ключевые направления стратегии проектной компании</h2>${dkHouse('start')}</section>`;
+})();
 // ====== СТАРТ ======
 (async()=>{
   if(Q.k&&!('host' in Q)&&(!ME||ME.token!==String(Q.k).toLowerCase())){ME=null;await enter(String(Q.k),Q.c||'Компания участника',Q.n||'');return}
